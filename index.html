@@ -9,19 +9,27 @@
 <meta name="apple-mobile-web-app-title" content="星徒地牢">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="app-icon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+
 <title>星徒地牢 · MYSKME</title>
+<meta name="description" content="课堂像素战术地牢：先集中答题判分，再由全队布局行动。敌人下一步全部预告，拼的是计谋。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="星徒地牢 · MYSKME">
+<meta property="og:description" content="课堂像素战术地牢：先集中答题判分，再由全队布局行动。敌人下一步全部预告，拼的是计谋。">
+<meta property="og:image" content="https://dungeon.myskme.com/og-cover.png">
+<meta property="og:image:alt" content="五位学徒在地牢深处抬头望向星门">
+<meta property="og:url" content="https://dungeon.myskme.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dungeon.myskme.com/og-cover.png">
 <style>
 :root{
   --bg:#0d0f18; --bg2:#141726; --bg3:#1c2033;
-  --ink:#f0ecdf; --ink2:#9aa3bd; --ink3:#6b7391;
+  --ink:#f0ecdf; --ink2:#9aa3bd; --ink3:#8892b3;
   --gold:#c8a558; --gold2:#e8cf95; --gold3:#7a6320;
   --red:#ef4d4d; --green:#38b764; --blue:#41a6f6; --orange:#ef7d57; --yellow:#ffcd75;
   --line:rgba(200,165,88,.24);
   --glow-gold:0 0 0 2px rgba(200,165,88,.5), 0 0 18px -2px rgba(232,207,149,.45);
-  --px:ui-monospace,Menlo,Consolas,"Courier New",monospace;
+  --px:ui-monospace,Menlo,Consolas,"Courier New","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 button,[role="button"]{touch-action:manipulation}
@@ -30,7 +38,7 @@ body{
   background:var(--bg); color:var(--ink); font-family:var(--px); font-weight:700; letter-spacing:.06em;
   /* 用 block + margin auto 居中，别用 flex 居中：
      flex 居中遇到比视口宽/高的内容会把内容顶出屏幕（手机端右侧按钮被裁掉、长报告顶掉表头） */
-  display:block; padding:10px;
+  display:block; padding:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));
   overflow-x:hidden;
   background-image:
     repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),
@@ -420,6 +428,56 @@ body{
 @keyframes chap{0%{opacity:0;transform:scale(.9)}18%{opacity:1;transform:scale(1)}
   72%{opacity:1}100%{opacity:0}}
 
+/* 反派群像：小怪背后的首领登场卡 + 击破其手下后的「被识破」小窗。
+   纯表现层：不拦点击、不改任何数值；立绘加载失败时只显示文字。 */
+#villainCard,#villainBust{position:absolute;pointer-events:none;opacity:0;z-index:21}
+#villainCard{left:0;right:0;bottom:7%;height:40%;display:flex;align-items:flex-end;
+  background:linear-gradient(180deg,rgba(5,6,11,0) 0,rgba(5,6,11,.9) 20%,rgba(5,6,11,.94) 100%);
+  border-bottom:2px solid rgba(200,165,88,.55)}
+#villainCard .vcart{position:relative;flex:0 0 34%;align-self:stretch}
+#villainCard .vcart img{position:absolute;left:4%;bottom:0;width:100%;height:auto;display:block;
+  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+#villainCard .vctext{flex:1;min-width:0;padding:0 14px 12px 12px;display:flex;flex-direction:column;gap:4px;
+  text-shadow:2px 2px 0 #000}
+#villainCard .vckick{font-size:10px;color:#b99be6;letter-spacing:.14em}
+#villainCard .vcname{font-size:22px;color:var(--gold2);letter-spacing:.16em;line-height:1.15}
+#villainCard .vcname i{display:block;font-style:normal;font-size:11px;color:var(--ink2);letter-spacing:.08em;margin-top:2px}
+#villainCard .vcrole{font-size:10px;color:var(--ink3);letter-spacing:.1em}
+#villainCard .vcline{font-size:13px;color:var(--ink);line-height:1.5;letter-spacing:.04em;margin-top:3px}
+#villainCard .vcen{font-size:10px;color:var(--ink2);line-height:1.45;letter-spacing:.02em;font-style:italic}
+#villainCard.go{animation:villainIn 3.6s ease forwards}
+#villainCard.go .vcart img{animation:villainRise 3.6s ease forwards}
+@keyframes villainIn{0%{opacity:0;transform:translateY(10px)}12%{opacity:1;transform:translateY(0)}
+  84%{opacity:1}100%{opacity:0}}
+@keyframes villainRise{0%{transform:translateY(8%)}14%{transform:translateY(0)}100%{transform:translateY(0)}}
+#villainBust{right:3%;top:3%;width:30%;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 6px 7px;background:rgba(5,6,11,.84);border:2px solid rgba(157,114,214,.7);text-align:center;
+  text-shadow:2px 2px 0 #000}
+#villainBust img{width:100%;height:auto;display:block}
+#villainBust b{font-size:12px;color:var(--gold2);letter-spacing:.1em}
+#villainBust span{font-size:9px;color:var(--ink2);letter-spacing:.02em;font-style:italic}
+#villainBust.go{animation:bustPop 2.8s ease forwards}
+@keyframes bustPop{0%{opacity:0;transform:scale(.8) rotate(-4deg)}12%{opacity:1;transform:scale(1.04) rotate(2deg)}
+  20%{opacity:1;transform:scale(1) rotate(0)}82%{opacity:1}100%{opacity:0}}
+@keyframes villainFade{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@media(max-width:420px){
+  #villainCard{height:44%}
+  #villainCard .vctext{padding:0 10px 9px 8px;gap:3px}
+  #villainCard .vcname{font-size:18px}
+  #villainCard .vcline{font-size:12px}
+  #villainCard .vckick,#villainCard .vcrole,#villainCard .vcen{font-size:9px}
+  #villainBust{width:34%}
+  #villainBust b{font-size:11px}
+  #villainBust span{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #stage.shaking,#stage.hit,.fnum{animation:none!important}
+  .fnum{opacity:1;transform:translate(-50%,-50%)}
+  #flash.go{animation:none!important;opacity:0!important}
+  #villainCard.go,#villainBust.go{animation-name:villainFade}
+  #villainCard.go .vcart img{animation:none}
+}
+
 /* 层间三选一 */
 #upgrade,#shop,#codex,#research,#routeDraft,#relicDraft,#archive,#leaderboard{position:fixed;inset:0;z-index:70;background:rgba(5,6,11,.94);
   display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto}
@@ -612,7 +670,196 @@ body{
   .scorebreakdown{grid-template-columns:1fr 1fr}
   .scoreactions{grid-template-columns:1fr}
 }
+/* ══════════════════════════════════════════════════════════════
+   凤凰涅槃 2.0 · 视觉、大屏三栏、立绘、双人连携、灯下抉择、编年史与跨端适配
+   ══════════════════════════════════════════════════════════════ */
+body.wx-capsule #app{padding-top:calc(52px + env(safe-area-inset-top,0px))}
+body.peeking-map #classTactic,body.peeking-map #routeDraft{background:rgba(5,6,11,.12)!important;pointer-events:none}
+body.peeking-map #classTactic .tacticbox,body.peeking-map #routeDraft .routebox{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(420px,94vw);
+  margin:0;padding:10px 14px;background:rgba(13,15,24,.92);border-color:var(--gold);pointer-events:auto
+}
+body.peeking-map #classTactic .tacticgrid,body.peeking-map #classTactic .tacticroundscore,
+body.peeking-map #classTactic .tacticintro,body.peeking-map #classTactic .thinkeyebrow,
+body.peeking-map #routeDraft .routecards,body.peeking-map #routeDraft .routeintro{display:none!important}
+.peekbar{display:flex;justify-content:center;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+.peekbtn{padding:6px 12px;border:1px solid var(--gold);background:#151a2a;color:var(--gold2);
+  font-family:var(--px);font-size:11px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.peekbtn:hover,.peekbtn.active{background:#211d1b;border-color:var(--gold2)}
+
+/* 角色立绘双层容器：WebP 立绘盖在像素画上方，离线或加载失败自动隐藏回退到像素 */
+.charav{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  background:#090b12;border:1px solid #303750;overflow:hidden;flex-shrink:0}
+.charav canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.charav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#hud .hudav{position:relative;width:44px;height:44px;flex-shrink:0;border:2px solid var(--gold3);background:#090b12;overflow:hidden}
+#hud .hudav canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+#hud .hudav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hcard .hcav{position:relative;width:64px;height:64px;margin:0 auto;border:2px solid #2b3150;background:#090b12;overflow:hidden}
+.hcard .hcav canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.hcard .hcav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hcard .hcteam{font-size:10px;color:var(--gold);letter-spacing:.06em;margin-top:2px}
+.hcard .hcalias{font-size:10px;color:var(--ink2)}
+.hcard:focus-visible,.upcard:focus-visible,.allybtn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* 单人同行助战选择器 */
+.allygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.allybtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;background:var(--bg2);
+  border:2px solid #2b3150;color:var(--ink2);font-family:var(--px);font-size:11px;font-weight:700;cursor:pointer}
+.allybtn.active{border-color:var(--gold2);color:var(--gold2);background:#1f1b13}
+.allybtn .charav{width:34px;height:34px;border-radius:2px}
+.allybtn small{font-size:9px;color:var(--ink3);line-height:1.2;text-align:center}
+.allybtn.active small{color:var(--gold)}
+.allybondnote{margin-top:8px;padding:8px 10px;background:#111522;border:1px solid var(--line);
+  font-size:11px;color:var(--ink);line-height:1.5}
+.allybondnote b{color:var(--gold2)}
+
+/* 菜单工具栏：4列×2排凑齐8格无空洞 */
+.menuutils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.teacherbar{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.teacherbtn{padding:10px 12px;background:linear-gradient(180deg,#1a2034,#121626);border:2px solid var(--gold3);
+  color:var(--ink);font-family:var(--px);font-size:11px;font-weight:700;cursor:pointer;text-align:left;line-height:1.4}
+.teacherbtn b{display:block;color:var(--gold2);font-size:12px;margin-bottom:2px}
+.teacherbtn:hover{border-color:var(--gold2)}
+.challengebar{margin-top:10px;padding:9px 10px;background:#10131f;border:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.challengebar input{flex:1;min-width:140px;background:#090b12;border:1px solid #303750;color:var(--ink);
+  font-family:var(--px);font-size:11px;padding:7px 9px}
+.challengebar button{padding:7px 11px;background:#1c2236;border:1px solid var(--gold3);color:var(--gold2);
+  font-family:var(--px);font-size:11px;font-weight:700;cursor:pointer}
+
+/* 双人羁绊连携切入横幅（不拦截操作） */
+#duoBanner{position:absolute;left:4%;right:4%;top:6%;z-index:24;pointer-events:none;opacity:0;
+  display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:linear-gradient(90deg,rgba(13,15,24,.94),rgba(33,24,18,.94),rgba(13,15,24,.94));
+  border:2px solid var(--gold2);box-shadow:0 0 24px rgba(232,207,149,.35)}
+#duoBanner.go{animation:duoPop 3.2s ease forwards}
+@keyframes duoPop{0%{opacity:0;transform:translateY(-10px) scale(.96)}10%{opacity:1;transform:translateY(0) scale(1)}82%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+#duoBanner .duoports{display:flex;gap:4px;flex-shrink:0}
+#duoBanner .duoports img,#duoBanner .duoports canvas{width:42px;height:42px;object-fit:cover;border:1px solid var(--gold);background:#090b12;image-rendering:pixelated}
+#duoBanner .duotxt{min-width:0;flex:1;text-shadow:1px 1px 0 #000}
+#duoBanner .duotxt b{display:block;font-size:13px;color:var(--gold2);letter-spacing:.1em}
+#duoBanner .duotxt span{display:block;font-size:11px;color:var(--ink);line-height:1.35;margin-top:2px}
+#duoBanner .duotxt em{display:block;font-style:normal;font-size:10px;color:#7ed69a;margin-top:2px}
+@media(prefers-reduced-motion:reduce){#duoBanner.go{animation-name:villainFade}}
+
+/* 狼先生的灯下问答 · 谷地抉择 / 教师速成 / 班级编年史 */
+#fateModal,#teacherGuide,#chronicleModal{position:fixed;inset:0;z-index:74;background:rgba(5,6,11,.94);
+  display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto}
+.fatebox,.guidebox,.chronbox{width:min(760px,96vw);background:var(--bg2);border:2px solid var(--gold);padding:18px}
+.fatehead{display:flex;gap:14px;align-items:center;margin-bottom:12px;padding:12px;background:#10131f;border:1px solid var(--line)}
+.fatehead .charav{width:64px;height:64px;border:2px solid var(--gold3)}
+.fatehead h2{margin:0;color:var(--gold2);font-size:20px;letter-spacing:.1em}
+.fatehead .fatescene{font-size:11px;color:var(--gold);margin-top:3px}
+.fateprompt{font-size:13px;color:var(--ink);line-height:1.7;padding:10px 12px;background:#0e121e;border-left:3px solid var(--gold);margin-bottom:12px}
+.fatecards{display:grid;gap:10px}
+.fatecard{background:#111522;border:2px solid #303750;padding:12px;display:grid;gap:6px}
+.fatecard.picked{border-color:var(--gold2);background:#1b1812}
+.fatecardtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fatecardtop b{color:var(--gold2);font-size:14px}
+.fatecardtop span{font-size:10px;color:var(--ink2);font-style:italic}
+.fateeffect{font-size:12px;color:#8ee0a6;line-height:1.5}
+.fatecost{font-size:11px;color:#f5a387;line-height:1.45}
+.fateactions{display:flex;gap:8px;margin-top:4px;align-items:center;flex-wrap:wrap}
+.fatevote{padding:5px 10px;background:#1b2238;border:1px solid #41a6f6;color:#9cd1ff;font-family:var(--px);font-size:11px;font-weight:700;cursor:pointer}
+.fatepick{padding:6px 14px;background:#2a2212;border:1px solid var(--gold2);color:var(--gold2);font-family:var(--px);font-size:11px;font-weight:700;cursor:pointer;margin-left:auto}
+.fatepick:disabled{opacity:.4;cursor:not-allowed}
+
+.guidesteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.guidestep{background:#111522;border:1px solid #303750;padding:12px;line-height:1.6;font-size:12px;color:var(--ink)}
+.guidestep b{display:block;color:var(--gold2);font-size:13px;margin-bottom:4px}
+.chronlist{display:grid;gap:8px;margin:12px 0;max-height:55vh;overflow:auto}
+.chronrow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 12px;background:#111522;border:1px solid #303750;align-items:center}
+.chronrow b{color:var(--gold2);font-size:13px}
+.chronrow span{display:block;font-size:11px;color:var(--ink2);margin-top:3px;line-height:1.45}
+.chronrow strong{font-size:18px;color:var(--yellow)}
+.chronbadge{display:inline-block;padding:2px 6px;background:#1e263d;border:1px solid var(--gold3);color:var(--gold2);font-size:10px;margin-right:6px}
+
+/* 图鉴三页签 */
+.codextabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px}
+.codextab{padding:8px 6px;background:#111522;border:2px solid #2b3150;color:var(--ink2);font-family:var(--px);font-size:12px;font-weight:700;cursor:pointer}
+.codextab.active{border-color:var(--gold2);color:var(--gold2);background:#1f1b13}
+.bondcard{display:flex;gap:10px;padding:10px;background:#111522;border:1px solid #303750;margin-bottom:8px;align-items:center}
+.bondcard.lit{border-color:var(--gold)}
+.bondcard.dim{opacity:.58}
+.bondcard .duoports{display:flex;gap:4px;flex-shrink:0}
+.bondcard .duoports img,.bondcard .duoports canvas{width:44px;height:44px;object-fit:cover;border:1px solid #303750;background:#090b12;image-rendering:pixelated}
+.bondcard b{display:block;color:var(--gold2);font-size:13px}
+.bondcard span{display:block;font-size:11px;color:var(--ink);line-height:1.45;margin-top:2px}
+.bondcard small{display:block;font-size:10px;color:var(--ink2);margin-top:2px}
+
+/* 结算可见海报预览 + 微信分享卡 */
+.posterpreview{margin:10px auto 0;max-width:340px;border:2px solid var(--gold3);background:#070910;overflow:hidden}
+.posterpreview img,.posterpreview canvas{display:block;width:100%;height:auto}
+.scoreactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.scoreactions.wide3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* 全屏看景 */
+#classJudge.scene-full .judgebox{width:min(1360px,98vw);max-width:none}
+#classJudge.scene-full .judgeworld{grid-template-columns:1fr!important}
+#classJudge.scene-full .judgeworld>div:last-child{display:none}
+#classJudge.scene-full .thinkscene canvas{max-height:70vh;object-fit:contain;margin:0 auto;display:block}
+.scenebar{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.scenebtn{padding:5px 10px;background:#161d30;border:1px solid var(--gold3);color:var(--gold2);
+  font-family:var(--px);font-size:10px;font-weight:700;cursor:pointer}
+
+/* 口径切换条（存档弹窗） */
+.lexbox{margin-top:10px;padding:10px;background:#10131f;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lexbox span{font-size:11px;color:var(--ink2)}
+.lexbox b{color:var(--gold2)}
+.lexbtns{display:flex;gap:6px}
+.lexbtn{padding:6px 10px;background:#141726;border:1px solid #303750;color:var(--ink2);font-family:var(--px);font-size:11px;font-weight:700;cursor:pointer}
+.lexbtn.active{border-color:var(--gold2);color:var(--gold2);background:#201b12}
+
+/* 修复 391px–680px 手机区间布局挤压与横向溢出 */
+@media(max-width:680px){
+  .judgeworld{grid-template-columns:1fr!important}
+  #game>.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #game>.row .btn{padding:8px 3px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menuutils{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guidesteps{grid-template-columns:1fr}
+  .allygrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .scoreactions.wide3{grid-template-columns:1fr 1fr}
+  .heroes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 16:9 希沃智慧大屏 / 桌面宽屏三栏零滚动驾驶舱 */
+@media(min-width:980px) and (min-height:620px){
+  #app{max-width:min(1240px,96vw)}
+  #menu,#classSetup,#over{max-width:960px;margin:0 auto}
+  .heroes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #classSetup .seatlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #classJudge .judgebox{max-width:1140px;width:95vw}
+  #classJudge .judgeworld{grid-template-columns:minmax(420px,1.15fr) minmax(380px,1fr);gap:20px}
+  #game:not(.hidden){
+    display:grid;
+    grid-template-columns:300px minmax(420px,min(68vh,620px)) 270px;
+    grid-template-rows:auto auto 1fr;
+    gap:10px 16px;
+    align-items:start;
+    justify-content:center;
+    max-width:1240px;
+    margin:0 auto;
+    padding-top:6px;
+  }
+  #game:not(.hidden)>#hud{grid-column:1;grid-row:1;margin:0}
+  #game:not(.hidden)>#classHud{grid-column:1;grid-row:2/4;margin:0;align-self:stretch}
+  #game:not(.hidden)>#stage{grid-column:2;grid-row:1/3;margin:0;width:100%}
+  #game:not(.hidden)>#tip{grid-column:2;grid-row:3;margin:0;font-size:13px;padding:10px 14px}
+  #game:not(.hidden)>#pad{grid-column:3;grid-row:1/2;margin:10px auto 0;align-self:end}
+  #game:not(.hidden)>.row{
+    grid-column:3;grid-row:2/4;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;align-self:start
+  }
+  #game:not(.hidden)>.row .btn{padding:11px 8px;font-size:12px}
+  #game:not(.hidden)>.row #btnSkill{grid-column:1/3;padding:13px 10px;font-size:13px}
+  .pbtn{width:68px;height:68px}
+  .pbtn.wait{font-size:11px}
+}
+
 </style>
+
+<link rel="icon" type="image/png" sizes="32x32" href="icons/visual-20261005/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/visual-20261005/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/visual-20261005/apple-touch-icon.png">
 </head>
 <body>
 
@@ -640,12 +887,24 @@ body{
       <div class="sectionhead" style="margin-top:10px">选 择 挑 战 契 约</div>
       <div class="heatgrid" id="singleHeat"></div>
       <div class="heroes" id="heroList" style="margin-top:10px"></div>
+      <div class="sectionhead" style="margin-top:12px">同 行 助 战 · 双 人 羁 绊 连 携</div>
+      <div class="allygrid" id="allyPicker"></div>
+      <div class="allybondnote" id="allyBondNote">施放职业技时，同行星徒会同步触发连携效果并点亮羁绊图鉴。</div>
+    </div>
+    <div class="teacherbar">
+      <button class="teacherbtn" id="btnTeacherGuide"><b>30 秒开课指南 · 试演</b>零备课投屏带班，一键体验一轮</button>
+      <button class="teacherbtn" id="btnChronicleTop"><b>远征编年史</b>班级与个人历次通关记录</button>
+    </div>
+    <div class="challengebar">
+      <input id="challengeInput" maxlength="240" placeholder="粘贴好友战书口令（SD2-...）同图竞速" autocomplete="off">
+      <button id="btnChallengeGo">应战同图</button>
     </div>
     <div class="menuutils">
       <button class="menuutil" id="btnArchive"><b>远征存档</b>续玩与备份</button>
       <button class="menuutil" id="btnRanks"><b>远征榜单</b>本机与云端</button>
-      <button class="menuutil" id="btnCodex"><b>黑域图鉴</b>敌人档案</button>
-      <button class="menuutil" id="btnResearch"><b>黑域研究</b>谜卷与收藏</button>
+      <button class="menuutil" id="btnCodex"><b>黑域图鉴</b>敌影·首领·羁绊</button>
+      <button class="menuutil" id="btnResearch"><b>黑域研究</b>谜卷·遗物·共鸣</button>
+      <button class="menuutil" id="btnChronicle"><b>远征编年史</b>荣誉册</button>
       <button class="menuutil" id="btnHow"><b>怎么玩</b>规则说明</button>
       <button class="menuutil" id="btnMenuAudio"><b>声音工坊</b><span id="menuAudioState">音效与音乐全开</span></button>
       <button class="menuutil" id="btnInstall"><b>装到主屏</b><span id="installState">像 App 一样打开</span></button>
@@ -702,7 +961,7 @@ body{
   <!-- 游戏 -->
   <div id="game" class="screen hidden">
     <div id="hud">
-      <canvas id="hudCv" width="16" height="16"></canvas>
+      <div class="hudav"><canvas id="hudCv" width="16" height="16"></canvas><img id="hudImg" alt="" style="display:none" onerror="this.style.display='none'"></div>
       <div class="hudmid">
         <div class="hudtop"><b id="hName">瑾</b><span id="hFloor">第一层</span></div>
         <div class="bar" id="hpBar"><i id="hpFill" style="width:100%"></i></div>
@@ -725,20 +984,20 @@ body{
       <div class="classroster" id="classRoster"></div>
     </div>
 
-    <div id="stage"><canvas id="cv" width="144" height="144"></canvas><div id="fx"></div><div id="chapter"></div></div>
+    <div id="stage"><canvas id="cv" width="144" height="144"></canvas><div id="fx"></div><div id="chapter"></div><div id="villainCard" role="status" aria-live="polite"></div><div id="villainBust" role="status" aria-live="polite"></div><div id="duoBanner" role="status" aria-live="polite"></div></div>
 
     <div id="tip">格子上亮起<b>红叉</b> = 下回合那里会挨打，<b>走开就能躲掉</b></div>
 
     <div id="pad">
-      <button class="pbtn ghost"></button>
-      <button class="pbtn" data-d="u"><svg viewBox="0 0 16 16"><polygon points="8,3 13.5,11 2.5,11"/></svg></button>
-      <button class="pbtn ghost"></button>
-      <button class="pbtn" data-d="l"><svg viewBox="0 0 16 16"><polygon points="3,8 11,2.5 11,13.5"/></svg></button>
-      <button class="pbtn wait" data-d="w">等一回合</button>
-      <button class="pbtn" data-d="r"><svg viewBox="0 0 16 16"><polygon points="13,8 5,2.5 5,13.5"/></svg></button>
-      <button class="pbtn ghost"></button>
-      <button class="pbtn" data-d="d"><svg viewBox="0 0 16 16"><polygon points="8,13 13.5,5 2.5,5"/></svg></button>
-      <button class="pbtn ghost"></button>
+      <button class="pbtn ghost" tabindex="-1" aria-hidden="true" disabled></button>
+      <button class="pbtn" data-d="u" aria-label="向上移动"><svg viewBox="0 0 16 16"><polygon points="8,3 13.5,11 2.5,11"/></svg></button>
+      <button class="pbtn ghost" tabindex="-1" aria-hidden="true" disabled></button>
+      <button class="pbtn" data-d="l" aria-label="向左移动"><svg viewBox="0 0 16 16"><polygon points="3,8 11,2.5 11,13.5"/></svg></button>
+      <button class="pbtn wait" data-d="w" aria-label="原地等待一回合">等一回合</button>
+      <button class="pbtn" data-d="r" aria-label="向右移动"><svg viewBox="0 0 16 16"><polygon points="13,8 5,2.5 5,13.5"/></svg></button>
+      <button class="pbtn ghost" tabindex="-1" aria-hidden="true" disabled></button>
+      <button class="pbtn" data-d="d" aria-label="向下移动"><svg viewBox="0 0 16 16"><polygon points="8,13 13.5,5 2.5,5"/></svg></button>
+      <button class="pbtn ghost" tabindex="-1" aria-hidden="true" disabled></button>
     </div>
 
     <div class="row">
@@ -775,6 +1034,11 @@ body{
   <div id="codex" class="hidden">
     <div class="cxbox">
       <h2>黑 域 图 鉴</h2>
+      <div class="codextabs" id="codexTabs">
+        <button class="codextab active" data-codex-tab="mobs">黑域敌影</button>
+        <button class="codextab" data-codex-tab="villains">幕后首领</button>
+        <button class="codextab" data-codex-tab="bonds">星徒羁绊</button>
+      </div>
       <div id="cxList"></div>
       <div class="row" style="margin-top:14px"><button class="btn" id="btnCxClose">回去</button></div>
     </div>
@@ -793,6 +1057,7 @@ body{
   <div id="routeDraft" class="hidden">
     <div class="routebox">
       <h2>下 一 层 走 哪 条 路</h2>
+      <div class="peekbar"><button class="peekbtn" data-peek-map="1">偷看当前地形</button></div>
       <div class="routeintro" id="routeIntro"></div>
       <div class="routecards" id="routeCards"></div>
     </div>
@@ -822,7 +1087,14 @@ body{
         </div>
         <div class="panelmsg" id="archiveMsg"></div>
       </div>
-      <button class="btn" id="btnArchiveClose">回到主菜单</button>
+      <div class="lexbox">
+        <span>用词口径：<b id="lexCurrentLabel">课堂版</b>（仅换界面称呼，不改任何存档与数值）</span>
+        <div class="lexbtns">
+          <button class="lexbtn active" data-lex-mode="classroom">课堂版</button>
+          <button class="lexbtn" data-lex-mode="store">微信围桌版</button>
+        </div>
+      </div>
+      <button class="btn" id="btnArchiveClose" style="margin-top:10px">回到主菜单</button>
     </div>
   </div>
 
@@ -868,12 +1140,15 @@ body{
     <div class="sum" id="overSum"></div>
     <button class="btn scorecalc" id="btnScoreNow">立即计算积分</button>
     <div class="scorereport hidden" id="scoreReport"></div>
-    <div class="scoreactions hidden" id="scoreActions">
-      <button class="btn" id="btnSavePoster">保存战绩图片</button>
-      <button class="btn" id="btnSharePoster">分享战绩</button>
+    <div class="posterpreview hidden" id="posterPreview"><img id="posterPreviewImg" alt="本局战绩海报预览"></div>
+    <div class="scoreactions wide3 hidden" id="scoreActions">
+      <button class="btn" id="btnSavePoster">下载竖版海报</button>
+      <button class="btn" id="btnWxCard">微信分享卡 5:4</button>
+      <button class="btn" id="btnSharePoster">复制战书 / 分享</button>
     </div>
     <div class="scorestatus" id="scoreStatus"></div>
     <canvas id="scoreCanvas" width="1080" height="1440" class="hidden"></canvas>
+    <canvas id="wxCardCanvas" width="1000" height="800" class="hidden"></canvas>
     <div class="row">
       <button class="btn" id="btnAgain">再来一局</button>
       <button class="btn" id="btnMenu">换英雄</button>
@@ -896,6 +1171,7 @@ body{
         </div>
         <div class="thinkmeta"><b id="thinkSeat">全员共同作答</b><span id="thinkChapter">第一章 · 旧课堂</span></div>
         <div class="thinkpips" id="thinkPips"></div>
+        <div class="scenebar"><button class="scenebtn" id="btnSceneFull">全屏看景</button><button class="scenebtn" id="btnEggHint">异闻线索</button></div>
         <div class="thinklore" id="thinkLore"><b>景册札记</b>　窗里留着一盏很晚才熄的灯。</div>
         <div class="judgeworldcopy" id="thinkNote">五或六道题攒成一轮；出题时地图保持静止，不需要逐题确认。</div>
       </div>
@@ -927,6 +1203,7 @@ body{
   <div class="tacticbox">
     <div class="thinkeyebrow">谋 略 阶 段 · 每 轮 只 选 一 计</div>
     <h2 id="tacticTitle">本轮用哪一计？</h2>
+    <div class="peekbar"><button class="peekbtn" data-peek-map="1">偷看本层地形</button></div>
     <div class="tacticintro" id="tacticIntro">行动点比以前更珍贵。读地图、看敌人，再从三张计谋中选一张改变本轮打法。</div>
     <div class="tacticroundscore" id="tacticRoundScore"></div>
     <div class="tacticgrid" id="tacticCards"></div>
@@ -941,6 +1218,53 @@ body{
     <div class="actionplayers" id="actionPlayers"></div>
     <button class="actionclose" id="btnActionClose">回到地图</button>
     <button class="actionclose danger" id="btnEndActions">放弃剩余行动 · 敌人行动</button>
+  </div>
+</div>
+
+
+<div id="fateModal" class="hidden" role="dialog" aria-modal="true" aria-label="狼先生的灯下问答">
+  <div class="fatebox">
+    <div class="fatehead">
+      <div class="charav"><canvas id="fateWolfCv" width="16" height="16"></canvas><img src="assets/characters-20261228/wolf.webp" alt="狼先生" onerror="this.style.display='none'"></div>
+      <div>
+        <h2 id="fateTitle">狼先生的灯下问答</h2>
+        <div class="fatescene" id="fateScene">旧课堂 · 暮色窗台</div>
+      </div>
+    </div>
+    <div class="fateprompt" id="fatePrompt"></div>
+    <div class="fatecards" id="fateCards"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="btnFateConfirm" disabled>请先选定一策</button>
+    </div>
+  </div>
+</div>
+
+<div id="teacherGuide" class="hidden" role="dialog" aria-modal="true" aria-label="30秒开课指南">
+  <div class="guidebox">
+    <h2 style="color:var(--gold2);margin:0 0 6px;letter-spacing:.12em">30 秒零备课开课指南</h2>
+    <div style="font-size:12px;color:var(--ink2);line-height:1.6">不用提前录题，不用学生带设备。打开大屏，用你手头现成的试卷、口头提问或课件就能直接带班。</div>
+    <div class="guidesteps">
+      <div class="guidestep"><b>第一步 · 静景攒题</b>屏幕上展示《世界景册》静止风景（可点「全屏看景」与寻找隐藏异闻），全班一起答完 5 到 6 题。</div>
+      <div class="guidestep"><b>第二步 · 一屏倍率</b>每人只点一次 ×1 / ×2 / ×3（零淘汰保底参与），一键算出全队行动点与本轮积分。</div>
+      <div class="guidestep"><b>第三步 · 共商计谋</b>点「偷看本层地形」看清红叉、机关与星火桶，再从 3 到 4 张计谋中票选一张破局。</div>
+      <div class="guidestep"><b>第四步 · 接力连携</b>每位星徒走完会留下「接力遗泽」（回春泉/反弹壁/震荡区/破绽记号等），双人配合还能触发羁绊特效。</div>
+    </div>
+    <div class="row">
+      <button class="btn skillbtn" id="btnTeacherDemo">一键体验一轮试演（3 人小队）</button>
+      <button class="btn" id="btnGuideClose">我明白了</button>
+    </div>
+  </div>
+</div>
+
+<div id="chronicleModal" class="hidden" role="dialog" aria-modal="true" aria-label="远征编年史">
+  <div class="chronbox">
+    <h2 style="color:var(--gold2);margin:0 0 4px;letter-spacing:.12em">远 征 编 年 史</h2>
+    <div style="font-size:12px;color:var(--ink2);line-height:1.5">记录本设备历次真实完成的小队与个人远征荣誉，永不上传任何学生姓名。</div>
+    <div class="chronlist" id="chronList"></div>
+    <div class="row">
+      <button class="btn" id="btnChronClear">清空编年史</button>
+      <button class="btn" id="btnChronClose">合上册子</button>
+    </div>
   </div>
 </div>
 
@@ -1850,27 +2174,163 @@ stairs:[
 '..........mmmm..',
 '................',
 '................',
+'................'],
+/* rui */
+rui:[
+'................',
+'...kk......kk...',
+'..keek....keek..',
+'..kewee..wewek..',
+'..ewwwwwwwwwwe..',
+'..ewkwwbbwwkwe..',
+'..ewwewwwwwewe..',
+'..ewwwekkewwwe..',
+'...ewwwwwwwwe...',
+'..kbbbbbbbbbbk..',
+'.kbbwwbbbbwwbbk.',
+'.kbbewwwwwwbbbk.',
+'..kbbwweewbbbk..',
+'...kddk..kddk...',
+'...kwwk..kwwk...',
+'................'],
+/* zi */
+zi:[
+'..y.y......y.y..',
+'..yy..k..k..yy..',
+'...ykkcmmckky...',
+'...kccmmcmcck...',
+'..kcmwmmmmwmck..',
+'..kcwkm..mkwck..',
+'..kcmmmmmmmmck..',
+'...kcckkkkcck...',
+'...kttttttttk...',
+'..kmmyymmyymmk..',
+'.kmmtmyyyymtmmk.',
+'.kmmttmmmmttmmk.',
+'..kmcck..kccmk..',
+'...kcck..kcck...',
+'...kkkk..kkkk...',
+'................'],
+/* xin */
+xin:[
+'................',
+'....cckcckcc....',
+'...cckcccckcc...',
+'..kbbkttttkbbk..',
+'.kbwktwwwwtkwbk.',
+'.kbwktwkkwtkwbk.',
+'.kbbkttttttbbk..',
+'..kccwkkkkwcck..',
+'...kooooooook...',
+'..koowoooowook..',
+'.kfoowooooowofk.',
+'..kccooooooocck.',
+'...kcck..kcck...',
+'...kkkk..kkkk...',
+'................',
+'................'],
+/* wolf */
+wolf:[
+'................',
+'..kk........kk..',
+'.keek......keek.',
+'.kedekkkkkkedek.',
+'..edeeeeeeeeed..',
+'..edewkeeekwed..',
+'..edeeeeeeeeed..',
+'..eeddekkeddee..',
+'...eeeettteee...',
+'..ksssmmmmsssk..',
+'.kssmmtyytmmssk.',
+'.kssmmttttmmssk.',
+'..ksssmmmmsssk..',
+'...kddk..kddk...',
+'...kkkk..kkkk...',
+'................'],
+/* barrel */
+barrel:[
+'................',
+'....kkkkkkkk....',
+'...kffooofffk...',
+'..kddddddddddk..',
+'..kfooyyyyofok..',
+'..kfooyrryofok..',
+'..kforyyyrofok..',
+'..kddddddddddk..',
+'..kfooyrryofok..',
+'..kfooyyyyofok..',
+'..kfffoooofffk..',
+'..kddddddddddk..',
+'...kffccccffk...',
+'....kkkkkkkk....',
+'................',
 '................']
 };
 
-/* ---------- 英雄（技能全部字段化：三选一强化直接加这些字段） ---------- */
+/* ---------- 英雄（对齐自鸣棋 2.0 最新正典：八位星徒） ---------- */
 const HEROES=[
- {id:'jin', name:'瑾', spr:'jin', animal:'赤狐', role:'争头名 · 暴击',
-  hp:20, atk:3, crit:0.30, tag:'爆发',active:'狐火伏击',
-  skill:'三成几率打出<b>双倍伤害</b>；职业技让下一击必暴击并破甲。', desc:'专门拆掉最危险的目标。'},
- {id:'wen', name:'文', spr:'wen', animal:'雪狼', role:'觉醒者 · 背水狂化',
-  hp:24, atk:2, berserk:5, tag:'逆转',active:'雪狼逆誓',
-  skill:'<b>血越少，打得越狠</b>；职业技以 4 血换三次强攻。', desc:'风险最高，逆风翻盘最强。'},
- {id:'xi',  name:'晰', spr:'xi', animal:'弗莱明巨兔', role:'软抵抗 · 吸血快刃',
-  hp:16, atk:3, lifesteal:1, tag:'续航',active:'兔跃回春',
-  skill:'每打中一次<b>回 1 点血</b>；职业技为自己和全队治疗。', desc:'最可靠的队伍续航核心。'},
- {id:'hao', name:'浩', spr:'hao', animal:'原牛', role:'护守者 · 反弹之墙',
-  hp:28, atk:2, reflect:2, tag:'坚壁',active:'原牛守阵',
-  skill:'挨打时<b>反弹 2 点</b>；职业技给自己和相邻队友星盾。', desc:'站位正确就能替全队省血。'},
- {id:'hai', name:'海', spr:'hai', animal:'驼鹿', role:'街舞者 · 震荡波',
-  hp:22, atk:3, splash:1, tag:'群攻',active:'驼鹿震场',
-  skill:'攻击会<b>震到旁边敌人</b>；职业技把近敌推向机关。', desc:'地形越复杂，它越能整活。'}
+ {id:'jin', name:'瑾', spr:'jin', animal:'赤狐', alias:'破浪争先', team:'破浪队', sign:'水瓶',
+  role:'争头名 · 暴击', hp:20, atk:3, crit:0.30, tag:'爆发', active:'狐火伏击',
+  quote:'从最强的人那里拿，才算数。',
+  skill:'三成几率打出<b>双倍伤害</b>；职业技让下一击必暴击并破甲。',
+  desc:'破浪队的收官利刃，专门拆掉最危险的目标。她绝不从弱者身上偷分。'},
+ {id:'wen', name:'文', spr:'wen', animal:'雪狼', alias:'觉醒长明', team:'挑战者队', sign:'狮子',
+  role:'觉醒者 · 背水狂化', hp:24, atk:2, berserk:5, tag:'逆转', active:'雪狼逆誓',
+  quote:'等我醒过来那一天，你们就知道我是谁了。',
+  skill:'<b>血越少，打得越狠</b>；每层首次跌破半血获星盾；职业技以 4 血换三次强攻。',
+  desc:'懂得在悬崖边收住脚步的雪狼少女。风险最高，逆风翻盘最强。'},
+ {id:'xi',  name:'晰', spr:'xi', animal:'弗莱明巨兔', alias:'月糖快刃', team:'破浪队', sign:'双鱼',
+  role:'软抵抗 · 吸血快刃', hp:16, atk:3, lifesteal:1, tag:'续航', active:'兔跃回春',
+  quote:'我不怕风暴，我正在学习驾驭我的船。',
+  skill:'每打中一次<b>回 1 点血</b>；职业技为自己和全队治疗。',
+  desc:'茶会里总能发现被忽略细节的巨兔少女，最可靠的队伍续航核心。'},
+ {id:'hao', name:'浩', spr:'hao', animal:'原牛', alias:'不动如山', team:'压舱队', sign:'水瓶',
+  role:'护守者 · 反弹之墙', hp:28, atk:2, reflect:2, tag:'坚壁', active:'原牛守阵',
+  quote:'最好的防守，是从不冒犯。',
+  skill:'挨打时<b>反弹 2 点</b>；职业技给自己和相邻队友星盾。',
+  desc:'在压舱队负责扛住冲击的原牛少年。站位正确就能替全队省下血量。'},
+ {id:'hai', name:'海', spr:'hai', animal:'驼鹿', alias:'震步领舞', team:'压舱队', sign:'射手',
+  role:'街舞者 · 震荡波', hp:22, atk:3, splash:1, tag:'群攻', active:'驼鹿震场',
+  quote:'你值得你的爱与关怀。',
+  skill:'攻击会<b>震到旁边敌人</b>；职业技击退近敌引发撞墙或连撞机关。',
+  desc:'压舱队长，地形越复杂，她越能踩着鼓点掀翻整片场子。'},
+ {id:'rui', name:'睿', spr:'rui', animal:'雪豹', alias:'冰析学者', team:'立学元老', sign:'水瓶',
+  role:'唯一落点 · 穿甲狙击', hp:18, atk:3, pierce:2, tag:'穿甲', active:'冰析解题',
+  quote:'每一道难题，都有唯一落点。',
+  skill:'攻击<b>无视 2 点护甲</b>；职业技向三格内直线敌人穿甲狙击并标破绽。',
+  desc:'银框眼镜后的雪豹少年，重甲与铁网阵的天然克星。'},
+ {id:'zi',  name:'梓', spr:'zi', animal:'梅花鹿', alias:'归星先见', team:'初代首徒', sign:'处女',
+  role:'归星先见 · 星轨跃迁', hp:20, atk:3, foresight:2, tag:'先见', active:'星轨引路',
+  quote:'走得再远，我的课桌一直在这里。',
+  skill:'每层首击附带<b>先见星伤 +2</b>；职业技跃迁至安全格获星盾并震伤邻敌。',
+  desc:'总能先看出哪一步最要紧的初代首徒，用星轨替全队开出活路。'},
+ {id:'xin', name:'欣', spr:'xin', animal:'刺猬', alias:'八返不熄', team:'初代五人', sign:'射手',
+  role:'无声边界 · 八返复起', hp:22, atk:2, reflect:1, revive:1, tag:'不熄', active:'无声界域',
+  quote:'跌倒七次，也会站起来八次。',
+  skill:'挨打反伤 1 点；每局（课堂每章）首次致命伤<b>半血复起</b>；职业技获盾震退邻敌。',
+  desc:'戴着无声耳机的刺猬少女。只要边界还在，她就能再站起来一次。'}
 ];
+
+/* ---------- 立绘资源（有图则用，缺图或离线自动回退 16×16 像素） ---------- */
+const PORTRAIT_DIR='assets/characters-20261228/';
+const PORTRAIT_ID_MAP={tiger:'hui'};
+const PORTRAIT_CACHE={};
+function portraitKey(id){return PORTRAIT_ID_MAP[id]||id;}
+function portraitUrl(id){return PORTRAIT_DIR+portraitKey(id)+'.webp';}
+function portraitImg(id,alt,cls){
+  return '<img class="'+(cls||'')+'" alt="'+htmlSafe(alt||'')+'" decoding="async" loading="lazy" '+
+    'src="'+portraitUrl(id)+'" onerror="this.style.display=\x27none\x27">';
+}
+function preloadPortraits(){
+  if(typeof Image==='undefined'||NETWORK_DISABLED)return;
+  ['jin','wen','xi','hao','hai','rui','zi','xin','xuan','hui','ye','hang','yin','parrot','wolf'].forEach(id=>{
+    if(PORTRAIT_CACHE[id])return;
+    const img=new Image();
+    img.onload=()=>{img._ok=true;PORTRAIT_CACHE[id]=img;};
+    img.onerror=()=>{img._ok=false;};
+    img.src=portraitUrl(id);
+  });
+}
 
 /* ---------- 敌人（boss 带 pattern：所有攻击一律预告，绝不偷袭） ---------- */
 const MOBS={
@@ -1938,10 +2398,10 @@ const MOBS={
          lore:'黑域头目。戴锁的少年，紫面具后只剩一道眼缝；他不杀你，他把你拖回来。',
          counter:'对策：锁链是一条直线，站到斜角就锁不住；被拖走别慌，他拖完要歇一拍。'},
   yin:  {name:'音',  spr:'yin',  hp:24, atk:5, coin:20, boss:true, pattern:'echo',
-         lore:'黑域头目。双声灰狼，一句唱两遍——她打的地方，下一回合还会再响一次。',
+         lore:'黑域边缘的歌者。双声灰狼，一句唱两遍——她打的地方，下一回合还会再响一次。',
          counter:'对策：红叉分两批，先躲这一拍的，再记住下一拍的回声位置。'},
   parrot:{name:'鹦鹉教授', spr:'parrot', hp:28, atk:5, coin:22, boss:true, pattern:'repeat',
-         lore:'黑域头目。胸前挂着复读机的学究，把场上别的敌人的招式原样复读一遍。',
+         lore:'复读灰塔之主。胸前挂着复读机的学究，把场上别的敌人的招式原样复读一遍。',
          counter:'对策：预告里写明他要学谁；先打掉那只，他就没得可学。'},
   ye:   {name:'叶王', spr:'ye',   hp:36, atk:6, coin:50, boss:true, pattern:'queen',
          lore:'黑域之主，网纹蟒女王。召影卒、十字重击，是这座地牢的尽头。',
@@ -1960,13 +2420,13 @@ const CHAPTERS=[
 ];
 const FLOORS=[
   {ch:0, mobs:['snake','crow','thief'],                         items:['potion','coin','chest','spike','spring']},
-  {ch:0, mobs:['snake','witch','bomber','trapper','slacker'],    items:['potion','sword','coin','mine','lever']},
+  {ch:0, mobs:['snake','witch','bomber','trapper','slacker'],    items:['potion','sword','coin','mine','lever','barrel']},
   {ch:0, mobs:['xuan','ram','medic'],                            items:['potion','chest','rift','rift','ward']},
   {ch:1, mobs:['shade','viper','wisp','splitter'],               items:['potion','coin','armor','spike','mine']},
-  {ch:1, mobs:['witch','summoner','medic','trapper','slacker'],  items:['potion','sword','chest','shrine','lever']},
+  {ch:1, mobs:['witch','summoner','medic','trapper','slacker'],  items:['potion','sword','chest','shrine','lever','barrel']},
   {ch:1, mobs:['tiger','viper','bomber','splitter'],             items:['potion','bomb','rift','rift','spring']},
   {ch:2, mobs:['shell','guard','ram','turret','thief'],          items:['potion','coin','armor','spike','ward']},
-  {ch:2, mobs:['guard','witch','summoner','turret','trapper','slacker'],items:['potion','sword','chest','shrine','lever','mine']},
+  {ch:2, mobs:['guard','witch','summoner','turret','trapper','slacker'],items:['potion','sword','chest','shrine','lever','mine','barrel']},
   {ch:2, mobs:['ye','guard','medic','bomber'],                   items:['potion','bomb','rift','rift','ward']}
 ];
 /* 二周目起，前两章头目从黑域其他头目里轮换（正典同为 SPECIAL 头目）。
@@ -1987,8 +2447,8 @@ function floorName(fi){ return CHAPTERS[FLOORS[fi].ch].name+' · 第'+(fi+1)+'�
 let G=null;
 let classEndArmed=false, classEndTimer=null;
 const SEAT_NAMES=['一号','二号','三号','四号','五号','六号'];
-const BATTLE_FIELDS=['hp','maxhp','atk','crit','berserk','lifesteal','reflect','splash','ward','px','py'];
-const PLAYER_SPECIAL_FIELDS=['skillStamp','skillPower','skillCharges'];
+const BATTLE_FIELDS=['hp','maxhp','atk','crit','berserk','lifesteal','reflect','splash','ward','pierce','foresight','revive','px','py'];
+const PLAYER_SPECIAL_FIELDS=['skillStamp','skillPower','skillCharges','reviveStamp','foresightStamp','cliffStamp'];
 const CLASS_RHYTHM_BATCH='batch', CLASS_RHYTHM_RELAY='relay';
 const CLASS_SCENE_CHAPTER='chapter', CLASS_SCENE_WANDER='wander', CLASS_SCENE_FIXED='fixed';
 const CLASS_EGGS_QUIET='quiet', CLASS_EGGS_NORMAL='normal', CLASS_EGGS_RICH='rich';
@@ -2029,7 +2489,23 @@ const MYSTERY_CASES=[
   {id:'crown',title:'叶王镇守的出口',prompt:'叶王明明能离开灰塔，为何始终守在最顶层楼梯旁？',
    clues:['楼梯背面刻着“向下封存”，并不是“向外通行”。','每当叶王离开三步，黑域裂痕就会扩大一圈。','旧档案把她称作“看守者”，却从未写过“囚徒”。'],
    answers:['她在等待更强的挑战者','楼梯其实是封印，她也在压住黑域','她忘记了离开的路线'],correct:1,
-   hint:'重新理解“守门”两个字：她守的是谁不能出来？',solution:'楼梯是一道向下的封印。叶王既是敌人，也是压住更深黑域的看守者。',reward:'lantern'}
+   hint:'重新理解“守门”两个字：她守的是谁不能出来？',solution:'楼梯是一道向下的封印。叶王既是敌人，也是压住更深黑域的看守者。',reward:'lantern'},
+  {id:'repeater',title:'第七拍失声的复读机',prompt:'鹦鹉教授留在灰塔讲台上的童声复读机齿轮仍在转，为何每读到第七拍就会突然空白一秒？',
+   clues:['磁带表面没有磨损，但每隔六句标准答案，第七句的声纹就被人为剪成了慢半拍的停顿。','灰塔档案记载：这批录音采自被迫保持沉默的学徒，唯有一名学院俘虏在录音时偷偷用了慢字咒。','把空白处连起来听，不是杂音，而是有人一字一顿敲出的回谷路线。'],
+   answers:['复读机发条老化，每隔六拍就会卡齿一次','被录下声音的学徒混入了慢字咒，用停顿藏住了回家的路','鹦鹉教授故意留出空白，方便抽查背诵'],correct:1,
+   hint:'机器没有坏；注意第二条里的慢字咒和第三条里空白处连起来的内容。',solution:'快话能被篡改，慢话改不了。学徒没有顺从复读，而是把停顿写成了留给同伴的路标。',reward:'ironrule'},
+  {id:'falseal',title:'第一千零二枚铜印',prompt:'边境档案室里躺着两份盖着 MYSKME 印记的撤退令，哪一份才是狼先生亲手盖下的真令？',
+   clues:['甲令上的印泥带着金属撞击的深凹痕，乙令边缘却沾着一点刚好烫嘴的南风茶水渍。','灰塔密报写明：叶王集团第一千零二号伪印落印时会发出清脆响声，且字迹五分钟后便会洇散。','铺在档案室门口的三屿苦竹根，主动绕开了送来甲令那名信使的脚印。'],
+   answers:['印痕更深、落印有清脆响声的甲令','沾着茶渍、五分钟后字迹仍未洇散的乙令','两份都是叶王伪造的诱敌令'],correct:1,
+   hint:'真印不出声，假印响得很；再看看三屿苦竹的根绕开了谁。',solution:'叶王能仿出铜印的笔画，仿不出呵气落印的安静与茶温。苦竹绕开欺骗者，乙令才是真信。',reward:'teapot'},
+  {id:'goldcage',title:'门朝里开的金笼',prompt:'金笼回廊尽头的牢门根本没上锁，钥匙就摆在笼心石桌上，为何追查小队绝不能迈进去拿？',
+   clues:['笼门合页装在里侧，门扇只朝内开；一旦跨过门槛，风压就会把门轻轻带上。','门槛石砖上贴着半张叶王的扭话符，所有迈入者喊出的“快退”传到门外都会变成“快来”。','用三步回身术查看地砖，门前那串向里的脚印没有脚跟受力，是雾织者画出的假象。'],
+   answers:['前队已经走进笼里拿到了钥匙，应该立刻跟进','钥匙是诱饵；脚印是假象，跨进门槛就会被扭话符反锁在笼内','只要跑得够快，就能在扭话符生效前抢出钥匙'],correct:1,
+   hint:'先核对脚印是不是真人留下的，再想一想在里面喊“快退”，门外会听见什么。',solution:'最好的囚笼从不靠铁锁，而是用钥匙做饵让人自愿迈步。识破假脚印，笼子就只是一圈空木头。',reward:'goldleaf'},
+  {id:'ashfire',title:'无月夜不灭的余烬',prompt:'八月十五无名之原大雨倾盆，黑潮退去后，场地中央那一小簇余烬为何到天亮仍未熄灭？',
+   clues:['灰烬底下没有火油，只有半截碎裂的薪火陶罐，罐口朝下扣住了一小团干热的空气。','余烬四周压着几片五月提前变金的银杏叶，叶脉里的树脂遇热凝成了挡雨的薄壳。','泥地上的脚印从四个方向聚拢到火边，用身体挡了一夜风，天亮离开时却合成了同一个方向。'],
+   answers:['天之国落下的雷火自带神力，雨水浇不灭','陶罐护住火心、金叶隔开雨水，而整夜围站的人替它挡住了四面冷风','叶王临走前留下了紫火作记号'],correct:1,
+   hint:'那一夜天上没有月也没有星；把罐、叶和泥地上的脚印合在一起看。',solution:'所谓涅槃，不过是陶罐留了一口气，而地上的人彼此靠紧，没让那点光在雨里彻底冷掉。',reward:'urn'}
 ];
 const RESEARCH_RELICS=[
   {id:'bookmark',name:'会发光的书签',tag:'求知',desc:'发现新线索时额外获得 6 金。'},
@@ -2039,13 +2515,22 @@ const RESEARCH_RELICS=[
   {id:'prism',name:'裂光棱镜',tag:'穿行',desc:'每层第一次跃迁裂隙会回复 3 血。'},
   {id:'lantern',name:'守夜星灯',tag:'守护',desc:'进入新层时获得 1 层星盾。'},
   {id:'purse',name:'灯贼零钱袋',tag:'贪欲',desc:'宝匣更安全，并额外开出 4 金。'},
-  {id:'compass',name:'会撒谎的罗盘',tag:'路线',desc:'每次作出路线抉择，立即获得 4 金。'}
+  {id:'compass',name:'会撒谎的罗盘',tag:'路线',desc:'每次作出路线抉择，立即获得 4 金。'},
+  {id:'teapot',name:'南风茶壶',tag:'休整',desc:'每深入一层全队回复 3 血；休整归队额外获 1 层星盾。'},
+  {id:'ironrule',name:'量心铁尺',tag:'破阵',desc:'攻击破绽拍（歇息中）敌人时无视护甲并额外 +2 伤。'},
+  {id:'urn',name:'薪火陶罐',tag:'涅槃',desc:'每局一次致命伤留 4 血起身并震退邻敌（课堂每章一次）。'},
+  {id:'goldleaf',name:'五月金叶',tag:'涅槃',desc:'半血以下攻击额外 +2 伤，且每次过层额外酿出 5 金。'},
+  {id:'lollipop',name:'三色棒棒糖',tag:'协作',desc:'施放职业技额外回复 3 血；踩到队友遗泽返还 2 行动。'},
+  {id:'bracelet',name:'向阳手链',tag:'争锋',desc:'攻击场上血量最高敌人时暴击率提高 20%，暴击额外掉 3 金。'}
 ];
 const RELIC_COMBOS=[
   {a:'bookmark',b:'ink',name:'注解成真',desc:'新线索还会增加 1 点血上限。'},
   {a:'gloves',b:'chalk',name:'反向工程',desc:'友军机关再额外造成 2 伤害。'},
   {a:'prism',b:'lantern',name:'折光守夜',desc:'裂隙回复提高到 5 血。'},
-  {a:'purse',b:'compass',name:'逐利航线',desc:'路线奖励再增加 4 金。'}
+  {a:'purse',b:'compass',name:'逐利航线',desc:'路线奖励再增加 4 金。'},
+  {a:'teapot',b:'ironrule',name:'以茶与尺',desc:'每层首击破甲并回 2 血；对头目额外造成 1 伤。'},
+  {a:'urn',b:'goldleaf',name:'余烬涅槃',desc:'半血以下攻击附带 1 点溅射；浴火起身全队攻 +1。'},
+  {a:'lollipop',b:'bracelet',name:'破浪晴窗',desc:'施放职业技后下一击必暴击；遗泽效果翻倍一次。'}
 ];
 const RESEARCH_ROUTES=[
   {id:'archive',name:'封存档案室',kind:'safe',tag:'求知路线',
@@ -2068,7 +2553,7 @@ const RESEARCH_ROUTES=[
 function mysteryCase(id){return MYSTERY_CASES.find(c=>c.id===id)||MYSTERY_CASES[0];}
 function researchRelic(id){return RESEARCH_RELICS.find(r=>r.id===id)||null;}
 function researchRoute(id){return RESEARCH_ROUTES.find(r=>r.id===id)||null;}
-const GAME_URL='https://myskme.github.io/myskme-star-dungeon/';
+const GAME_URL='https://dungeon.myskme.com/';
 const EMPTY_PLAYER_STATS=()=>({steps:0,attacks:0,damage:0,kills:0,support:0,hazards:0,items:0,objectives:0});
 function normalizePlayerStats(s){
   const out=EMPTY_PLAYER_STATS();
@@ -2087,7 +2572,7 @@ function classPersonalPoints(p,won){
   return Math.max(0,Math.round((p.studyPoints||0)+s.damage*10+s.kills*120+s.support*80+
     s.hazards*140+s.items*30+s.objectives*180+(p.hp>0?120:0)+(won?260:0)));
 }
-let SINGLE_HEAT=0;
+let SINGLE_HEAT=0,SINGLE_ALLY='xi';
 let SINGLE_DAILY=false;   // 单人是否打今日挑战（当天固定地牢）
 function normalizeHeat(v){return Math.max(0,Math.min(3,Number(v)||0))|0;}
 function heatData(v){return HEATS[normalizeHeat(v)];}
@@ -2136,7 +2621,11 @@ const CLASS_TACTICS=[
   {id:'ward',seal:'守',name:'以逸待劳',tag:'续航',
    desc:'全队恢复 3 血，并各得一层星盾，抵消下一次受到的伤害。'},
   {id:'chain',seal:'连',name:'连环推进',tag:'节奏',
-   desc:'本轮前三次击杀各返还当前星徒 2 点行动，适合清理裂影与召唤物。'}
+   desc:'本轮前三次击杀各返还当前星徒 2 点行动，适合清理裂影与召唤物。'},
+  {id:'shift',seal:'移',name:'移星换斗',tag:'击退',
+   desc:'本轮近战攻击会击退存活敌人一格，引发撞墙、连撞与机关连锁。'},
+  {id:'ember_pass',seal:'火',name:'薪火相传',tag:'涅槃',
+   desc:'全员行动 +2，且本轮留下的接力遗泽威力翻倍。'}
 ];
 function classTactic(id){return CLASS_TACTICS.find(t=>t.id===id)||null;}
 function classBandRange(band,total){
@@ -2174,8 +2663,141 @@ const RELAY_LEGACY={
   jin: {name:'破绽记号', desc:'给最近的敌人打记号，下一位打它必暴击', color:'#ffcd75',
         tag:'高玩：要算准记号留给谁'},
   wen: {name:'背水令', desc:'血越少留得越狠，下一位攻击 +1~3', color:'#ef4d4d',
-        tag:'高玩：敢压着血才吃得满'}
+        tag:'高玩：敢压着血才吃得满'},
+  rui: {name:'解题落点', desc:'标记血量最高敌人，下一位打它必暴击且破甲', color:'#41a6f6',
+        tag:'拆甲核心：专克铁网与重甲头目'},
+  zi:  {name:'先见星阵', desc:'留下一格星轨，队友踩得 1 盾与 2 行动，敌踩眩晕', color:'#e8cf95',
+        tag:'攻守兼备：给队友铺安全落点'},
+  xin: {name:'荆棘音界', desc:'留下荆棘格，队友踩得 1 盾，敌人经过受 3 伤', color:'#ef7d57',
+        tag:'封路利器：守住走廊咽喉'}
 };
+
+/* ---------- 14 组正典双人羁绊连携（单人同行助战 + 课堂队友配合） ---------- */
+const DUO_BONDS=[
+  {id:'jin_xi',a:'jin',b:'xi',name:'破浪双锋',effect:'mark_heal',
+   line:'最硬的归我，风浪归你。——记号收到了，草莓味留你一颗。',bonus:'标破绽 + 全队回 3 血'},
+  {id:'hao_hai',a:'hao',b:'hai',name:'不动起舞',effect:'ward_push',
+   line:'后背交给我，你只管跳。——这波震场借你的墙一用！',bonus:'获 1 星盾 + 震退邻敌'},
+  {id:'jin_wen',a:'jin',b:'wen',name:'孤火双锋',effect:'crit_rage',
+   line:'血我压到底了，拿不下头名可笑话你。——一击的事。',bonus:'下击必暴击且额外 +2 伤'},
+  {id:'jin_hao',a:'jin',b:'hao',name:'首尾星印',effect:'ward_mark',
+   line:'前面开了，门归你。——盾套上了，去拿第一吧。',bonus:'获 1 星盾 + 标最高血敌破绽'},
+  {id:'jin_hai',a:'jin',b:'hai',name:'静火惊雷',effect:'splash_coin',
+   line:'小场面我清干净啦！——拍子没乱，跳得不错。',bonus:'震伤邻敌 2 点 + 获 5 金'},
+  {id:'wen_xi',a:'wen',b:'xi',name:'悬崖糖纸',effect:'heal_big',
+   line:'别拿牛奶味糊弄我！——蓝莓味的，船可不能让你凿沉了。',bonus:'回复 5 血 + 清一处厄运'},
+  {id:'wen_hao',a:'wen',b:'hao',name:'崖边石墙',effect:'ward_atk',
+   line:'想疯可以，先站盾后面。——算你这堵墙结实！',bonus:'获 2 层星盾'},
+  {id:'wen_hai',a:'wen',b:'hai',name:'野火踏歌',effect:'shock_all',
+   line:'这段副歌归咱们两个！——把鼓点敲重些！',bonus:'震退两格内敌并造成 2 伤'},
+  {id:'xi_hao',a:'xi',b:'hao',name:'柔水坚城',effect:'heal_ward',
+   line:'他们好像打得很累呢。——嗯，不急，等力气用完。',bonus:'回 3 血 + 1 星盾'},
+  {id:'xi_hai',a:'xi',b:'hai',name:'满分的黑马',effect:'ap_heal',
+   line:'让小看咱们的人见识下！——船帆升好啦，往风最大处开。',bonus:'回 3 血 + 课堂行动 +3'},
+  {id:'jin_rui',a:'jin',b:'rui',name:'头名之争',effect:'pierce_mark',
+   line:'那道题我先解完。——最硬的那个，看谁先拿下。',bonus:'全场高血敌标记破绽 + 破甲'},
+  {id:'xi_rui',a:'xi',b:'rui',name:'茶会解题',effect:'coin_heal',
+   line:'细节在这里。——果然瞒不过你的眼睛。',bonus:'回 3 血 + 6 金'},
+  {id:'zi_hao',a:'zi',b:'hao',name:'首徒守门',effect:'ward_team',
+   line:'我先看准落点。——最后一道门，稳着。',bonus:'全队各获 1 层星盾'},
+  {id:'hai_xin',a:'hai',b:'xin',name:'压舱不熄',effect:'push_ward',
+   line:'站起来就有新拍子！——边界还在，我就不退。',bonus:'获 1 星盾 + 击退邻敌'}
+];
+function duoBondFor(idA,idB){
+  if(!idA||!idB||idA===idB)return null;
+  const hit=DUO_BONDS.find(b=>(b.a===idA&&b.b===idB)||(b.a===idB&&b.b===idA));
+  if(hit)return hit;
+  return {id:'mate_'+[idA,idB].sort().join('_'),a:idA,b:idB,name:'同窗传灯',effect:'heal_ward',
+    line:'旧课堂的灯还亮着，谁掉队都不肯丢下。',bonus:'回 2 血 + 获 1 星盾'};
+}
+
+function grantFateRelic(){
+  const pool=RESEARCH_RELICS.map(r=>r.id).filter(id=>!hasRelic(id));
+  const list=pool.length?pool:RESEARCH_RELICS.map(r=>r.id);
+  const pick=list[rnd(list.length)];
+  equipRelic(pick);
+  const r=researchRelic(pick);
+  if(r&&!G.headless)fnum(G.px,G.py,'获赠 · '+r.name,'#ffcd75',true);
+}
+/* ---------- 狼先生的灯下问答 · 六幕谷地抉择 ---------- */
+const FATE_EVENTS=[
+  {id:'tea_window',title:'窗台凉了一半的茶',scene:'旧课堂 · 暮色窗台',
+   prompt:'走过旧课堂长廊时，窗台上多放着一只杯子，茶还温着一半。狼先生没有催促赶路，只问你们这一杯怎么分。',
+   choices:[
+     {label:'甲 · 留给走在最后的人',tag:'谁掉队都不肯丢下',effect:'血量最低星徒回满并获 1 层星盾',cost:'下一层少 1 袋地面金币',
+      apply:()=>{if(G.classroom){const p=G.classroom.players.slice().sort((a,b)=>(a.hp/a.maxhp)-(b.hp/b.maxhp))[0];if(p){p.resting=false;p.hp=p.maxhp;p.ward=(p.ward||0)+1;}}else{G.hp=G.maxhp;G.ward=(G.ward||0)+1;}}},
+     {label:'乙 · 全队分饮一口趁热动身',tag:'同温咒 · 共进退',effect:'全员回复 4 血，并获得 6 金补给',cost:'没有爆发进攻加成',
+      apply:()=>{if(G.classroom){G.classroom.players.forEach(p=>{if(!p.resting)p.hp=Math.min(p.maxhp,p.hp+4);});}else{G.hp=Math.min(G.maxhp,G.hp+4);}G.coin+=6;}},
+     {label:'丙 · 添进三屿苦竹叶慢煮',tag:'先苦三秒，回甘三天',effect:'全员永久血上限 +4、攻击 +1',cost:'当前每人扣 2 血（最低留 1 血）',
+      apply:()=>{if(G.classroom){G.classroom.players.forEach(p=>{p.hp=Math.max(1,p.hp-2);p.maxhp+=4;p.atk+=1;});}else{G.hp=Math.max(1,G.hp-2);G.maxhp+=4;G.atk+=1;}}}
+   ]},
+  {id:'purple_mask',title:'石头上的紫光面具',scene:'黑域门前 · 青石',
+   prompt:'紫雾边的石头上端端正正搁着一副面具，没人看守，也没人劝你们戴。狼先生把铁尺轻轻按在桌角：「最贵的笼子，从来不要门票。」',
+   choices:[
+     {label:'甲 · 用慢字咒封存归档',tag:'守住那个“不”字',effect:'揭开当前谜卷 1 条未发现线索，全员获 1 星盾',cost:'放弃面具的攻击诱惑',
+      apply:()=>{const idx=[0,1,2].find(i=>!clueKnown(G.caseId,i));if(idx!==undefined)collectCaseClue(idx,'route');if(G.classroom)G.classroom.players.forEach(p=>{p.ward=(p.ward||0)+1;});else G.ward=(G.ward||0)+1;}},
+     {label:'乙 · 借一缕紫光淬刃立刻摘下',tag:'悬崖勒马的险招',effect:'全员攻击永久 +2',cost:'全员血上限永久 -3（最低留 6 血）',
+      apply:()=>{if(G.classroom){G.classroom.players.forEach(p=>{p.atk+=2;p.maxhp=Math.max(6,p.maxhp-3);p.hp=Math.min(p.hp,p.maxhp);});}else{G.atk+=2;G.maxhp=Math.max(6,G.maxhp-3);G.hp=Math.min(G.hp,G.maxhp);}}},
+     {label:'丙 · 一尺敲碎面具迎战伏兵',tag:'从最强的人那里拿才算数',effect:'立刻获得 18 金与 1 次遗物三选一',cost:'无额外退路',
+      apply:()=>{G.coin+=18;grantFateRelic();}}
+   ]},
+  {id:'repeater_hall',title:'喋喋不休的童声复读机',scene:'复读灰塔 · 螺旋回廊',
+   prompt:'墙角一台灰塔复读机正一遍遍播着「标准通关路线」，声音安全、整齐、不带一点惊喜。',
+   choices:[
+     {label:'甲 · 照它报的安全路线走',tag:'省力，但没惊喜',effect:'立刻获得 14 金并回复 3 血',cost:'放弃更高上限奖励',
+      apply:()=>{G.coin+=14;if(G.classroom)G.classroom.players.forEach(p=>{p.hp=Math.min(p.maxhp,p.hp+3);});else G.hp=Math.min(G.maxhp,G.hp+3);}},
+     {label:'乙 · 拔掉磁带放回声音',tag:'拒绝填鸭规训',effect:'刷新职业技冷却，获得 10 金与 1 层星盾',cost:'没有立即治疗',
+      apply:()=>{G.skillStamp=null;G.coin+=10;if(G.classroom){G.classroom.players.forEach(p=>{p.skillStamp=null;p.ward=(p.ward||0)+1;});}else G.ward=(G.ward||0)+1;}},
+     {label:'丙 · 倒转齿轮改成己方节拍器',tag:'反向工程',effect:'星运 +1，获 1 件研究遗物机会',cost:'花费 8 金购买零件（不足则扣 2 血）',
+      apply:()=>{if(G.coin>=8)G.coin-=8;else G.hp=Math.max(1,G.hp-2);G.luck=(G.luck||0)+1;grantFateRelic();}}
+   ]},
+  {id:'sunflower_sill',title:'没人认领的向日葵',scene:'学院后廊 · 风夜',
+   prompt:'夜里起风了，窗台那盆一直没人认领的向日葵被吹歪在栏杆边，旁边落着几片六月盛开的逆季梅。',
+   choices:[
+     {label:'甲 · 匀出半瓶药水浇透花根',tag:'不留名的善意',effect:'全员暴击率永久 +10%，获 1 星盾',cost:'花费 6 金（不足扣 2 血）',
+      apply:()=>{if(G.coin>=6)G.coin-=6;else G.hp=Math.max(1,G.hp-2);if(G.classroom)G.classroom.players.forEach(p=>{p.crit=(p.crit||0)+.10;p.ward=(p.ward||0)+1;});else{G.crit=(G.crit||0)+.10;G.ward=(G.ward||0)+1;}}},
+     {label:'乙 · 把花盆搬回屋里扶好木架',tag:'稳扎稳打',effect:'无消耗，全员回复 5 血',cost:'无进攻加成',
+      apply:()=>{if(G.classroom)G.classroom.players.forEach(p=>{if(!p.resting)p.hp=Math.min(p.maxhp,p.hp+5);});else G.hp=Math.min(G.maxhp,G.hp+5);}},
+     {label:'丙 · 借干枝生火整备行囊',tag:'急行军备战',effect:'立刻获得 10 金与 1 层烟幕',cost:'放弃长期暴击加成',
+      apply:()=>{G.coin+=10;G.smoke=(G.smoke||0)+1;}}
+   ]},
+  {id:'page_88',title:'第 88 页的留白',scene:'边境雾栈 · 不短的灯芯下',
+   prompt:'湿木栈道上落着一本写了八十七页的旧日记，第八十八页空着，旁边压着天鹅掠过时留下的一根白羽。',
+   choices:[
+     {label:'甲 · 合上本子压在灯下',tag:'尊重留白',effect:'全员获 2 层星盾',cost:'不获取进攻加成',
+      apply:()=>{if(G.classroom)G.classroom.players.forEach(p=>{p.ward=(p.ward||0)+2;});else G.ward=(G.ward||0)+2;}},
+     {label:'乙 · 在页脚记下大家的名字',tag:'不让同伴被遗忘',effect:'全员获 15 金并回复 4 血',cost:'无额外护盾',
+      apply:()=>{G.coin+=15;if(G.classroom)G.classroom.players.forEach(p=>{if(!p.resting)p.hp=Math.min(p.maxhp,p.hp+4);});else G.hp=Math.min(G.maxhp,G.hp+4);}},
+     {label:'丙 · 临摹前页残存的星纹战策',tag:'求知破局',effect:'补全 1 条谜卷线索并攻击 +1',cost:'当前星徒失去 3 点生命（最低留 1）',
+      apply:()=>{const idx=[0,1,2].find(i=>!clueKnown(G.caseId,i));if(idx!==undefined)collectCaseClue(idx,'route');G.hp=Math.max(1,G.hp-3);if(G.classroom)G.classroom.players.forEach(p=>{p.atk+=1;});else G.atk+=1;}}
+   ]},
+  {id:'nameless_ash',title:'无名之原的最后一簇灰',scene:'无名之原 · 终章前夜',
+   prompt:'越往深处走，天上越没有星光。地上只剩一小簇快被冷风吹散的余烬。狼先生把铜印搁在火边：「火不是天上掉下来的。」',
+   choices:[
+     {label:'甲 · 逆风捧火浴火破阵',tag:'涅槃猛攻',effect:'全员攻击永久 +2、暴击 +10%',cost:'当前血量减半（转化为 1 层星盾）',
+      apply:()=>{if(G.classroom)G.classroom.players.forEach(p=>{p.hp=Math.max(1,Math.ceil(p.hp/2));p.atk+=2;p.crit=(p.crit||0)+.10;p.ward=(p.ward||0)+1;});else{G.hp=Math.max(1,Math.ceil(G.hp/2));G.atk+=2;G.crit=(G.crit||0)+.10;G.ward=(G.ward||0)+1;}}},
+     {label:'乙 · 把火种分装进每个行囊',tag:'薪火相传',effect:'全员永久血上限 +5 并回复 5 血',cost:'没有爆发暴击加成',
+      apply:()=>{if(G.classroom)G.classroom.players.forEach(p=>{p.maxhp+=5;p.hp=Math.min(p.maxhp,p.hp+5);});else{G.maxhp+=5;G.hp=Math.min(G.maxhp,G.hp+5);}}},
+     {label:'丙 · 围火静坐把茶温热',tag:'守住整只的自己',effect:'全员回满生命、解除休整并获遗物三选一',cost:'无永久攻击加成',
+      apply:()=>{if(G.classroom)G.classroom.players.forEach(p=>{p.resting=false;p.hp=p.maxhp;});else G.hp=G.maxhp;grantFateRelic();}}
+   ]}
+];
+
+/* ---------- 专属战绩海报金句（狼先生笔法） ---------- */
+const POSTER_QUOTES={
+  jin:{win:'从最强的人手里拿下的头名，才算数。窗台的花还开着。',loop:'黑夜我先点亮了——下一回，换更难的题来。',lose:'差的那一点我记下了。下次，从正面拿回来。'},
+  wen:{win:'悬崖边我停住了，剑也试过了——现在知道我是谁了吧。',loop:'暗处的声音喊破了嗓子，也没能拽走醒过来的狼。',lose:'这点伤刚好醒神。别急着收剑，我还没真醒呢。'},
+  xi:{win:'风暴停啦，船还稳稳当当的。草莓味的糖，分你一颗。',loop:'以柔抵硬，寸分不让——这份满分答卷，写完啦。',lose:'先含颗牛奶糖缓一缓。风向摸清了，下趟掌稳舵。'},
+  hao:{win:'最后一道门守住了，大家都在。这就够了。',loop:'最好的防守从不冒犯——只是谁也别想跨过这道墙。',lose:'退回来歇口气吧。只要墙没塌，路就还在。'},
+  hai:{win:'起点低怕什么？鼓点落定的时候，全场都在看咱们！',loop:'把灰烬踩成节拍——你永远值得自己的爱与喝彩。',lose:'拍子慢了半拍而已，歇口气，下一支舞跳回来！'},
+  rui:{win:'每一道难题都有唯一落点，重甲也拦不住清醒的人。',loop:'算准每一步的灰塔与铁网，也就不再吓人了。',lose:'这道题还没算完。记下破绽，下一局落子必中。'},
+  zi:{win:'走得再远，我的课桌一直在这里。星轨把大家都带回来了。',loop:'先看见前面那一步，就能替同伴多留一盏灯。',lose:'迷雾再厚，只要还记得起点，就总能再走回来。'},
+  xin:{win:'跌倒七次，也会站起来八次。边界还在，灯就没灭。',loop:'无声耳机挡得住喧嚣，挡不住想再打一场的决心。',lose:'歇一歇再站起来。这一页，我们还没写到句号。'},
+  classWin:'那一夜天上无月无星，所有的光，都来自并肩站着的你们。',
+  classLoop:'灰塔灌不进标准答案，金笼关不住肯思考的人。满分。',
+  classLose:'把这一局酿成一壶热茶。旧课堂的灯亮着，课桌一直留着。'
+};
+
 function legacyOf(heroId){ return RELAY_LEGACY[heroId]||null; }
 /* 某位星徒行动结束时，把他的遗泽落到场上 */
 function dropRelayLegacy(){
@@ -2199,9 +2821,15 @@ function dropRelayLegacy(){
     if(!G.headless)fnum(hx,hy,'背水令 +'+c.legacy.buff,'#ef4d4d',true);
     return L;
   }
-  const kind=p.hero.id==='xi'?'heal':(p.hero.id==='hao'?'shield':'shock');
+  const mult=c.emberDouble?2:1;
+  if(p.hero.id==='rui'){
+    const foe=G.ents.slice().sort((a,b)=>b.hp-a.hp||b.atk-a.atk)[0];
+    if(foe){foe.marked=true;foe.pierceMarked=true;if(!G.headless)fnum(foe.x,foe.y,'解题落点','#41a6f6',true);}
+    return L;
+  }
+  const kind=p.hero.id==='xi'?'heal':p.hero.id==='hao'?'shield':p.hero.id==='zi'?'star':p.hero.id==='xin'?'thorn':'shock';
   c.legacy.marks=c.legacy.marks.filter(m=>!(m.x===hx&&m.y===hy));
-  c.legacy.marks.push({x:hx,y:hy,kind});
+  c.legacy.marks.push({x:hx,y:hy,kind,mult});
   if(c.legacy.marks.length>8)c.legacy.marks.shift();   // 场上最多留八处，别糊成一片
   if(!G.headless)fnum(hx,hy,L.name,L.color,true);
   return L;
@@ -2225,9 +2853,19 @@ function consumeRelayLegacy(){
 function stepOnLegacy(){
   if(!G||!G.classroom)return;
   const m=legacyAt(G.px,G.py); if(!m)return;
+  const mul=m.mult||1;
   if(m.kind==='heal'){
-    const h=Math.min(3,G.maxhp-G.hp);
+    const h=Math.min(3*mul,G.maxhp-G.hp);
     if(h>0){ G.hp+=h; if(!G.headless)fnum(G.px,G.py,'+'+h,'#38b764'); }
+    if(hasRelic('lollipop')){G.classroom.ap+=2;const p=classPlayer();if(p)p.roundAp=G.classroom.ap;if(!G.headless)fnum(G.px,G.py,'糖纸 +2 行动','#ffcd75');}
+    G.classroom.legacy.marks=G.classroom.legacy.marks.filter(x=>x!==m);
+  }else if(m.kind==='star'){
+    G.ward=(G.ward||0)+1;G.classroom.ap+=2;const p=classPlayer();if(p){p.ward=G.ward;p.roundAp=G.classroom.ap;}
+    if(!G.headless)fnum(G.px,G.py,'先见星阵 +盾/+2行动','#e8cf95',true);
+    G.classroom.legacy.marks=G.classroom.legacy.marks.filter(x=>x!==m);
+  }else if(m.kind==='thorn'){
+    G.ward=(G.ward||0)+1;const p=classPlayer();if(p)p.ward=G.ward;
+    if(!G.headless)fnum(G.px,G.py,'音界星盾 +1','#ef7d57');
     G.classroom.legacy.marks=G.classroom.legacy.marks.filter(x=>x!==m);
   }
 }
@@ -2235,8 +2873,11 @@ function stepOnLegacy(){
 function enemyStepOnLegacy(e){
   if(!G||!G.classroom)return false;
   const m=legacyAt(e.x,e.y); if(!m)return false;
-  if(m.kind==='shield'){ return damageFoe(e,3,'盾墙弹回 -3','#41a6f6'); }
-  if(m.kind==='shock'){ return damageFoe(e,2,'震荡 -2','#7e2553'); }
+  const mul=m.mult||1;
+  if(m.kind==='shield'){ return damageFoe(e,3*mul,'盾墙弹回 -'+(3*mul),'#41a6f6'); }
+  if(m.kind==='shock'){ return damageFoe(e,2*mul,'震荡 -'+(2*mul),'#7e2553'); }
+  if(m.kind==='thorn'){ return damageFoe(e,3*mul,'荆棘 -'+(3*mul),'#ef7d57'); }
+  if(m.kind==='star'){ e.stunned=(e.stunned||0)+1; if(!G.headless)fnum(e.x,e.y,'星阵定格','#e8cf95',true); G.classroom.legacy.marks=G.classroom.legacy.marks.filter(x=>x!==m); return false; }
   return false;
 }
 function classLivingPlayers(){
@@ -2339,9 +2980,9 @@ const THINK_SCENES=[
 ];
 const THINK_SCENE_IDS=THINK_SCENES.map(s=>s.id);
 const THINK_CHAPTER_DECKS=[
-  ['classroom','academy','spring'],
-  ['snakewood','marsh','graytower'],
-  ['blackgate','cage','ember']
+  ['classroom','academy','spring','cloudrift'],
+  ['snakewood','marsh','graytower','abyss'],
+  ['blackgate','cage','ember','skypalace']
 ];
 function normalizeClassFixedScene(v){ return THINK_SCENE_IDS.includes(v)?v:'classroom'; }
 function thinkSceneById(id){ return THINK_SCENES.find(s=>s.id===id)||THINK_SCENES[0]; }
@@ -2361,7 +3002,7 @@ function classThinkEgg(scene){
   if(!G||!G.classroom||!scene||G.classroom.eggLevel===CLASS_EGGS_QUIET)return null;
   const c=G.classroom;
   if(c.eggLevel===CLASS_EGGS_NORMAL&&c.roundNumber%2===0)return null;
-  return scene.eggs[(c.roundNumber+scene.id.length)%scene.eggs.length];
+  return scene.eggs[(Math.floor(c.roundNumber/2)+scene.id.length)%scene.eggs.length];
 }
 
 /* ---------- 自适应像素音频系统 ----------
@@ -2405,16 +3046,26 @@ const TONES={
            {f:659,t:'square',d:.09,v:.09,at:.15},{f:784,t:'triangle',d:.12,v:.09,at:.225},
            {f:1047,t:'triangle',d:.42,v:.085,at:.31}],
   lose:   [{f:294,t:'triangle',d:.15,v:.075},{f:247,t:'triangle',d:.15,v:.07,at:.13},
-           {f:196,t:'triangle',d:.28,v:.065,at:.26}]
+           {f:196,t:'triangle',d:.28,v:.065,at:.26}],
+  wallslam:[{f:125,t:'sawtooth',d:.09,v:.13,to:52},{noise:1,d:.09,v:.085,filter:700}],
+  banana: [{f:680,t:'sine',d:.16,v:.075,to:240},{f:180,t:'triangle',d:.09,v:.065,at:.14,to:90}],
+  duo:    [{f:392,t:'triangle',d:.08,v:.08},{f:523,t:'triangle',d:.09,v:.08,at:.055},
+           {f:659,t:'triangle',d:.12,v:.085,at:.11},{f:784,t:'sine',d:.22,v:.09,at:.17}],
+  egg:    [{f:880,t:'sine',d:.08,v:.05},{f:1175,t:'sine',d:.12,v:.05,at:.07},
+           {f:1568,t:'triangle',d:.24,v:.05,at:.14}],
+  drumroll:[{noise:1,d:.04,v:.045,filter:2400},{noise:1,d:.04,v:.05,filter:2400,at:.05},
+           {noise:1,d:.04,v:.055,filter:2600,at:.10},{f:523,t:'triangle',d:.2,v:.08,at:.18}]
 };
 const BGM={
   menu:{bpm:82,wave:'triangle',lead:[69,null,72,null,76,74,72,null,67,null,69,72,71,null,67,null],
     bass:[45,null,null,null,48,null,null,null,41,null,null,null,43,null,null,null],
     chords:[[57,60,64],[60,64,67],[53,57,60],[55,59,62]],drum:'k...h...k...h...'},
   think:{bpm:66,wave:'sine',lead:[72,null,null,76,null,null,74,null,69,null,null,72,null,67,null,null],
+    leadB:[74,null,null,72,null,null,71,null,69,null,null,67,null,64,null,null],
     bass:[45,null,null,null,41,null,null,null,43,null,null,null,40,null,null,null],
     chords:[[57,60,64],[53,57,60],[55,59,62],[52,55,59]],drum:'....h.......h...'},
   dungeon1:{bpm:104,wave:'square',lead:[62,null,65,67,69,67,65,null,60,null,62,65,64,62,60,null],
+    leadB:[65,null,69,72,70,69,67,null,64,null,65,67,62,null,60,null],
     bass:[38,null,38,null,41,null,43,null,36,null,36,null,41,null,43,null],
     chords:[[50,53,57],[53,57,60],[48,52,55],[55,58,62]],drum:'k.h.k.h.k.h.k.hh'},
   dungeon2:{bpm:112,wave:'square',lead:[62,63,65,null,62,58,60,null,62,65,66,65,63,62,58,null],
@@ -2483,7 +3134,9 @@ function musicDrum(mark,when,stepDur){
   }
 }
 function scheduleMusicStep(track,step,when){
-  const d=60/track.bpm/4,i=step%16,lead=track.lead[i],bass=track.bass[i];
+  const d=60/track.bpm/4,i=step%16,bar=Math.floor(step/16)%2;
+  const lead=(bar===1&&track.leadB?track.leadB[i]:track.lead[i]);
+  const bass=(bar===1&&track.bassB?track.bassB[i]:track.bass[i]);
   if(Number.isFinite(lead))musicNote(lead,when,d*.82,.026,track.wave,track===BGM.boss?1900:3000);
   if(Number.isFinite(bass))musicNote(bass,when,d*1.75,.022,'triangle',900);
   if(i%4===0){
@@ -2523,8 +3176,8 @@ function musicScene(name){
 function activeMusicScene(){
   const visible=id=>{const e=document.getElementById(id);return e&&!e.classList.contains('hidden');};
   if(visible('over'))return LAST_RESULT&&LAST_RESULT.won?'victory':'defeat';
-  if(visible('research')||visible('routeDraft')||visible('relicDraft'))return'research';
-  if(visible('classThink')||visible('classJudge'))return'think';
+  if(visible('research')||visible('routeDraft')||visible('relicDraft')||visible('fateModal'))return'research';
+  if(visible('classThink')||visible('classJudge')||visible('classTactic'))return'think';
   if(visible('game')&&G){
     if((G.ents||[]).some(e=>e.boss))return'boss';
     return ['dungeon1','dungeon2','dungeon3'][(FLOORS[G.fi]||FLOORS[0]).ch]||'dungeon1';
@@ -2552,7 +3205,7 @@ addEventListener('visibilitychange',()=>{
 const IDENTITY_KEY='starDungeon_identity_v1';
 const CLOUD_QUEUE_KEY='starDungeon_cloud_queue_v1';
 // MYSKME 品牌网关固定转发到原 game Worker；不迁库、不双写。
-const CLOUD_API='https://myskme.com/api/game';
+const CLOUD_API='https://play.myskme.com/api/game';
 const CLOUD_BUILD='star-dungeon-20260726-audio-cloud';
 const NETWORK_DISABLED=location.hash==='#selftest'||location.hash.startsWith('#qa')||location.hash.startsWith('#sim');
 function cleanDisplayName(raw,fallback,max){
@@ -2590,7 +3243,7 @@ function identitySave(){
 /* ---------- 局外记录（localStorage，独立键，不与任何存档混用） ---------- */
 const META_KEY='starDungeon_meta_v1';
 function normalizeResearchMeta(o){
-  const out={clues:{},solved:{},wrong:{},relics:{},routes:{},insight:0,loadout:null};
+  const out={clues:{},solved:{},wrong:{},relics:{},routes:{},bonds:{},insight:0,loadout:null};
   const src=o&&typeof o==='object'&&!Array.isArray(o)?o:{};
   MYSTERY_CASES.forEach(c=>{
     const a=src.clues&&Array.isArray(src.clues[c.id])?src.clues[c.id]:[];
@@ -2601,6 +3254,9 @@ function normalizeResearchMeta(o){
   });
   RESEARCH_RELICS.forEach(r=>{if(src.relics&&src.relics[r.id]===true)out.relics[r.id]=true;});
   RESEARCH_ROUTES.forEach(r=>{if(src.routes&&src.routes[r.id]===true)out.routes[r.id]=true;});
+  if(src.bonds&&typeof src.bonds==='object'&&!Array.isArray(src.bonds)){
+    Object.keys(src.bonds).forEach(k=>{if(src.bonds[k]===true&&k.length<=32)out.bonds[k]=true;});
+  }
   out.insight=Math.max(0,Math.floor(Number(src.insight)||0));
   out.loadout=researchRelic(src.loadout)&&out.relics[src.loadout]?src.loadout:null;
   return out;
@@ -2901,7 +3557,7 @@ function validEntitiesData(a){
 }
 function validItemsData(a){
   return Array.isArray(a)&&a.every(o=>o&&
-    ['potion','coin','sword','armor','chest','spike','rift','shrine','bomb','lever','mine','ward','spring','banana','clue','relic'].includes(o.type)&&
+    ['potion','coin','sword','armor','chest','spike','rift','shrine','bomb','lever','mine','ward','spring','banana','clue','relic','barrel'].includes(o.type)&&
     Number.isInteger(o.x)&&Number.isInteger(o.y)&&inb(o.x,o.y)&&
     (o.type!=='clue'||(MYSTERY_CASES.some(c=>c.id===o.caseId)&&Number.isInteger(o.clueIndex)&&o.clueIndex>=0&&o.clueIndex<3)));
 }
@@ -2920,7 +3576,7 @@ function validSingleRunData(d){
     Number.isInteger(d.px)&&Number.isInteger(d.py)&&inb(d.px,d.py)&&
     Number.isInteger(d.hp)&&d.hp>0&&Number.isInteger(d.maxhp)&&d.maxhp>=d.hp&&
     Number.isFinite(d.atk)&&d.atk>0&&
-    ['crit','berserk','lifesteal','reflect','splash','ward','coin','kills','turns','spent','smoke','luck']
+    ['crit','berserk','lifesteal','reflect','splash','ward','pierce','foresight','revive','coin','kills','turns','spent','smoke','luck']
       .every(k=>d[k]===undefined||validRankNumber(d[k]))&&
     (d.loop===undefined||validRankNumber(d.loop))&&validStatsData(d.stats)&&
     (d.heat===undefined||normalizeHeat(d.heat)===d.heat)&&
@@ -2933,10 +3589,12 @@ function saveRun(){
     localStorage.setItem(RUN_KEY, JSON.stringify({v:1,savedAt:Date.now(),
       hero:G.hero.id, hp:G.hp, maxhp:G.maxhp, atk:G.atk,
       crit:G.crit, berserk:G.berserk, lifesteal:G.lifesteal, reflect:G.reflect, splash:G.splash,ward:G.ward||0,
+      pierce:G.pierce||0,foresight:G.foresight||0,revive:G.revive||0,allyId:G.allyId||null,fateSeen:G.fateSeen||[],
       coin:G.coin, kills:G.kills, turns:G.turns,spent:G.spent,smoke:G.smoke,luck:G.luck,
       heat:G.heat,shopBought:G.shopBought,loop:G.loop||0,stats:normalizePlayerStats(G.stats),laughs:G.laughs||0,
       daily:G.daily||null,
       skillStamp:G.skillStamp||null,skillPower:G.skillPower||null,skillCharges:G.skillCharges||0,
+      reviveStamp:G.reviveStamp||null,foresightStamp:G.foresightStamp||null,cliffStamp:G.cliffStamp||null,
       caseId:G.caseId,caseClues:G.caseClues||[],caseAttempted:!!G.caseAttempted,
       caseSolvedThisRun:!!G.caseSolvedThisRun,
       routeHistory:G.routeHistory||[],routePending:G.routePending,routeChoices:G.routeChoices,
@@ -2965,6 +3623,9 @@ function resumeRun(){
   G={hero:h, hp:d.hp, maxhp:d.maxhp, atk:d.atk,
      crit:d.crit||0, berserk:d.berserk||0, lifesteal:d.lifesteal||0,
      reflect:d.reflect||0, splash:d.splash||0,ward:d.ward||0,
+     pierce:d.pierce||0,foresight:d.foresight||0,revive:d.revive||0,allyId:d.allyId||null,
+     fateSeen:Array.isArray(d.fateSeen)?d.fateSeen:[],reviveStamp:d.reviveStamp||null,
+     foresightStamp:d.foresightStamp||null,cliffStamp:d.cliffStamp||null,
      skillStamp:d.skillStamp||null,skillPower:d.skillPower||null,skillCharges:d.skillCharges||0,
      coin:d.coin||0, kills:d.kills||0, turns:d.turns||0,spent:d.spent||0,smoke:d.smoke||0,
      luck:d.luck||0,shopBought:Object.assign({},d.shopBought||{}),
@@ -3000,7 +3661,7 @@ function classRunSnapshot(){
   const c=G.classroom;
   return {v:1,savedAt:Date.now(),coin:G.coin||0,kills:G.kills||0,turns:G.turns||0,
     spent:G.spent||0,smoke:G.smoke||0,luck:G.luck||0,heat:G.heat||0,
-    shopBought:Object.assign({},G.shopBought||{}),loop:G.loop||0,laughs:G.laughs||0,
+    shopBought:Object.assign({},G.shopBought||{}),loop:G.loop||0,laughs:G.laughs||0,daily:G.daily||null,
     caseId:G.caseId,caseClues:G.caseClues||[],caseAttempted:!!G.caseAttempted,
     caseSolvedThisRun:!!G.caseSolvedThisRun,
     routeHistory:G.routeHistory||[],routePending:G.routePending,routeChoices:G.routeChoices,
@@ -3015,7 +3676,8 @@ function classRunSnapshot(){
       tacticHand:Array.isArray(c.tacticHand)?c.tacticHand.slice(0,4):[],
       tacticHistory:Array.isArray(c.tacticHistory)?c.tacticHistory.slice(-20):[],
       focusBonus:c.focusBonus||0,hazardBoost:c.hazardBoost||1,armorPierce:c.armorPierce||0,
-      killAp:c.killAp||0,killApLeft:c.killApLeft||0,roundPointGain:c.roundPointGain||0,
+      killAp:c.killAp||0,killApLeft:c.killApLeft||0,pushAttack:!!c.pushAttack,emberDouble:!!c.emberDouble,
+      legacy:c.legacy||null,roundPointGain:c.roundPointGain||0,
       roundPointRows:Array.isArray(c.roundPointRows)?c.roundPointRows.slice(0,6):[]}};
 }
 function validClassPlayerData(p,i){
@@ -3027,7 +3689,7 @@ function validClassPlayerData(p,i){
     (p.studyPoints===undefined||validRankNumber(p.studyPoints))&&validStatsData(p.stats)&&
     Number.isInteger(p.hp)&&p.hp>=0&&Number.isInteger(p.maxhp)&&p.maxhp>0&&p.hp<=p.maxhp&&
     Number.isFinite(p.atk)&&p.atk>0&&Number.isInteger(p.px)&&Number.isInteger(p.py)&&inb(p.px,p.py)&&
-    ['crit','berserk','lifesteal','reflect','splash','ward'].every(k=>p[k]===undefined||validRankNumber(p[k]));
+    ['crit','berserk','lifesteal','reflect','splash','ward','pierce','foresight','revive'].every(k=>p[k]===undefined||validRankNumber(p[k]));
 }
 function validClassRunData(d){
   if(!d||d.v!==1||!validMapData(d)||!d.classroom||!validResearchRunData(d))return false;
@@ -3078,7 +3740,7 @@ function resumeClassRun(){
       seat:i,name:cleanDisplayName(p.name,SEAT_NAMES[i],12),hero:h,score:p.score,resting:p.resting,judged:p.judged,
       studyPoints:p.studyPoints||0,stats:normalizePlayerStats(p.stats),
       roundScore:p.roundScore,roundAnswers:p.roundAnswers,roundAp:p.roundAp,ward:p.ward||0};
-    BATTLE_FIELDS.forEach(k=>{out[k]=p[k];});
+    BATTLE_FIELDS.forEach(k=>{out[k]=p[k]===undefined?0:p[k];});
     PLAYER_SPECIAL_FIELDS.forEach(k=>{out[k]=p[k]===undefined?null:p[k];});return out;
   });
   const oldFlow=Number(c.flowVersion)||0;
@@ -3094,7 +3756,7 @@ function resumeClassRun(){
     coin:d.coin||0,kills:d.kills||0,turns:d.turns||0,spent:d.spent||0,smoke:d.smoke||0,
     luck:d.luck||0,shopBought:Object.assign({},d.shopBought||{}),
     heat:normalizeHeat(d.heat),scoreMult:heatData(d.heat).mult,
-    loop:Math.max(0,Math.floor(Number(d.loop)||0)),laughs:d.laughs||0,stats:EMPTY_PLAYER_STATS(),
+    loop:Math.max(0,Math.floor(Number(d.loop)||0)),laughs:d.laughs||0,daily:d.daily?String(d.daily):null,stats:EMPTY_PLAYER_STATS(),
     fi:d.fi,px:players[0].px,py:players[0].py,
     over:false,parts:[],wall:[...d.wall].map(v=>v==='1'),stairs:d.stairs,
     ents:d.ents.map(o=>Object.assign(mkMob(o.t,o.x,o.y),{hp:o.hp,tick:o.tick||0,intent:o.intent||null,
@@ -3111,7 +3773,8 @@ function resumeClassRun(){
       tacticId:c.tacticId||null,tacticHand:Array.isArray(c.tacticHand)?c.tacticHand.slice():[],
       tacticHistory:Array.isArray(c.tacticHistory)?c.tacticHistory.slice():[],
       focusBonus:c.focusBonus||0,hazardBoost:c.hazardBoost||1,armorPierce:c.armorPierce||0,
-      killAp:c.killAp||0,killApLeft:c.killApLeft||0,roundPointGain:c.roundPointGain||0,
+      killAp:c.killAp||0,killApLeft:c.killApLeft||0,pushAttack:!!c.pushAttack,emberDouble:!!c.emberDouble,
+      legacy:c.legacy||null,roundPointGain:c.roundPointGain||0,
       roundPointRows:Array.isArray(c.roundPointRows)?c.roundPointRows.slice(0,6):[]}};
   assignResearchRun(G,d);
   classLoadPlayer(c.current);
@@ -3374,7 +4037,7 @@ function applyRouteToFloor(f,fi,id){
     const ii=f.items.findIndex(i=>i.type!=='clue');if(ii>=0)f.items.splice(ii,1);
   }else if(id==='workshop'){
     addResearchItem(f,'lever',null,3);addResearchItem(f,'spike',null,3);
-    addResearchItem(f,'mine',null,3);addResearchItem(f,'relic',null,5);
+    addResearchItem(f,'mine',null,3);addResearchItem(f,'barrel',null,3);addResearchItem(f,'relic',null,5);
   }else if(id==='mirror'){
     const dist=bfs(f.wall,key(4,4)),used=new Set([...f.ents.map(e=>key(e.x,e.y)),...f.items.map(i=>key(i.x,i.y))]);
     const exits=dist.map((d,i)=>({d,i})).filter(o=>o.d>=5&&o.d<=7&&!used.has(o.i));
@@ -3612,7 +4275,10 @@ function startGame(heroId,opts){
   const h=HEROES.find(v=>v.id===heroId);
   G={hero:h, hp:h.hp, maxhp:h.hp, atk:h.atk, coin:0, fi:0, px:4, py:4,
      crit:h.crit||0, berserk:h.berserk||0, lifesteal:h.lifesteal||0,
-     reflect:h.reflect||0, splash:h.splash||0,ward:0,skillStamp:null,skillPower:null,skillCharges:0,
+     reflect:h.reflect||0, splash:h.splash||0,ward:0,
+     pierce:h.pierce||0,foresight:h.foresight||0,revive:h.revive||0,
+     reviveStamp:null,foresightStamp:null,cliffStamp:null,allyId:(opts&&opts.ally&&opts.ally!==h.id)?opts.ally:null,
+     fateSeen:[],skillStamp:null,skillPower:null,skillCharges:0,
      over:false, parts:[], kills:0, turns:0,spent:0,smoke:0,luck:0,shopBought:{},
      heat:normalizeHeat(opts&&opts.heat),scoreMult:heatData(opts&&opts.heat).mult,
      loop:Math.max(0,Math.floor(Number(opts&&opts.loop)||0)),stats:EMPTY_PLAYER_STATS(),laughs:0,
@@ -3627,7 +4293,9 @@ function makeClassPlayer(heroId,index,name){
   return {seat:index,name:cleanDisplayName(name,SEAT_NAMES[index],12),hero:h,score:0,studyPoints:0,resting:false,
     judged:false,roundScore:0,roundAnswers:0,roundAp:0,
     hp:h.hp,maxhp:h.hp,atk:h.atk,crit:h.crit||0,berserk:h.berserk||0,
-    lifesteal:h.lifesteal||0,reflect:h.reflect||0,splash:h.splash||0,ward:0,px:4,py:4,
+    lifesteal:h.lifesteal||0,reflect:h.reflect||0,splash:h.splash||0,ward:0,
+    pierce:h.pierce||0,foresight:h.foresight||0,revive:h.revive||0,px:4,py:4,
+    reviveStamp:null,foresightStamp:null,cliffStamp:null,
     skillStamp:null,skillPower:null,skillCharges:0,stats:EMPTY_PLAYER_STATS()};
 }
 function startClassGame(heroIds,opts){
@@ -3653,7 +4321,8 @@ function startClassGame(heroIds,opts){
       discovered:{},currentScene:'classroom',currentEgg:null,
       questionTotal:0,questionIndex:0,roundStartSeat:0,roundNumber:0,
       tacticId:null,tacticHand:[],tacticHistory:[],focusBonus:0,hazardBoost:1,
-      armorPierce:0,killAp:0,killApLeft:0,roundPointGain:0,roundPointRows:[]}};
+      armorPierce:0,killAp:0,killApLeft:0,pushAttack:false,emberDouble:false,
+      actedThisTurn:false,duoStamp:null,roundPointGain:0,roundPointRows:[]}};
   assignResearchRun(G,null);
   if(opts&&opts.sim){ G.sim=true; G.headless=true; }
   else if(opts&&opts.headless){ G.headless=true; }
@@ -3705,7 +4374,7 @@ function placeClassPlayers(fi){
   for(let i=0;i<N*N;i++) if(!G.wall[i]&&dist[i]>=0&&!blocked.has(i)) cells.push(i);
   cells.sort((a,b)=>dist[a]-dist[b]||a-b);
   G.classroom.players.forEach((p,i)=>{
-    if(fi>0&&p.resting){ p.resting=false; p.hp=p.maxhp; }
+    if(fi>0&&p.resting){ p.resting=false; p.hp=p.maxhp; if(hasRelic('teapot'))p.ward=(p.ward||0)+1; }
     const c=cells[i]===undefined?key(4,4):cells[i];
     p.px=c%N; p.py=(c/N)|0;
   });
@@ -3728,12 +4397,18 @@ function loadFloor(fi){
     G.lanternFloor=fi;
     if(G.classroom)classLoadPlayer(G.classroom.current);
   }
+  if(fi>0&&hasRelic('teapot')){
+    if(G.classroom){G.classroom.players.forEach(p=>{p.hp=Math.min(p.maxhp,p.hp+3);});classLoadPlayer(G.classroom.current);}
+    else G.hp=Math.min(G.maxhp,G.hp+3);
+  }
+  if(fi>0&&hasRelic('goldleaf'))G.coin+=5;
   computeIntents();
   markSeen();
   if(G.sim||G.headless) return;
   if(newChapter) chapterCard(CHAPTERS[FLOORS[fi].ch].name);
   const b=G.ents.find(e=>e.boss);
   if(b) setTimeout(()=>bossEntry(),newChapter?900:260);
+  if(G.ents.some(villainForFoe)) setTimeout(()=>villainIntro(fi),newChapter?2100:(b?1500:450));
   document.getElementById('hFloor').textContent=f.name+(G.loop>0?' · 二周目 '+G.loop:'');
   refreshMusic();
 }
@@ -4012,6 +4687,22 @@ function drawThinkScene(){
   drawThinkArtwork(t,scene,egg,found);
   tc.drawImage(low,0,0,c.width,c.height);
 }
+
+let _thinkTwinkle=0;
+setInterval(()=>{
+  const j=document.getElementById('classJudge');
+  if(!j||j.classList.contains('hidden')||!G||!G.classroom||reducedEffects()||document.hidden)return;
+  const c=document.getElementById('thinkCv');if(!c)return;
+  const tc=c.getContext('2d');
+  drawThinkScene();
+  _thinkTwinkle=(_thinkTwinkle+1)%8;
+  tc.fillStyle='rgba(255,205,117,'+(0.25+0.15*Math.sin(_thinkTwinkle*0.9))+')';
+  for(let i=0;i<5;i++){
+    const sx=((i*59+_thinkTwinkle*13)%260)+12,sy=((i*29+_thinkTwinkle*7)%70)+10;
+    tc.fillRect(sx,sy,2,2);
+  }
+},900);
+
 function revealThinkEgg(){
   if(!G||!G.classroom||!['think','judge'].includes(G.classroom.phase))return;
   const scene=classThinkScene(),egg=classThinkEgg(scene);if(!egg)return;
@@ -4041,7 +4732,7 @@ function prepareClassScenePanel(){
   frame.classList.toggle('secret-found',!!egg&&found);
   secret.classList.toggle('hidden',!egg);
   secret.classList.toggle('found',found);
-  secret.textContent=found?'已发现 · '+egg.name:'地图里藏着一处异闻';
+  secret.textContent=found?'已发现 · '+egg.name:'点击风景寻找异闻';
   lore.innerHTML=found
     ?'<b>地图异闻 · '+egg.name+'</b>　'+egg.text
     :'<b>景册札记</b>　'+scene.note;
@@ -4179,7 +4870,7 @@ function chooseClassTactic(id){
   const c=G.classroom,t=classTactic(id);
   if(!t||!(c.tacticHand||[]).includes(id))return false;
   c.tacticId=id;c.tacticHistory=(c.tacticHistory||[]).concat(id).slice(-20);
-  c.focusBonus=0;c.hazardBoost=1;c.armorPierce=0;c.killAp=0;c.killApLeft=0;
+  c.focusBonus=0;c.hazardBoost=1;c.armorPierce=0;c.killAp=0;c.killApLeft=0;c.pushAttack=false;c.emberDouble=false;
   if(id==='focus'){c.focusBonus=2;markTacticTarget('focus');}
   else if(id==='engineer'){
     c.hazardBoost=2;G.items.forEach(i=>{if(i.type==='spike'||i.type==='mine')i.friendly=true;});
@@ -4189,6 +4880,8 @@ function chooseClassTactic(id){
   else if(id==='bounty')markTacticTarget('bounty');
   else if(id==='ward')c.players.forEach(p=>{p.hp=Math.min(p.maxhp,p.hp+3);p.ward=(p.ward||0)+1;});
   else if(id==='chain'){c.killAp=2;c.killApLeft=3;}
+  else if(id==='shift'){c.pushAttack=true;c.hazardBoost=Math.max(2,c.hazardBoost||1);}
+  else if(id==='ember_pass'){c.emberDouble=true;c.players.forEach(p=>{if(!p.resting)p.roundAp+=2;});}
   if(!G.headless)sfx('tactic');
   c.phase='ready';
   if(!G.headless)document.getElementById('classTactic').classList.add('hidden');
@@ -4209,13 +4902,15 @@ function selectClassActionPlayer(index,closeBoard){
   if(!G||!G.classroom||G.classroom.phase!=='act'||G.over)return false;
   const c=G.classroom,p=c.players[index];
   if(!p||p.resting||p.roundAp<=0)return false;
+  if(G.legacyAtk){G.atk=Math.max(1,G.atk-G.legacyAtk);G.legacyAtk=0;}
   if(c.ap>0){
     classSaveActive();
     const old=classPlayer();if(old)old.roundAp=c.ap;
   }else{
-    dropRelayLegacy();                    // 行动点用完＝这一棒交出去，留下遗泽给下一位
+    if(c.actedThisTurn)dropRelayLegacy();   // 只在真的行动过并耗尽行动点后交棒留遗泽
     classSaveActive();
   }
+  c.actedThisTurn=false;
   classLoadPlayer(index);c.ap=p.roundAp;
   consumeRelayLegacy();
   if(!G.headless)sfx('turn');
@@ -4242,6 +4937,114 @@ function showClassActionBoard(){
   }).join('');
   document.getElementById('classAction').classList.remove('hidden');
 }
+
+/* ---------- 击退连撞物理与星火桶连锁 ---------- */
+function detonateBarrel(item){
+  if(!item)return 0;
+  const idx=G.items.indexOf(item);
+  if(idx>=0)G.items.splice(idx,1);
+  const bx=item.x,by=item.y;
+  if(!G.headless){sfx('trap');burst(bx,by,'#ef7d57');shake();}
+  const targets=G.ents.filter(o=>Math.max(Math.abs(o.x-bx),Math.abs(o.y-by))<=1).slice();
+  let hits=0;
+  targets.forEach(o=>{
+    if(!G.ents.includes(o))return;
+    hits++;
+    const killed=damageFoe(o,5,'星火桶 -5','#ef7d57',true);
+    if(!killed&&G.ents.includes(o)){
+      const dx=Math.sign(o.x-bx),dy=Math.sign(o.y-by);
+      if(dx||dy)pushEnemy(o,dx,dy);
+    }
+  });
+  const chains=G.items.filter(o=>o.type==='barrel'&&Math.max(Math.abs(o.x-bx),Math.abs(o.y-by))<=1).slice();
+  chains.forEach(c=>detonateBarrel(c));
+  return hits;
+}
+function pushEnemy(e,dx,dy){
+  if(!e||!G.ents.includes(e)||(!dx&&!dy))return 'none';
+  const owner=G.classroom?classPlayer():G,stats=playerStats(owner);
+  const nx=e.x+dx,ny=e.y+dy;
+  if(!inb(nx,ny)||G.wall[key(nx,ny)]){
+    stats.hazards++;
+    if(!G.headless)sfx('wallslam');
+    damageFoe(e,2,'撞墙 -2','#ffcd75',true);
+    return 'wall';
+  }
+  const other=G.ents.find(o=>o!==e&&o.x===nx&&o.y===ny);
+  if(other){
+    stats.hazards++;
+    if(!G.headless)sfx('wallslam');
+    damageFoe(e,2,'相撞 -2','#ef7d57',true);
+    if(G.ents.includes(other))damageFoe(other,2,'连撞 -2','#ef7d57',true);
+    return 'collide';
+  }
+  if(!occupied(nx,ny,e)){
+    e.x=nx;e.y=ny;
+    const bIdx=G.items.findIndex(o=>o.type==='barrel'&&o.x===nx&&o.y===ny);
+    if(bIdx>=0){detonateBarrel(G.items[bIdx]);return 'barrel';}
+    if(triggerEnemyHazard(e))return 'hazard';
+    if(G.ents.includes(e))e.intent=computeIntentFor(e);
+    return 'moved';
+  }
+  return 'blocked';
+}
+/* ---------- 双人羁绊连携触发与切入横幅 ---------- */
+function showDuoBanner(h1,h2,bond){
+  if(G&&G.headless)return;
+  const el=document.getElementById('duoBanner');if(!el)return;
+  el.innerHTML='<div class="duoports">'+portraitImg(h1.id,h1.name,'')+portraitImg(h2.id,h2.name,'')+'</div>'+
+    '<div class="duotxt"><b>连携 · '+bond.name+'（'+h1.name+' × '+h2.name+'）</b>'+
+    '<span>'+bond.line+'</span><em>'+bond.bonus+'</em></div>';
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+}
+function triggerDuoBond(h1,h2){
+  if(!h1||!h2||h1.id===h2.id)return null;
+  const bond=duoBondFor(h1.id,h2.id);if(!bond)return null;
+  const eff=bond.effect;
+  if(eff==='mark_heal'){
+    const f=G.ents.slice().sort((a,b)=>b.hp-a.hp)[0];if(f)f.marked=true;
+    if(G.classroom){G.classroom.players.forEach(p=>{if(!p.resting)p.hp=Math.min(p.maxhp,p.hp+3);});classLoadPlayer(G.classroom.current);}
+    else G.hp=Math.min(G.maxhp,G.hp+3);
+  }else if(eff==='ward_push'||eff==='push_ward'){
+    G.ward=(G.ward||0)+1;if(G.classroom)classPlayer().ward=G.ward;
+    G.ents.filter(e=>adjacent(e.x,e.y,G.px,G.py)).slice().forEach(e=>{
+      pushEnemy(e,Math.sign(e.x-G.px),Math.sign(e.y-G.py));
+    });
+  }else if(eff==='crit_rage'){
+    G.skillPower='crit';G.skillCharges=Math.max(1,G.skillCharges||0);
+    const f=G.ents.slice().sort((a,b)=>b.hp-a.hp)[0];if(f)damageFoe(f,2,'孤火 -2','#ffcd75',true);
+  }else if(eff==='ward_mark'||eff==='pierce_mark'){
+    G.ward=(G.ward||0)+1;if(G.classroom)classPlayer().ward=G.ward;
+    const f=G.ents.slice().sort((a,b)=>b.hp-a.hp)[0];if(f){f.marked=true;if(eff==='pierce_mark')f.pierceMarked=true;}
+  }else if(eff==='splash_coin'){
+    G.coin+=5;G.ents.filter(e=>adjacent(e.x,e.y,G.px,G.py)).slice().forEach(e=>damageFoe(e,2,'惊雷 -2','#ffcd75'));
+  }else if(eff==='heal_big'){
+    G.hp=Math.min(G.maxhp,G.hp+5);if(G.classroom)classPlayer().hp=G.hp;
+  }else if(eff==='ward_atk'){
+    G.ward=(G.ward||0)+2;if(G.classroom)classPlayer().ward=G.ward;
+  }else if(eff==='shock_all'){
+    G.ents.filter(e=>Math.max(Math.abs(e.x-G.px),Math.abs(e.y-G.py))<=2).slice().forEach(e=>{
+      damageFoe(e,2,'野火 -2','#ef7d57');
+      if(G.ents.includes(e)&&adjacent(e.x,e.y,G.px,G.py))pushEnemy(e,Math.sign(e.x-G.px),Math.sign(e.y-G.py));
+    });
+  }else if(eff==='ward_team'){
+    if(G.classroom){G.classroom.players.forEach(p=>{if(!p.resting)p.ward=(p.ward||0)+1;});classLoadPlayer(G.classroom.current);}
+    else G.ward=(G.ward||0)+1;
+  }else if(eff==='ap_heal'){
+    G.hp=Math.min(G.maxhp,G.hp+3);
+    if(G.classroom){G.classroom.ap+=3;const p=classPlayer();if(p){p.hp=G.hp;p.roundAp=G.classroom.ap;}}
+  }else if(eff==='coin_heal'){
+    G.hp=Math.min(G.maxhp,G.hp+3);G.coin+=6;if(G.classroom)classPlayer().hp=G.hp;
+  }else{
+    G.hp=Math.min(G.maxhp,G.hp+2);G.ward=(G.ward||0)+1;if(G.classroom){const p=classPlayer();if(p){p.hp=G.hp;p.ward=G.ward;}}
+  }
+  if(!G.sim&&!G.headless){
+    const rm=researchMeta();rm.bonds=rm.bonds||{};rm.bonds[bond.id]=true;metaSave();
+    sfx('duo');showDuoBanner(h1,h2,bond);
+  }
+  return bond;
+}
+
 function heroSkillStamp(){
   return G&&G.classroom?'r'+G.classroom.roundNumber:'f'+(G?G.fi:0);
 }
@@ -4288,19 +5091,71 @@ function useHeroSkill(){
     let moved=0;
     targets.forEach(e=>{
       if(!G.ents.includes(e))return;
-      const dx=Math.sign(e.x-G.px),dy=Math.sign(e.y-G.py),nx=e.x+dx,ny=e.y+dy;
-      if(inb(nx,ny)&&!G.wall[key(nx,ny)]&&!occupied(nx,ny,e)){
-        e.x=nx;e.y=ny;moved++;triggerEnemyHazard(e);
-      }
+      const dx=Math.sign(e.x-G.px),dy=Math.sign(e.y-G.py);
+      const res=pushEnemy(e,dx,dy);
+      if(res!=='none'&&res!=='blocked')moved++;
       if(G.ents.includes(e)){
         damageFoe(e,2,'震场 -2','#41a6f6',true);
       }
     });
     stats.support+=moved;
     fnum(G.px,G.py,'震场 · 推开 '+moved,'#41a6f6',true);
+  }else if(G.hero.id==='rui'){
+    const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    let hit=null;
+    for(const [dx,dy] of dirs){
+      for(let s=1;s<=3;s++){
+        const x=G.px+dx*s,y=G.py+dy*s;if(!inb(x,y)||G.wall[key(x,y)])break;
+        const f=G.ents.find(e=>e.x===x&&e.y===y);if(f){hit=f;break;}
+      }
+      if(hit)break;
+    }
+    if(hit){
+      hit.marked=true;hit.pierceMarked=true;G.skillAttack='crit';
+      damageFoe(hit,G.atk+3,'冰析 -'+(G.atk+3),'#41a6f6',true);
+      G.skillAttack=null;stats.attacks++;
+    }else{
+      G.skillPower='crit';G.skillCharges=1;
+      fnum(G.px,G.py,'解题蓄力 · 破甲必暴','#41a6f6',true);
+    }
+  }else if(G.hero.id==='zi'){
+    const cands=[];
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+      const d=Math.abs(x-G.px)+Math.abs(y-G.py);
+      if(d>=1&&d<=2&&!G.wall[key(x,y)]&&!occupied(x,y)){
+        const adjN=G.ents.filter(e=>adjacent(e.x,e.y,x,y)).length;
+        cands.push({x,y,d,adjN});
+      }
+    }
+    cands.sort((a,b)=>b.adjN-a.adjN||b.d-a.d);
+    if(cands.length){G.px=cands[0].x;G.py=cands[0].y;owner.px=G.px;owner.py=G.py;}
+    G.ward=(G.ward||0)+1;owner.ward=G.ward;
+    G.ents.filter(e=>adjacent(e.x,e.y,G.px,G.py)).slice().forEach(e=>damageFoe(e,3,'星轨 -3','#e8cf95',true));
+    stats.support++;fnum(G.px,G.py,'星轨引路 +盾','#e8cf95',true);
+  }else if(G.hero.id==='xin'){
+    G.ward=(G.ward||0)+1;owner.ward=G.ward;
+    let pushed=0;
+    G.ents.filter(e=>adjacent(e.x,e.y,G.px,G.py)).slice().forEach(e=>{
+      const r=pushEnemy(e,Math.sign(e.x-G.px),Math.sign(e.y-G.py));
+      if(r!=='none'&&r!=='blocked')pushed++;
+      if(G.ents.includes(e))damageFoe(e,2,'荆棘 -2','#ef7d57',true);
+    });
+    stats.support+=1+pushed;fnum(G.px,G.py,'无声界域 · 盾+震退','#ef7d57',true);
   }
+  if(hasRelic('lollipop')){
+    const lh=Math.min(3,G.maxhp-G.hp);if(lh>0){G.hp+=lh;owner.hp=G.hp;fnum(G.px,G.py,'糖心 +'+lh,'#38b764');}
+  }
+  if(hasRelicCombo('lollipop','bracelet')){G.skillPower='crit';G.skillCharges=Math.max(1,G.skillCharges||0);}
   owner.skillPower=G.skillPower||null;owner.skillCharges=G.skillCharges||0;
-  sfx('pickup');flash();syncHud();
+  // 双人羁绊连携（单人同行助战 / 课堂每轮至多触发一次；无界面单测跳过自动触发，由专项测试直接校验）
+  if(!G.sim&&!G.headless&&G.classroom&&G.classroom.players.length>=2&&G.classroom.duoStamp!==G.classroom.roundNumber){
+    const mate=G.classroom.players.find(p=>p!==owner&&!p.resting);
+    if(mate){G.classroom.duoStamp=G.classroom.roundNumber;triggerDuoBond(G.hero,mate.hero);}
+  }else if(!G.sim&&!G.headless&&!G.classroom&&G.allyId){
+    const ally=HEROES.find(h=>h.id===G.allyId);
+    if(ally)triggerDuoBond(G.hero,ally);
+  }
+  flash();syncHud();
   if(G.classroom)saveClassRun();else saveRun();
   return true;
 }
@@ -4326,6 +5181,7 @@ function gradeStudent(score){
   if(c.players.every(p=>p.judged))confirmClassGrades();
 }
 function classUseAction(){
+  G.classroom.actedThisTurn=true;
   classSaveActive();
   G.classroom.ap=Math.max(0,G.classroom.ap-1);
   const active=classPlayer(); if(active) active.roundAp=G.classroom.ap;
@@ -4338,9 +5194,13 @@ function classUseAction(){
       syncHud();showClassActionBoard();return;
     }
   }
+  dropRelayLegacy();
+  classSaveActive();
   classEnemyTurn();
 }
 function classEnemyTurn(){
+  if(G.legacyAtk){G.atk=Math.max(1,G.atk-G.legacyAtk);G.legacyAtk=0;}
+  G.classroom.actedThisTurn=false;
   classSaveActive();
   if(!G.headless)document.getElementById('classAction').classList.add('hidden');
   G.classroom.phase='enemy'; G.turns++;
@@ -4371,7 +5231,10 @@ const UPGRADES=[
   {id:'rage', name:'狂澜',  desc:'背水狂化上限 +2',      ok:()=>G.berserk>0,   go:()=>{G.berserk+=2}},
   {id:'suck', name:'饮血',  desc:'吸血 +1',            ok:()=>G.lifesteal>0, go:()=>{G.lifesteal+=1}},
   {id:'wall', name:'壁垒',  desc:'反弹 +1',            ok:()=>G.reflect>0,   go:()=>{G.reflect+=1}},
-  {id:'wave', name:'回响',  desc:'震荡溅射 +1',         ok:()=>G.splash>0,    go:()=>{G.splash+=1}}
+  {id:'wave', name:'回响',  desc:'震荡溅射 +1',         ok:()=>G.splash>0,    go:()=>{G.splash+=1}},
+  {id:'pierce_up', name:'冰析', desc:'穿甲 +1 且攻击 +1', ok:()=>G.pierce>0, go:()=>{G.pierce+=1;G.atk+=1}},
+  {id:'foresight_up', name:'星辉', desc:'先见星伤 +2 且星盾 +1', ok:()=>G.foresight>0, go:()=>{G.foresight+=2;G.ward=(G.ward||0)+1}},
+  {id:'thorn_up', name:'八返', desc:'反弹 +1 且血上限 +3', ok:()=>G.revive>0, go:()=>{G.reflect+=1;G.maxhp+=3;G.hp+=3}}
 ];
 function offerUpgrades(fixedIds){
   G.perkPending=true;
@@ -4765,7 +5628,7 @@ function uiBlocked(){
   if(G && G.headless) return false;          // 自测/模拟局不走 DOM 判定
   if(document.getElementById('game').classList.contains('hidden')) return true;
   return ['upgrade','shop','codex','research','routeDraft','relicDraft','archive','leaderboard','howto',
-    'classThink','classJudge','classTactic','classAction']
+    'installHelp','fateModal','teacherGuide','chronicleModal','classThink','classJudge','classTactic','classAction']
     .some(id=>!document.getElementById(id).classList.contains('hidden'));
 }
 function act(dir){
@@ -4859,6 +5722,7 @@ function killFoe(foe){
     }else if(Math.max(Math.abs(G.px-deathSpot.x),Math.abs(G.py-deathSpot.y))<=1)hurtPlayer(2,null);
     fnum(deathSpot.x,deathSpot.y,'砰！笑爆连锁','#9d72d6',true);
   }
+  if(!G.sim&&!G.headless)villainBusted(foe);   // 纯表现：首领「被识破」小窗（每局一次）
   if(foe.boss && foe.type==='ye'){ win(); return true; }   // 打倒叶王＝通关
   sfx(foe.boss?'boss':'hit');
   return false;
@@ -4867,9 +5731,13 @@ function damageFoe(foe,dmg,label,color,big){
   const focus=G.classroom&&foe.tacticMarked?(G.classroom.focusBonus||0):0;
   const formation=currentLoopRule()&&currentLoopRule().id==='formation'&&
     G.ents.some(o=>o!==foe&&adjacent(o.x,o.y,foe.x,foe.y))?1:0;
-  const pierce=(G.classroom?G.classroom.armorPierce||0:0)+(G.skillAttack==='crit'?99:0);
+  const waitBonus=hasRelic('ironrule')&&foe.intent&&foe.intent.t==='wait'?2:0;
+  const bossBonus=hasRelicCombo('teapot','ironrule')&&foe.boss?1:0;
+  const lowHpBonus=hasRelic('goldleaf')&&G.hp<=G.maxhp*0.5?2:0;
+  const pierce=(G.classroom?G.classroom.armorPierce||0:0)+(G.pierce||0)+(foe.pierceMarked?99:0)+(waitBonus?99:0)+(G.skillAttack==='crit'?99:0);
+  if(foe.pierceMarked)foe.pierceMarked=false;
   const armor=Math.max(0,(foe.armor||0)+formation-pierce);
-  const dealt=Math.max(1,Math.round(dmg)+focus-armor);
+  const dealt=Math.max(1,Math.round(dmg)+focus+waitBonus+bossBonus+lowHpBonus-armor);
   playerStats(G.classroom?classPlayer():G).damage+=Math.min(foe.hp,dealt);
   foe.hp-=dealt; foe.flash=performance.now()+220;
   fnum(foe.x,foe.y,focus?'集火 -'+dealt:(armor&&dealt<dmg?'镜甲 -'+dealt:label),color,big);
@@ -4884,16 +5752,21 @@ function berserkBonus(){
 function playerHit(foe){
   const owner=G.classroom?classPlayer():G,stats=playerStats(owner),power=G.skillPower;
   let dmg=G.atk, crit=false;
-  if(power==='crit'||(G.crit>0 && Math.random()<G.crit)){ dmg*=2; crit=true; }
+  const isTopFoe=hasRelic('bracelet')&&G.ents.length&&G.ents.every(o=>o.hp<=foe.hp);
+  const critChance=(G.crit||0)+(isTopFoe?0.20:0);
+  if(power==='crit'||(critChance>0 && Math.random()<critChance)){ dmg*=2; crit=true; if(isTopFoe)G.coin+=3; }
   if(foe.marked){ dmg*=2; crit=true; foe.marked=false;    // 接过瑾留下的破绽记号
     if(!G.headless)fnum(foe.x,foe.y,'破绽','#ffcd75',true); }
   if(power==='rage')dmg+=3;
+  if(G.foresight>0&&G.foresightStamp!=='f'+G.fi){dmg+=G.foresight;G.foresightStamp='f'+G.fi;owner.foresightStamp=G.foresightStamp;if(!G.headless)fnum(foe.x,foe.y,'先见 +'+G.foresight,'#e8cf95');}
   dmg += berserkBonus();
   sfx(crit?'crit':'hit');
   if(crit) shake();
 
   // 海的震荡波：先记下旁边的敌人，主目标可能会被打死移出数组
-  const splashFoes = G.splash>0 ? G.ents.filter(o=>o!==foe&&adjacent(o.x,o.y,foe.x,foe.y)) : [];
+  const extraSplash=(hasRelicCombo('urn','goldleaf')&&G.hp<=G.maxhp*0.5?1:0);
+  const totalSplash=(G.splash||0)+extraSplash;
+  const splashFoes = totalSplash>0 ? G.ents.filter(o=>o!==foe&&adjacent(o.x,o.y,foe.x,foe.y)) : [];
 
   if(G.lifesteal>0){
     const heal=Math.min(G.lifesteal, G.maxhp-G.hp);
@@ -4903,7 +5776,7 @@ function playerHit(foe){
   const ended=damageFoe(foe,dmg,(crit?'暴击 ':'')+'-'+dmg, crit?'#ffcd75':'#ffffff', crit);
   splashFoes.forEach(o=>{
     if(!G.ents.includes(o))return;
-    damageFoe(o,G.splash,'-'+G.splash,'#41a6f6');
+    damageFoe(o,totalSplash,'-'+totalSplash,'#41a6f6');
   });
   G.skillAttack=null;
   if(power){
@@ -4912,6 +5785,9 @@ function playerHit(foe){
     owner.skillPower=G.skillPower;owner.skillCharges=G.skillCharges;
   }
   if(ended)return;
+  if(G.classroom&&G.classroom.pushAttack&&G.ents.includes(foe)){
+    pushEnemy(foe,Math.sign(foe.x-G.px),Math.sign(foe.y-G.py));
+  }
 }
 
 function hurtPlayer(dmg,attacker){
@@ -4923,7 +5799,23 @@ function hurtPlayer(dmg,attacker){
   if(G.reflect>0 && attacker && G.ents.includes(attacker)){
     damageFoe(attacker,G.reflect,'反弹 -'+G.reflect,'#41a6f6');
   }
-  if(G.hp<=0){ G.hp=0; lose(); }
+  if(G.hp>0&&G.hero.id==='wen'&&G.hp<=G.maxhp*0.5&&G.cliffStamp!=='f'+G.fi&&!G.headless){
+    G.cliffStamp='f'+G.fi;G.ward=(G.ward||0)+1;fnum(G.px,G.py,'悬崖收步 · 星盾','#e8cf95',true);
+  }
+  if(G.hp<=0){
+    if(G.revive>0&&!G.reviveStamp){
+      G.reviveStamp='used';G.hp=Math.max(4,Math.ceil(G.maxhp*0.5));
+      G.ents.filter(e=>adjacent(e.x,e.y,G.px,G.py)).slice().forEach(e=>pushEnemy(e,Math.sign(e.x-G.px),Math.sign(e.y-G.py)));
+      fnum(G.px,G.py,'八返复起','#ef7d57',true);sfx('duo');flash();return;
+    }
+    if(hasRelic('urn')&&!G.urnUsed){
+      G.urnUsed=true;G.hp=4;
+      G.ents.filter(e=>adjacent(e.x,e.y,G.px,G.py)).slice().forEach(e=>pushEnemy(e,Math.sign(e.x-G.px),Math.sign(e.y-G.py)));
+      if(hasRelicCombo('urn','goldleaf'))G.atk+=1;
+      fnum(G.px,G.py,'余烬涅槃','#ffcd75',true);sfx('duo');flash();return;
+    }
+    G.hp=0; lose();
+  }
 }
 function hurtClassPlayer(p,dmg,attacker){
   if(!p||p.resting)return;
@@ -4941,7 +5833,22 @@ function hurtClassPlayer(p,dmg,attacker){
   if(p.reflect>0&&attacker&&G.ents.includes(attacker)){
     damageFoe(attacker,p.reflect,'反弹 -'+p.reflect,'#41a6f6');
   }
+  if(p.hp>0&&p.hero.id==='wen'&&p.hp<=p.maxhp*0.5&&p.cliffStamp!=='f'+G.fi&&!G.headless){
+    p.cliffStamp='f'+G.fi;p.ward=(p.ward||0)+1;if(p===classPlayer())G.ward=p.ward;fnum(p.px,p.py,'悬崖收步 · 星盾','#e8cf95',true);
+  }
   if(p.hp<=0){
+    const chStamp='c'+FLOORS[G.fi].ch;
+    if(p.revive>0&&p.reviveStamp!==chStamp){
+      p.reviveStamp=chStamp;p.hp=Math.max(4,Math.ceil(p.maxhp*0.5));
+      fnum(p.px,p.py,'八返复起','#ef7d57',true);sfx('duo');flash();
+      if(p===classPlayer())G.hp=p.hp;return;
+    }
+    if(hasRelic('urn')&&G.urnCh!==chStamp){
+      G.urnCh=chStamp;p.hp=4;
+      if(hasRelicCombo('urn','goldleaf'))G.classroom.players.forEach(q=>{q.atk+=1;});
+      fnum(p.px,p.py,'余烬涅槃','#ffcd75',true);sfx('duo');flash();
+      if(p===classPlayer())G.hp=p.hp;return;
+    }
     p.hp=0; p.resting=true;
     fnum(p.px,p.py,p.name+'本层休整','#9aa3bd',true);
   }
@@ -4958,10 +5865,10 @@ function triggerEnemyHazard(e){
   const mult=(it.friendly&&G.classroom)?Math.max(2,G.classroom.hazardBoost||1):1;
   const relicBonus=it.friendly&&hasRelic('gloves')?(hasRelicCombo('gloves','chalk')?4:2):0;
   if(it.type==='spike'){
-    fnum(e.x,e.y,'踩中尖刺','#ef7d57');
+    if(!G.headless)sfx('trap');fnum(e.x,e.y,'踩中尖刺','#ef7d57');
     damageFoe(e,4*mult+relicBonus,'机关 -'+(4*mult+relicBonus),'#ef7d57');
   }else if(it.type==='mine'){
-    burst(e.x,e.y,'#ef7d57');shake();
+    if(!G.headless)sfx('trap');burst(e.x,e.y,'#ef7d57');shake();
     damageFoe(e,6*mult+relicBonus,'伏雷 -'+(6*mult+relicBonus),'#ef7d57',true);
   }else if(it.type==='bomb'){
     const targets=G.ents.filter(o=>Math.max(Math.abs(o.x-e.x),Math.abs(o.y-e.y))<=1);
@@ -4969,7 +5876,7 @@ function triggerEnemyHazard(e){
     targets.forEach(o=>{if(G.ents.includes(o))damageFoe(o,6,'爆裂 -6','#ffcd75',true);});
   }else{
     e.stunned=(e.stunned||0)+1;G.laughs=(G.laughs||0)+1;
-    fnum(e.x,e.y,'啪叽！认真摔倒','#ffcd75',true);sfx('pickup');
+    fnum(e.x,e.y,'啪叽！认真摔倒','#ffcd75',true);sfx('banana');
   }
   return !G.ents.includes(e);
 }
@@ -5056,6 +5963,9 @@ function pickup(){
   const it=G.items[i];
   if((it.type==='spike'||it.type==='mine'||it.type==='banana')&&it.friendly){
     fnum(G.px,G.py,'友军机关 · 可诱敌踩入','#38b764');return;
+  }
+  if(it.type==='barrel'){
+    detonateBarrel(it);return;
   }
   if(it.type==='rift'){
     const mate=G.items.find((o,j)=>j!==i&&o.type==='rift');
@@ -5155,6 +6065,9 @@ function descend(){
   if(G.fi>=FLOORS.length-1){ win(); return; }
   flash(); shake(); sfx('stairs');
   const next=G.fi+1;
+  if(!G.sim&&!G.headless&&(next===3||next===6)&&!(G.fateSeen||[]).includes(next)){
+    openFateEvent(next);return;
+  }
   if([1,3,5,7].includes(next)){offerRoutes(next);return;}
   G.routeCurrent=null;
   finishDescent(next);
@@ -5176,6 +6089,80 @@ function bossEntry(){
   const b=G.ents.find(e=>e.boss);
   if(b) fnum(b.x,b.y,'头目 · '+b.name,'#ffcd75',true);
   refreshMusic();
+}
+
+/* ---------- 反派群像：小怪背后的首领（角色大宝典第八章） ----------
+   只按大宝典表格写：阵营 · 职位、台词（中英）。首领本人不下场：
+   每局第一次遇到她/他手下的小怪时亮一次登场卡；雾婆婆另有「被识破」Q 版，
+   每局第一次击破她手下（精英也算）时弹一次。
+   纯表现层：不改血量、攻击、掉落与任何判定；模拟、无界面测试与读档续玩都不触发。
+   图在 assets/villains-20260929/，加载失败只显示文字，单文件离线照常可玩。 */
+const VILLAIN_ART_DIR='assets/villains-20260929/';
+const VILLAINS={
+  grannyFog:{name:'雾婆婆',en:'Granny Fog',role:'边境沼泽 · 雾织者',
+    line:'去哪儿都一样，雾里都一样。',lineEn:'Every road looks the same in fog.',
+    bust:'granny-fog-bust.webp',busted:'granny-fog-busted.webp'},
+  theStandard:{name:'标准官',en:'The Standard',role:'灰塔 · 校准官',
+    line:'检测到偏差。',lineEn:'Deviation detected.',
+    bust:'the-standard-bust.webp',busted:null}   // 只露脸，不做被识破
+};
+// 大宝典「美术」栏列出的现成小怪/装置 -> 首领（本作里存在的那几种）
+const VILLAIN_OF_MOB={witch:'grannyFog',medic:'grannyFog',viper:'grannyFog',turret:'theStandard'};
+const VILLAIN_SEEN=new WeakMap();   // 按局记：亮过哪些登场卡、弹过哪些小窗；不进存档
+function villainMemo(g){
+  let m=VILLAIN_SEEN.get(g);
+  if(!m){m={intro:new Set(),busted:new Set()};VILLAIN_SEEN.set(g,m);}
+  return m;
+}
+function villainForFoe(e){
+  return e&&!e.boss&&VILLAIN_OF_MOB[e.type]?VILLAIN_OF_MOB[e.type]:null;
+}
+function villainImg(file){
+  return '<img alt="" decoding="async" src="'+VILLAIN_ART_DIR+file+'" onerror="this.remove()">';
+}
+function villainStageFree(){
+  // 层间强化、商店、路线等全屏面板盖住舞台时先不播，等玩家回到地图再亮
+  const st=document.getElementById('stage');if(!st)return false;
+  const r=st.getBoundingClientRect();if(r.width<40||r.height<40)return false;
+  const x=r.left+r.width/2,y=r.top+r.height/2;
+  if(y<0||y>innerHeight||x<0||x>innerWidth)return true;
+  const el=document.elementFromPoint(x,y);
+  return !el||st.contains(el);
+}
+function villainIntro(fi){
+  if(!G||G.sim||G.headless)return;
+  const g=G,memo=villainMemo(g),queue=[];
+  G.ents.forEach(e=>{
+    const id=villainForFoe(e);
+    if(id&&!memo.intro.has(id)){memo.intro.add(id);queue.push({id,foe:e});}
+  });
+  if(!queue.length)return;
+  queue.forEach(q=>{const b=VILLAINS[q.id].busted;if(b)new Image().src=VILLAIN_ART_DIR+b;});   // 预取，击破时不空等
+  let tries=0;
+  const go=()=>{
+    if(G!==g||G.over||G.fi!==fi||!queue.length)return;
+    if(!villainStageFree()&&tries++<150){setTimeout(go,400);return;}
+    const el=document.getElementById('villainCard');if(!el)return;
+    const {id,foe}=queue.shift(),v=VILLAINS[id];
+    el.innerHTML='<div class="vcart">'+villainImg(v.bust)+'</div><div class="vctext">'+
+      '<span class="vckick">'+(foe.elite?'精英 ':'')+foe.name+' · 幕后首领</span>'+
+      '<b class="vcname">'+v.name+'<i>'+v.en+'</i></b>'+
+      '<span class="vcrole">'+v.role+'</span>'+
+      '<span class="vcline">「'+v.line+'」</span><span class="vcen">'+v.lineEn+'</span></div>';
+    el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+    if(queue.length){tries=0;setTimeout(go,3800);}   // 同层两位首领：一张播完再播下一张
+  };
+  go();
+}
+function villainBusted(foe){
+  const id=villainForFoe(foe);if(!id||!G||G.sim||G.headless)return;
+  const v=VILLAINS[id],memo=VILLAIN_SEEN.get(G);
+  // 只在本局亮过她的登场卡之后；读档续玩的局没有亮卡记录，也就不弹
+  if(!v.busted||!memo||!memo.intro.has(id)||memo.busted.has(id))return;
+  memo.busted.add(id);
+  const el=document.getElementById('villainBust');if(!el)return;
+  el.innerHTML=villainImg(v.busted)+'<b>'+v.name+' · 被识破</b><span>'+v.en+', seen through.</span>';
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
 }
 
 /* ---------- 结算 ---------- */
@@ -5220,6 +6207,8 @@ function endScreen(w,endedEarly){
              routes:(G.routeHistory||[]).length,relics:(G.relics||[]).length,solved:!!G.caseSolvedThisRun},
            ts:Date.now()};
   LAST_RESULT=s;
+  recordChronicle(s);
+  SD_PLATFORM.postResult(wxShareSummary());
   setTimeout(()=>{
     const big=document.getElementById('overBig');
     if(!big) return;                       // 页面已被自测/模拟报告替换：静默放弃
@@ -5267,23 +6256,24 @@ function endScreen(w,endedEarly){
 /* ---------- 即时积分与像素战绩卡 ----------
    成绩图完全在本机 Canvas 生成；二维码仅编码公开游戏网址，不含姓名或设备信息。 */
 const SCORE_QR=[
-'111111100101000010110001001111111','100000100101100110100010001000001',
-'101110101010101000010110001011101','101110101010100000100101101011101',
-'101110101101011111001101101011101','100000101001001001010110101000001',
-'111111101010101010101010101111111','000000001100001010111111000000000',
-'101111100111011001010001101111100','110011010011010011111001001101111',
-'001111100000111111001010010010110','111111010111110001101001110011111',
-'101011100111101110001111110011000','100001010010100101100001001001111',
-'001010100100101110101010011100110','011001000101111100000101011001100',
-'100011110001000111001011110110001','100000000101101010111101001101111',
-'011111101101000110100100011110110','010100000110011100000111101111110',
-'011101110100011000110100110111011','101101000110101111001111001000101',
-'101100100100111001010010011001110','101110011110111010011110010011110',
-'101100101011000011110010111111011','000000001101110011111001100010101',
-'111111100111001111000011101010100','100000101000011111101001100011110',
-'101110101001001010001110111111010','101110101110001101100001110010101',
-'101110101010101111001100011100000','100000100001001100000110010010100',
-'111111101111101101001011111100010'];
+'111111101101010011011010101111111','100000100101010111010110101000001',
+'101110101101101111000101101011101','101110100100111110001111001011101',
+'101110101000010010101100101011101','100000100110001100110100001000001',
+'111111101010101010101010101111111','000000001010001101101010100000000',
+'000001100001000100001010101010101','110111001111010010001111010110010',
+'101101100001000001101010110101110','011110000000011101101101011101100',
+'110111101100111100111100101110001','101011010110000110001101001111001',
+'010100110001101000101010011111010','111100001100100101110001011100110',
+'010110101110101101011001010110101','110101011001101001101101101100001',
+'110011110110010101000001011001111','001000010010111010000001110011110',
+'110001101110000100010010100111011','111101010000101110000110011111110',
+'100100110100110101010011100111110','100101011100110110001011000111110',
+'110001111111110111111000111111000','000000001110101001000000100010101',
+'111111100110010011000101101011010','100000101101011010111000100011110',
+'101110100000101011010100111110011','101110100101000100110111110110110',
+'101110100011101001010000100011111','100000100100100101111010010000100',
+'111111100100101010011011110000110'
+];
 function scoreBreakdown(s){
   if(s.classroom){
     const academic=s.classroom.players.reduce((n,p)=>n+p.studyPoints,0);
@@ -5322,7 +6312,8 @@ function renderScoreReport(){
   });
   report.classList.remove('hidden');document.getElementById('scoreActions').classList.remove('hidden');
   document.getElementById('btnScoreNow').classList.add('hidden');
-  setScoreStatus('积分已经计算完成。成绩图会附带游戏官网二维码。','good');
+  sfx('drumroll');
+  setScoreStatus('积分已计算完成。可直接长按海报保存，或导出 5:4 微信分享卡。','good');
   createScorePoster();
 }
 function setScoreStatus(text,kind){
@@ -5348,59 +6339,135 @@ function drawScoreQr(c,x,y,module){
   c.fillStyle='#080a10';
   SCORE_QR.forEach((row,ry)=>[...row].forEach((v,rx)=>{if(v==='1')c.fillRect(x+rx*module,y+ry*module,module,module);}));
 }
+function playerAwardLabel(p,all){
+  if(!p||!all)return '星徒先锋';
+  const maxD=Math.max(...all.map(x=>x.stats.damage)),maxS=Math.max(...all.map(x=>x.stats.support)),
+    maxH=Math.max(...all.map(x=>x.stats.hazards)),maxA=Math.max(...all.map(x=>x.studyPoints));
+  if(maxH>0&&p.stats.hazards===maxH)return '机关奇才';
+  if(maxD>0&&p.stats.damage===maxD)return '破阵先锋';
+  if(maxS>0&&p.stats.support===maxS)return '回春守护';
+  if(maxA>0&&p.studyPoints===maxA)return '满星学霸';
+  return '学院远征者';
+}
+function posterQuoteFor(s){
+  if(!s)return '旧课堂的灯还亮着。';
+  if(s.classroom){
+    return s.won?(s.loop>0?POSTER_QUOTES.classLoop:POSTER_QUOTES.classWin):POSTER_QUOTES.classLose;
+  }
+  const q=POSTER_QUOTES[s.heroId]||POSTER_QUOTES.jin;
+  return s.won?(s.loop>0?q.loop:q.win):q.lose;
+}
+function drawPosterAvatar(c,id,spr,x,y,size){
+  const img=PORTRAIT_CACHE[portraitKey(id)];
+  if(img&&img._ok){
+    try{c.drawImage(img,x,y,size,size);c.strokeStyle='#c8a558';c.lineWidth=2;c.strokeRect(x,y,size,size);return;}catch(e){}
+  }
+  posterSprite(c,spr,x,y,Math.max(2,Math.floor(size/16)));
+}
+const POSTER_QR_MOD=5,POSTER_QR_X=770,POSTER_QR_Y=1132;
 function createScorePoster(){
   const s=LAST_RESULT,cv=document.getElementById('scoreCanvas');if(!s)return cv;
   const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
   c.fillStyle='#070910';c.fillRect(0,0,cv.width,cv.height);
   posterFrame(c,42,42,996,1356,'#c8a558');
   c.fillStyle='#141827';c.fillRect(70,70,940,190);
-  posterText(c,'MYSKME · 星徒地牢',95,125,28,'#c8a558','left',800);
+  posterText(c,'MYSKME · 星徒地牢 · 凤凰涅槃',95,122,26,'#c8a558','left',800);
   posterText(c,s.won?'九层通关战绩':'本次远征战绩',95,195,54,'#e8cf95','left',900);
-  posterText(c,(s.loop?'二周目 '+s.loop+' · ':'')+s.heat.name,980,124,24,'#9aa3bd','right',700);
+  posterText(c,(s.loop?'二周目 '+s.loop+' · ':'')+s.heat.name+(s.daily?' · 今日 '+s.daily:''),980,122,21,'#9aa3bd','right',700);
   if(s.classroom){
-    posterText(c,s.classroom.teamName,94,330,42,'#f4f4f4','left',900);
-    posterText(c,'团队远征积分',94,382,21,'#9aa3bd','left',700);
-    posterText(c,s.score,980,370,82,'#ffcd75','right',900);
-    const rowH=108,startY=420;
+    posterText(c,s.classroom.teamName,94,328,40,'#f4f4f4','left',900);
+    posterText(c,'团队远征积分',94,376,20,'#9aa3bd','left',700);
+    posterText(c,s.score,980,368,78,'#ffcd75','right',900);
+    const rowH=s.classroom.players.length>4?90:104,startY=406;
     s.classroom.players.forEach((p,i)=>{
-      const y=startY+i*rowH;c.fillStyle=i%2?'#0d101a':'#111522';c.fillRect(84,y,912,rowH-10);
-      const h=HEROES.find(x=>x.id===p.heroId);if(h)posterSprite(c,h.spr,102,y+8,5);
-      posterText(c,p.name+' · '+p.hero,205,y+42,25,'#e8cf95','left',800);
+      const y=startY+i*rowH;c.fillStyle=i%2?'#0d101a':'#111522';c.fillRect(84,y,912,rowH-8);
+      const h=HEROES.find(x=>x.id===p.heroId);if(h)drawPosterAvatar(c,h.id,h.spr,98,y+8,rowH-24);
+      const award=playerAwardLabel(p,s.classroom.players);
+      posterText(c,p.name+' · '+p.hero+'  ['+award+']',196,y+38,22,'#e8cf95','left',800);
       posterText(c,'答题 '+p.studyPoints+'  伤害 '+p.stats.damage+'  击杀 '+p.stats.kills+'  协作 '+p.stats.support,
-        205,y+78,18,'#9aa3bd','left',600);
-      posterText(c,p.points,970,y+62,34,'#ffcd75','right',900);
+        196,y+(rowH>95?70:66),17,'#9aa3bd','left',600);
+      posterText(c,p.points,970,y+56,32,'#ffcd75','right',900);
     });
     if(s.classroom.players.length<=4)scoreBreakdown(s).forEach((v,i)=>{
-      const x=84+i*304,y=900;c.fillStyle='#111522';c.fillRect(x,y,286,104);
-      posterText(c,v.name,x+18,y+35,17,'#9aa3bd','left',700);
-      posterText(c,v.value,x+268,y+78,36,'#e8cf95','right',900);
+      const x=84+i*304,y=848;c.fillStyle='#111522';c.fillRect(x,y,286,98);
+      posterText(c,v.name,x+18,y+34,17,'#9aa3bd','left',700);
+      posterText(c,v.value,x+268,y+76,34,'#e8cf95','right',900);
     });
   }else{
-    const h=HEROES.find(x=>x.id===s.heroId);if(h)posterSprite(c,h.spr,100,330,9);
-    posterText(c,s.n,285,405,54,'#e8cf95','left',900);
-    posterText(c,'个人远征积分',285,455,22,'#9aa3bd','left',700);
-    posterText(c,s.score,970,430,86,'#ffcd75','right',900);
+    const h=HEROES.find(x=>x.id===s.heroId);if(h)drawPosterAvatar(c,h.id,h.spr,96,318,144);
+    const pName=cleanDisplayName(IDENTITY.playerName,'星徒旅人',12);
+    posterText(c,s.n+(h?' · '+h.alias:''),268,380,46,'#e8cf95','left',900);
+    posterText(c,pName+' · 个人远征积分',268,430,22,'#9aa3bd','left',700);
+    posterText(c,s.score,970,418,82,'#ffcd75','right',900);
     const tiles=[['到达层数',s.fl],['击杀',s.k],['有效伤害',s.stats.damage],
       ['机关利用',s.stats.hazards],['欢乐事件',s.laughs||0],['回合',s.t]];
     tiles.forEach((v,i)=>{
-      const x=84+(i%3)*304,y=570+Math.floor(i/3)*126;
+      const x=84+(i%3)*304,y=540+Math.floor(i/3)*126;
       c.fillStyle='#111522';c.fillRect(x,y,286,106);
       posterText(c,v[0],x+18,y+35,18,'#9aa3bd','left',700);
       posterText(c,v[1],x+268,y+80,42,'#e8cf95','right',900);
     });
+    if(s.research){
+      c.fillStyle='#111522';c.fillRect(84,812,912,86);
+      posterText(c,'谜卷「'+s.research.title+'」 · 线索 '+s.research.clues+'/3 · 遗物 '+s.research.relics+' 件'+(s.research.solved?' · 推理成立':''),
+        112,864,22,'#9cd1ff','left',700);
+    }
   }
+  c.fillStyle='#121626';c.fillRect(84,970,912,96);
+  c.strokeStyle='#7a6320';c.lineWidth=2;c.strokeRect(84.5,970.5,911,95);
+  posterText(c,'「'+posterQuoteFor(s)+'」',540,1028,22,'#e8cf95','center',700);
   const footerY=1090;c.fillStyle='#10131f';c.fillRect(84,footerY,912,250);
-  posterText(c,'扫码进入星徒地牢',112,1140,25,'#e8cf95','left',800);
-  posterText(c,'再来一局，把攻略讲给队友听。',112,1180,19,'#9aa3bd','left',600);
-  posterText(c,'第 '+s.fl+' 层 · '+s.k+' 击杀 · '+s.t+' 回合',112,1235,21,'#f4f4f4','left',700);
-  posterText(c,new Date(s.ts).toLocaleDateString('zh-CN'),112,1280,18,'#6f7895','left',600);
-  posterText(c,GAME_URL,112,1318,15,'#6f7895','left',600);
-  drawScoreQr(c,710,1130,8);
+  posterText(c,'扫码进入星徒地牢',112,1148,26,'#e8cf95','left',800);
+  posterText(c,'把余烬留给下一位并肩而行的人。',112,1190,19,'#9aa3bd','left',600);
+  posterText(c,'第 '+s.fl+' 层 · '+s.k+' 击杀 · '+s.t+' 回合',112,1242,21,'#f4f4f4','left',700);
+  posterText(c,new Date(s.ts).toLocaleDateString('zh-CN'),112,1284,18,'#8892b3','left',600);
+  posterText(c,GAME_URL,112,1318,15,'#8892b3','left',600);
+  drawScoreQr(c,POSTER_QR_X,POSTER_QR_Y,POSTER_QR_MOD);
+  try{
+    const prev=document.getElementById('posterPreview'),img=document.getElementById('posterPreviewImg');
+    if(prev&&img){img.src=cv.toDataURL('image/png');prev.classList.remove('hidden');}
+  }catch(e){}
   return cv;
+}
+function createWeChatShareCard(){
+  const s=LAST_RESULT,cv=document.getElementById('wxCardCanvas');if(!s||!cv)return cv;
+  const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+  c.fillStyle='#070910';c.fillRect(0,0,1000,800);
+  posterFrame(c,28,28,944,744,'#c8a558');
+  c.fillStyle='#141827';c.fillRect(54,54,892,150);
+  posterText(c,'MYSKME · 星徒地牢',84,108,24,'#c8a558','left',800);
+  posterText(c,s.won?'九层破局战报':'远征挑战战书',84,168,48,'#e8cf95','left',900);
+  posterText(c,s.heat.name+(s.daily?' · 今日同图':''),916,112,22,'#9aa3bd','right',700);
+  const h=HEROES.find(x=>x.id===s.heroId);if(h)drawPosterAvatar(c,h.id,h.spr,74,244,180);
+  posterText(c,s.classroom?s.classroom.teamName:(cleanDisplayName(IDENTITY.playerName,'星徒旅人',12)+' · '+s.n),290,310,40,'#f4f4f4','left',900);
+  posterText(c,'综合积分',290,362,22,'#9aa3bd','left',700);
+  posterText(c,String(s.score),916,380,88,'#ffcd75','right',900);
+  c.fillStyle='#121626';c.fillRect(74,468,852,102);
+  posterText(c,'「'+posterQuoteFor(s)+'」',500,528,22,'#e8cf95','center',700);
+  posterText(c,'第 '+s.fl+' 层 · '+s.k+' 击杀 · '+s.t+' 回合',74,648,26,'#f4f4f4','left',700);
+  posterText(c,'打开星徒地牢，接下这份战书',74,698,20,'#9aa3bd','left',600);
+  drawScoreQr(c,770,602,4);
+  return cv;
+}
+async function downloadWxCard(){
+  if(!LAST_RESULT)return;
+  try{
+    const cv=createWeChatShareCard();
+    const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('生成失败')),'image/png'));
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='星徒地牢-微信分享卡-'+LAST_RESULT.score+'分.png';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    setScoreStatus('已导出 5:4 微信分享卡（1000×800）。','good');
+  }catch(e){setScoreStatus('微信分享卡生成失败。','bad');}
 }
 function scorePosterBlob(){
   const cv=createScorePoster();
   return new Promise((resolve,reject)=>cv.toBlob(b=>b?resolve(b):reject(new Error('图片生成失败')),'image/png'));
+}
+function wxShareSummary(){
+  if(!LAST_RESULT)return null;
+  return {v:2,won:!!LAST_RESULT.won,score:LAST_RESULT.score,fl:LAST_RESULT.fl,
+    kind:LAST_RESULT.classroom?'classroom':'personal',daily:LAST_RESULT.daily||null};
 }
 async function saveScorePoster(shareOnly){
   if(!LAST_RESULT)return;
@@ -5444,12 +6511,26 @@ function flash(kind){
   f.className=''; void f.offsetWidth;
   f.className=(kind==='red'?'red go':'go');
 }
+const PIXEL_PARTICLE_MAX=96;
+function reducedEffects(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
 function burst(x,y,color){
   if(G && G.sim) return;
+  const reduced=reducedEffects();
   for(let i=0;i<10;i++){
+    // 保持既有随机数调用顺序，降低动态只影响表现。
     const a=Math.random()*Math.PI*2, sp=0.35+Math.random()*0.9;
-    G.parts.push({x:x*TS+8,y:y*TS+8,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,color});
+    if(reduced)continue;
+    if(G.parts.length>=PIXEL_PARTICLE_MAX)G.parts.shift();
+    G.parts.push({x:x*TS+8,y:y*TS+8,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,color,chip:i%3!==0});
   }
+}
+// 按真实时间推进，120Hz与60Hz拥有相同寿命和轨迹；只改视觉粒子。
+function stepPixelParticles(parts,dt){
+  const f=Math.max(0,Math.min(48,dt))/ (1000/60);
+  return parts.filter(p=>{
+    p.x+=p.vx*f;p.y+=p.vy*f+.5*.035*f*f;p.vy+=.035*f;p.life-=.035*f;
+    return p.life>0;
+  });
 }
 
 /* ---------- 绘制 ---------- */
@@ -5495,7 +6576,10 @@ function drawChapterDecor(ch,x,y,px,py,isW,h){
   }
 }
 
-function draw(){
+let particleFrameAt=null;
+function draw(now){
+  const at=typeof now==='number'?now:performance.now();
+  const particleDt=particleFrameAt===null?1000/60:at-particleFrameAt;particleFrameAt=at;
   ctx.fillStyle='#05060b'; ctx.fillRect(0,0,N*TS,N*TS);
   if(!G){ requestAnimationFrame(draw); return; }
 
@@ -5533,7 +6617,7 @@ function draw(){
   });
 
   // 移动 / 召唤意图（画在角色下面即可，只是"它要去哪 / 要召什么"的提示）
-  const t=performance.now(), pulse=0.55+0.45*Math.sin(t/240);
+  const t=reducedEffects()?0:performance.now(), pulse=reducedEffects()?.85:0.55+0.45*Math.sin(t/240);
   G.ents.forEach(e=>{
     const it=e.intent; if(!it)return;
     if(it.t==='mov'){
@@ -5549,7 +6633,9 @@ function draw(){
       ctx.globalAlpha=pulse;
       ctx.strokeStyle=it.t==='heal'?'#38b764':it.t==='trap'?'#ef7d57':'#9d72d6'; ctx.lineWidth=1;
       ctx.strokeRect(px+2.5,py+2.5,11,11);
-      ctx.beginPath(); ctx.arc(px+8,py+8,3,0,Math.PI*2); ctx.stroke();
+      if(it.t==='heal'){ctx.fillStyle='#38b764';ctx.fillRect(px+7,py+5,2,6);ctx.fillRect(px+5,py+7,6,2);}
+      else if(it.t==='trap'){ctx.beginPath();ctx.moveTo(px+8,py+4);ctx.lineTo(px+12,py+8);ctx.lineTo(px+8,py+12);ctx.lineTo(px+4,py+8);ctx.closePath();ctx.stroke();}
+      else{ctx.beginPath();ctx.arc(px+8,py+8,3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#9d72d6';ctx.fillRect(px+7,py+7,2,2);}
       ctx.globalAlpha=1;
     }
   });
@@ -5593,7 +6679,7 @@ function draw(){
   if(G.classroom&&G.classroom.legacy){
     (G.classroom.legacy.marks||[]).forEach(m=>{
       const X=m.x*TS, Y=m.y*TS;
-      const col=m.kind==='heal'?'#38b764':(m.kind==='shield'?'#41a6f6':'#7e2553');
+      const col=m.kind==='heal'?'#38b764':m.kind==='shield'?'#41a6f6':m.kind==='star'?'#e8cf95':m.kind==='thorn'?'#ef7d57':'#7e2553';
       ctx.globalAlpha=0.30; ctx.fillStyle=col; ctx.fillRect(X+2,Y+2,TS-4,TS-4);
       ctx.globalAlpha=0.85; ctx.fillStyle=col;
       if(m.kind==='heal'){                       // 十字＝回血
@@ -5612,28 +6698,47 @@ function draw(){
     ctx.fillStyle='#ffcd75'; ctx.fillRect(e.x*TS+7,e.y*TS-1,2,2);
   });
 
-  // 玩家；课堂模式把全队画在同一张图上，当前座位用双层金框明确高亮
+  // 玩家；虚影队友半透明画在下方，当前行动星徒实体画在最上方并展示星盾/蓄力
   const drawPlayer=(p,active)=>{
-    ctx.globalAlpha=active ? 0.7+0.3*Math.sin(t/300) : 0.65;
+    ctx.globalAlpha=active ? 0.7+0.3*Math.sin(t/300) : 0.35;
     ctx.strokeStyle=active?'#e8cf95':'#7a6320'; ctx.lineWidth=active?2:1;
     ctx.strokeRect(p.px*TS+1.5,p.py*TS+1.5,13,13);
     if(active) ctx.strokeRect(p.px*TS+.5,p.py*TS+.5,15,15);
-    ctx.globalAlpha=1;
+    ctx.globalAlpha=active ? 1 : 0.42;
     drawSpr(p.hero.spr,p.px*TS,p.py*TS);
+    if((p.ward||0)>0){ctx.strokeStyle='#41a6f6';ctx.lineWidth=1;ctx.strokeRect(p.px*TS+2.5,p.py*TS+2.5,11,11);}
+    if(active&&p.skillPower){ctx.fillStyle='#ffcd75';ctx.fillRect(p.px*TS+12,p.py*TS+1,3,3);}
+    ctx.globalAlpha=1;
   };
   if(G.classroom){
-    G.classroom.players.forEach((p,i)=>{ if(!p.resting) drawPlayer(p,i===G.classroom.current); });
+    G.classroom.players.forEach((p,i)=>{ if(!p.resting&&i!==G.classroom.current) drawPlayer(p,false); });
+    const cur=G.classroom.players[G.classroom.current];
+    if(cur&&!cur.resting) drawPlayer({px:G.px,py:G.py,hero:G.hero,ward:G.ward,skillPower:G.skillPower},true);
   }else{
-    drawPlayer({px:G.px,py:G.py,hero:G.hero},true);
+    drawPlayer({px:G.px,py:G.py,hero:G.hero,ward:G.ward,skillPower:G.skillPower},true);
   }
 
   // 攻击意图预告 —— 必须画在所有角色之上：它多半就落在玩家自己脚下，
   // 画在下面会被玩家精灵盖住，那这套"完美信息"就白做了（第一版就栽在这）。
   // 支持多格：慧的横扫八格、叶王的十字四格、璇的突进路径、雾蝰的直线都靠它。
   G.ents.forEach(e=>{
-    const it=e.intent; if(!it||(it.t!=='atk'&&it.t!=='dash'))return;
+    const it=e.intent; if(!it)return;
+    if(it.preview&&it.preview.length){
+      ctx.globalAlpha=0.55*pulse;
+      ctx.strokeStyle='#ffcd75';ctx.lineWidth=1;ctx.setLineDash([2,2]);
+      it.preview.forEach(c=>{
+        const px=c.x*TS,py=c.y*TS;
+        ctx.strokeRect(px+2.5,py+2.5,11,11);
+      });
+      ctx.setLineDash([]);ctx.globalAlpha=1;
+    }
+    if(it.joke||it.mimic){
+      ctx.fillStyle=it.joke?'#ffcd75':'#9d72d6';
+      ctx.fillRect(e.x*TS+1,e.y*TS+1,3,3);
+    }
+    if(it.t!=='atk'&&it.t!=='dash'&&it.t!=='chain')return;
     ctx.globalAlpha=pulse;
-    ctx.strokeStyle='#ef4d4d'; ctx.lineWidth=1;
+    ctx.strokeStyle=it.t==='chain'?'#b98cff':'#ef4d4d'; ctx.lineWidth=1;
     (it.cells||[]).forEach(c=>{
       const px=c.x*TS, py=c.y*TS;
       ctx.beginPath();
@@ -5642,16 +6747,19 @@ function draw(){
       ctx.stroke();
       ctx.strokeRect(px+0.5,py+0.5,15,15);
     });
+    if(it.t==='chain'&&it.land){
+      ctx.strokeStyle='#ffcd75';ctx.strokeRect(it.land.x*TS+4.5,it.land.y*TS+4.5,7,7);
+    }
     ctx.globalAlpha=1;
   });
 
-  // 粒子
-  G.parts=G.parts.filter(p=>{
-    p.x+=p.vx; p.y+=p.vy; p.vy+=0.035; p.life-=0.035;
-    if(p.life<=0)return false;
+  // 像素碎屑和亮点两种轮廓；数量和时间都有上限，不盖住危险格。
+  G.parts=reducedEffects()?[]:stepPixelParticles(G.parts,particleDt);
+  G.parts.forEach(p=>{
     ctx.globalAlpha=Math.max(0,p.life);
-    ctx.fillStyle=p.color; ctx.fillRect(p.x|0,p.y|0,2,2);
-    ctx.globalAlpha=1; return true;
+    const size=p.chip&&p.life>.5?2:1;
+    ctx.fillStyle=p.color;ctx.fillRect(Math.round(p.x),Math.round(p.y),size,size);
+    ctx.globalAlpha=1;
   });
 
   requestAnimationFrame(draw);
@@ -5671,6 +6779,7 @@ function syncHud(){
   hc.clearRect(0,0,16,16);
   const old=ctx; // 借用绘制函数
   drawSprTo(hc,G.hero.spr);
+  const hImg=document.getElementById('hudImg');if(hImg&&!NETWORK_DISABLED){hImg.src=portraitUrl(G.hero.id);hImg.style.display='block';}
   const skillBtn=document.getElementById('btnSkill'),skillReady=heroSkillReady();
   const skillUsed=G.skillStamp===heroSkillStamp();
   skillBtn.textContent=G.hero.active+(skillReady?'':skillUsed?' · 已用':' · 等待行动');
@@ -5782,18 +6891,39 @@ function buildMenu(){
   renderHeatPicker('singleHeat',SINGLE_HEAT,v=>{SINGLE_HEAT=v;buildMenu();});
   const box=document.getElementById('heroList');
   box.innerHTML='';
+  const allyBox=document.getElementById('allyPicker'),allyNote=document.getElementById('allyBondNote');
+  if(!HEROES.some(h=>h.id===SINGLE_ALLY))SINGLE_ALLY='xi';
+  if(allyBox){
+    allyBox.innerHTML='';
+    HEROES.forEach(h=>{
+      const b=document.createElement('button');b.className='allybtn'+(h.id===SINGLE_ALLY?' active':'');
+      b.innerHTML='<div class="charav"><canvas width="16" height="16"></canvas>'+portraitImg(h.id,h.name,'')+'</div>'+
+        '<b>'+h.name+'</b><small>'+h.tag+'</small>';
+      drawSprTo(b.querySelector('canvas').getContext('2d'),h.spr);
+      b.onclick=()=>{SINGLE_ALLY=h.id;buildMenu();};
+      allyBox.appendChild(b);
+    });
+  }
+  const allyObj=HEROES.find(h=>h.id===SINGLE_ALLY)||HEROES[2];
+  if(allyNote&&allyObj){
+    const sampleBond=duoBondFor(SINGLE_ALLY==='jin'?'xi':'jin',SINGLE_ALLY);
+    allyNote.innerHTML='当前同行助战：<b>'+allyObj.name+'（'+allyObj.alias+'）</b>。施放职业技时自动触发双人羁绊连携'+
+      (sampleBond?'（如「'+sampleBond.name+'」：'+sampleBond.bonus+'）':'')+'并记入图鉴。';
+  }
   HEROES.forEach(h=>{
     const b=META.best[h.id];
     const rec = b ? (b.win?'已通关':'最深 第'+b.floor+'层') : '还没下过地牢';
-    const d=document.createElement('div'); d.className='hcard';
-    d.innerHTML='<canvas width="16" height="16"></canvas><div class="hinfo">'+
+    const d=document.createElement('div'); d.className='hcard'; d.tabIndex=0; d.setAttribute('role','button');
+    d.innerHTML='<div class="hcav"><canvas width="16" height="16"></canvas>'+portraitImg(h.id,h.name,'')+'</div><div class="hinfo">'+
       '<div class="hname">'+h.name+'　<span style="font-size:11px;color:var(--gold)">'+h.tag+'</span></div>'+
+      '<div class="hcalias">'+h.team+' · '+h.alias+'</div>'+
       '<div class="hrole">'+h.animal+' · '+h.role+'</div>'+
       '<div class="hskill">'+h.skill+'</div>'+
-      '<div class="hstat">血 <b>'+h.hp+'</b>　攻 <b>'+h.atk+'</b>　'+h.desc+
-      '<span style="float:right;color:var(--gold)">'+rec+'</span></div></div>';
+      '<div class="hstat">血 <b>'+h.hp+'</b>　攻 <b>'+h.atk+'</b>　<span style="float:right;color:var(--gold)">'+rec+'</span></div></div>';
     drawSprTo(d.querySelector('canvas').getContext('2d'),h.spr);
-    d.onclick=()=>startGame(h.id,{heat:SINGLE_HEAT,daily:SINGLE_DAILY?todayKey():null});
+    const go=()=>startGame(h.id,{heat:SINGLE_HEAT,daily:SINGLE_DAILY?todayKey():null,ally:SINGLE_ALLY!==h.id?SINGLE_ALLY:null});
+    d.onclick=go;
+    d.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}};
     box.appendChild(d);
   });
   buildContinueHub();
@@ -6034,20 +7164,56 @@ function buildLeaderboard(tab,source){
 }
 
 /* 黑域图鉴：遇到过的点亮，没遇到的留剪影 */
-function buildCodex(){
+let CODEX_TAB='mobs';
+function buildCodex(tab){
+  if(tab)CODEX_TAB=tab;
+  document.querySelectorAll('[data-codex-tab]').forEach(b=>b.classList.toggle('active',b.dataset.codexTab===CODEX_TAB));
   const box=document.getElementById('cxList');
   box.innerHTML='';
-  Object.keys(MOBS).forEach(k=>{
-    const m=MOBS[k], seen=!!META.seen[k];
-    const d=document.createElement('div');
-    d.className='cxrow'+(seen?'':' dim');
-    d.innerHTML='<canvas width="16" height="16"></canvas><div>'+
-      '<div class="cxn">'+(seen?m.name:'？？？')+(m.boss?'　<span style="font-size:10px">头目</span>':'')+'</div>'+
-      '<div class="cxd">'+(seen?m.lore+'<br><b>'+m.counter+'</b>':'尚未在地牢里遇见；遭遇后会解锁对策。')+'</div></div>';
-    const c=d.querySelector('canvas').getContext('2d');
-    if(seen) drawSprTo(c,m.spr); else drawSprSil(c,m.spr);
-    box.appendChild(d);
-  });
+  if(CODEX_TAB==='mobs'){
+    Object.keys(MOBS).forEach(k=>{
+      const m=MOBS[k], seen=!!META.seen[k];
+      const d=document.createElement('div');
+      d.className='cxrow'+(seen?'':' dim');
+      d.innerHTML='<div class="charav" style="width:44px;height:44px"><canvas width="16" height="16"></canvas>'+
+        (seen&&(m.boss)?portraitImg(k,m.name,''):'')+'</div><div>'+
+        '<div class="cxn">'+(seen?m.name:'？？？')+(m.boss?'　<span style="font-size:10px;color:var(--gold)">头目</span>':'')+'</div>'+
+        '<div class="cxd">'+(seen?m.lore+'<br><b>'+m.counter+'</b>':'尚未在地牢里遇见；遭遇后会解锁对策。')+'</div></div>';
+      const c=d.querySelector('canvas').getContext('2d');
+      if(seen) drawSprTo(c,m.spr); else drawSprSil(c,m.spr);
+      box.appendChild(d);
+    });
+  }else if(CODEX_TAB==='villains'){
+    Object.keys(VILLAINS).forEach(k=>{
+      const v=VILLAINS[k];
+      const d=document.createElement('div');d.className='cxrow';
+      d.innerHTML='<div class="charav" style="width:64px;height:64px">'+
+        '<img src="'+VILLAIN_ART_DIR+v.bust+'" alt="'+v.name+'" onerror="this.style.display=\x27none\x27"></div>'+
+        '<div><div class="cxn">'+v.name+'　<span style="font-size:11px;color:var(--ink2)">'+v.en+'</span></div>'+
+        '<div class="cxd">'+v.role+'<br>「'+v.line+'」<br><i style="color:var(--ink2)">'+v.lineEn+'</i></div></div>';
+      box.appendChild(d);
+    });
+    const w=document.createElement('div');w.className='cxrow';
+    w.innerHTML='<div class="charav" style="width:64px;height:64px"><canvas width="16" height="16"></canvas>'+portraitImg('wolf','狼先生','')+'</div>'+
+      '<div><div class="cxn">狼先生　<span style="font-size:11px;color:var(--gold)">学院谷地导师</span></div>'+
+      '<div class="cxd">三屿岛来客，以一根柱子、一壶南风茶、一支铁尺立学。<br><b>「在你最想放弃的那天，让你发现自己还想再打一场。」</b></div></div>';
+    drawSprTo(w.querySelector('canvas').getContext('2d'),'wolf');
+    box.appendChild(w);
+  }else{
+    const rm=researchMeta(),litMap=rm.bonds||{};
+    const head=document.createElement('div');head.className='panelnote';
+    head.textContent='已点亮 '+DUO_BONDS.filter(b=>litMap[b.id]).length+' / '+DUO_BONDS.length+' 组正典双人羁绊。在单人同行助战或课堂施放职业技即可点亮。';
+    box.appendChild(head);
+    DUO_BONDS.forEach(b=>{
+      const h1=HEROES.find(h=>h.id===b.a)||HEROES[0],h2=HEROES.find(h=>h.id===b.b)||HEROES[1];
+      const lit=!!litMap[b.id];
+      const d=document.createElement('div');d.className='bondcard '+(lit?'lit':'dim');
+      d.innerHTML='<div class="duoports">'+portraitImg(h1.id,h1.name,'')+portraitImg(h2.id,h2.name,'')+'</div>'+
+        '<div><b>'+b.name+'（'+h1.name+' × '+h2.name+'）'+(lit?' · 已点亮':'')+'</b>'+
+        '<span>'+b.line+'</span><small>连携效果：'+b.bonus+'</small></div>';
+      box.appendChild(d);
+    });
+  }
   document.getElementById('codex').classList.remove('hidden');
 }
 function caseResearchCard(c,active){
@@ -6265,6 +7431,245 @@ function buildClassSetup(count){
   }
 }
 
+
+/* ---------- 跨端铺垫：双口径词表 / 平台适配 / 编年史 / 战书口令 ---------- */
+const LEX_KEY='starDungeon_lex_v1';
+const LEX_TABLE=Object.freeze({
+  modeBtn:['课堂模式','围桌共斗'],
+  modeDesc:['全员共同答题，一屏完成判分，再自由选择星徒行动。','同屏策问蓄力，一屏围桌共商，自由接力闯关。'],
+  setupTitle:['课堂模式','围桌共斗'],
+  setupSub:['同一座地牢 · 全员一屏判分 · 自由选人行动','同一座地牢 · 同屏策问蓄力 · 自由接力破局'],
+  thinkEyebrow:['答 题 阶 段 · 地 图 静 止 · 全 员 同 屏','策 问 阶 段 · 地 图 静 止 · 同 屏 共 商'],
+  judgePrompt:['本轮题目由全员共同完成','本轮策问由全队共同商议'],
+  rankTab:['课堂小队','围桌战队'],
+  leaveBtn:['提前结算','提前收官'],
+  label:['课堂版','微信围桌版']
+});
+let LEX_MODE=(()=>{
+  try{
+    const q=new URLSearchParams(location.search).get('lex');
+    if(q==='store'||q==='classroom'){localStorage.setItem(LEX_KEY,q);return q;}
+    if(window.__wxjs_environment==='miniprogram')return 'store';
+    const v=localStorage.getItem(LEX_KEY);if(v==='store'||v==='classroom')return v;
+  }catch(e){}
+  return 'classroom';
+})();
+function L(k){const row=LEX_TABLE[k];return row?row[LEX_MODE==='store'?1:0]:'';}
+function applyLex(){
+  const set=(sel,t)=>{const e=document.querySelector(sel);if(e&&t)e.textContent=t;};
+  set('#btnClass b',L('modeBtn'));
+  set('#btnClass span',L('modeDesc'));
+  set('#classSetup .title h1',L('setupTitle'));
+  set('#classSetup .title p',L('setupSub'));
+  set('#classJudge .thinkeyebrow',L('thinkEyebrow'));
+  set('#judgePrompt',L('judgePrompt'));
+  set('[data-rank-tab="classroom"]',L('rankTab'));
+  set('#lexCurrentLabel',L('label'));
+  document.querySelectorAll('[data-lex-mode]').forEach(b=>b.classList.toggle('active',b.dataset.lexMode===LEX_MODE));
+  if(G&&G.classroom){const bb=document.getElementById('btnBack');if(bb&&!classEndArmed)bb.textContent=L('leaveBtn');}
+}
+function lexSet(mode){
+  LEX_MODE=mode==='store'?'store':'classroom';
+  try{localStorage.setItem(LEX_KEY,LEX_MODE);}catch(e){}
+  applyLex();
+}
+const SD_PLATFORM={
+  isWx:()=>{
+    try{return window.__wxjs_environment==='miniprogram'||new URLSearchParams(location.search).get('wx')==='1';}
+    catch(e){return false;}
+  },
+  postResult:(payload)=>{
+    try{
+      if(window.wx&&window.wx.miniProgram&&typeof window.wx.miniProgram.postMessage==='function'){
+        window.wx.miniProgram.postMessage({data:payload});
+        return true;
+      }
+    }catch(e){}
+    return false;
+  },
+  init:()=>{
+    if(SD_PLATFORM.isWx())document.body.classList.add('wx-capsule');
+    applyLex();
+  }
+};
+
+/* ---------- 远征编年史（独立键，记录历次完成局荣誉） ---------- */
+const CHRONICLE_KEY='starDungeon_chronicle_v1';
+function loadChronicle(){
+  try{const a=JSON.parse(localStorage.getItem(CHRONICLE_KEY)||'[]');return Array.isArray(a)?a.slice(0,40):[];}
+  catch(e){return [];}
+}
+function recordChronicle(res){
+  if(!res||res.sim||res.headless||NETWORK_DISABLED)return;
+  try{
+    const list=loadChronicle();
+    list.unshift({
+      ts:res.ts||Date.now(),
+      kind:res.classroom?'classroom':'personal',
+      name:res.classroom?res.classroom.teamName:(IDENTITY.playerName||res.n),
+      hero:res.classroom?res.classroom.players.map(p=>p.hero).join('·'):res.n,
+      won:!!res.won,fl:res.fl||1,loop:res.loop||0,score:res.score||0,
+      heat:res.heat?res.heat.name:'标准远征',
+      daily:res.daily||null,
+      award:res.classroom?'团队协作通关':(res.won?'九层破局者':'勇探黑域')
+    });
+    localStorage.setItem(CHRONICLE_KEY,JSON.stringify(list.slice(0,40)));
+  }catch(e){}
+}
+function openChronicle(){
+  const box=document.getElementById('chronList'),list=loadChronicle();
+  if(!list.length){
+    box.innerHTML='<div class="panelnote">还没有记录完成的远征。打完一局个人或课堂挑战后，荣誉会留在这里。</div>';
+  }else{
+    box.innerHTML=list.map(r=>
+      '<div class="chronrow"><div><b>'+htmlSafe(r.name)+'</b>'+
+      '<span><span class="chronbadge">'+(r.kind==='classroom'?'小队':'单人')+'</span>'+
+      (r.won?'九层通关':'到达第 '+r.fl+' 层')+(r.loop?' · 二周目 '+r.loop:'')+
+      ' · '+htmlSafe(r.heat)+(r.daily?' · 今日 '+htmlSafe(r.daily):'')+
+      '<br>阵容：'+htmlSafe(r.hero)+' · '+new Date(r.ts).toLocaleDateString('zh-CN')+'</span></div>'+
+      '<strong>'+r.score+'</strong></div>').join('');
+  }
+  document.getElementById('chronicleModal').classList.remove('hidden');
+}
+
+/* ---------- 战书种子口令（SD2-...，零隐私字段） ---------- */
+function encodeChallenge(obj){
+  try{
+    const clean={v:2,day:String(obj.day||todayKey()).slice(0,10),hero:HEROES.some(h=>h.id===obj.hero)?obj.hero:'jin',
+      heat:normalizeHeat(obj.heat),score:Math.max(0,Math.floor(Number(obj.score)||0)),
+      by:cleanDisplayName(obj.by,'星徒旅人',12)};
+    const bytes=new TextEncoder().encode(JSON.stringify(clean));
+    let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));
+    return 'SD2-'+btoa(bin);
+  }catch(e){return '';}
+}
+function decodeChallenge(raw){
+  try{
+    const s=String(raw||'').trim().replace(/\s+/g,'');
+    if(!s.startsWith('SD2-'))return null;
+    const bin=atob(s.slice(4)),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+    const o=JSON.parse(new TextDecoder().decode(bytes));
+    if(!o||o.v!==2||!/^\d{4}-\d{2}-\d{2}$/.test(String(o.day||'')))return null;
+    return {v:2,day:o.day,hero:HEROES.some(h=>h.id===o.hero)?o.hero:'jin',
+      heat:normalizeHeat(o.heat),score:Math.max(0,Math.floor(Number(o.score)||0)),
+      by:cleanDisplayName(o.by,'星徒旅人',12)};
+  }catch(e){return null;}
+}
+
+/* ---------- 狼先生的灯下问答：章节过渡抉择与投票 ---------- */
+let FATE_STATE=null;
+function openFateEvent(nextFloor){
+  G.fateSeen=Array.isArray(G.fateSeen)?G.fateSeen:[];
+  G.fateSeen.push(nextFloor);
+  const idx=Math.floor((nextFloor+Math.floor(Math.random()*FATE_EVENTS.length))%FATE_EVENTS.length);
+  const ev=FATE_EVENTS[nextFloor===3?(rnd(3)):(3+rnd(3))]||FATE_EVENTS[idx];
+  FATE_STATE={ev,nextFloor,picked:-1,votes:[0,0,0]};
+  document.getElementById('fateTitle').textContent='灯下问答 · '+ev.title;
+  document.getElementById('fateScene').textContent=ev.scene+(G.classroom?' · 全班举手投票表决':'');
+  document.getElementById('fatePrompt').textContent=ev.prompt;
+  const fc=document.getElementById('fateWolfCv');if(fc)drawSprTo(fc.getContext('2d'),'wolf');
+  renderFateCards();
+  document.getElementById('fateModal').classList.remove('hidden');
+  refreshMusic();
+}
+function renderFateCards(){
+  if(!FATE_STATE)return;
+  const {ev,picked,votes}=FATE_STATE;
+  const box=document.getElementById('fateCards');
+  box.innerHTML=ev.choices.map((ch,i)=>
+    '<div class="fatecard'+(picked===i?' picked':'')+'">'+
+    '<div class="fatecardtop"><b>'+ch.label+'</b><span>'+ch.tag+'</span></div>'+
+    '<div class="fateeffect">收益：'+ch.effect+'</div>'+
+    '<div class="fatecost">代价：'+ch.cost+'</div>'+
+    '<div class="fateactions">'+
+    (G&&G.classroom?'<button class="fatevote" data-fate-vote="'+i+'">票数 +1（当前 '+votes[i]+' 票）</button>':'')+
+    '<button class="fatepick" data-fate-pick="'+i+'">'+(picked===i?'已选中':'选定此策')+'</button>'+
+    '</div></div>').join('');
+  const btn=document.getElementById('btnFateConfirm');
+  btn.disabled=picked<0;
+  btn.textContent=picked<0?'请先选定一策':'确认：'+ev.choices[picked].label+' · 继续深入';
+}
+function confirmFateEvent(){
+  if(!FATE_STATE||FATE_STATE.picked<0)return;
+  const {ev,nextFloor,picked}=FATE_STATE;
+  ev.choices[picked].apply();
+  if(G.classroom)classLoadPlayer(G.classroom.current);
+  FATE_STATE=null;
+  document.getElementById('fateModal').classList.add('hidden');
+  sfx('route');flash();syncHud();
+  if([1,3,5,7].includes(nextFloor)){offerRoutes(nextFloor);return;}
+  finishDescent(nextFloor);
+}
+
+/* ---------- 偷看地形 / 全屏看景 / 一键课堂试演 ---------- */
+function toggleMapPeek(force){
+  const on=force===undefined?!document.body.classList.contains('peeking-map'):!!force;
+  document.body.classList.toggle('peeking-map',on);
+  document.querySelectorAll('[data-peek-map]').forEach(b=>{
+    b.classList.toggle('active',on);
+    b.textContent=on?'返回选择卡片':'偷看本层地形';
+  });
+}
+function startTeacherDemo(){
+  document.getElementById('teacherGuide').classList.add('hidden');
+  CLASS_SETUP.count=3;CLASS_SETUP.teamName='示范小队';CLASS_SETUP.names=['星狐','雪狼','巨兔'];
+  CLASS_SETUP.heroes=['jin','wen','xi','hao','hai','rui'];CLASS_SETUP.rhythm='batch';
+  CLASS_SETUP.questions=5;CLASS_SETUP.sceneMode='chapter';CLASS_SETUP.eggLevel='rich';
+  startClassGame(['jin','wen','xi'],{teamName:'示范小队',names:['星狐','雪狼','巨兔'],
+    rhythm:'batch',questions:5,sceneMode:'chapter',eggLevel:'rich'});
+  sfx('tactic');
+}
+
+/* ---------- 智能点格自动寻路（安全 BFS，遇敌/危险/弹窗立即停止） ---------- */
+let AUTO_WALK_TIMER=null;
+function stopAutoWalk(){
+  if(AUTO_WALK_TIMER){clearTimeout(AUTO_WALK_TIMER);AUTO_WALK_TIMER=null;}
+}
+function findSafePath(tx,ty){
+  const start=key(G.px,G.py),goal=key(tx,ty);
+  if(start===goal||!inb(tx,ty)||G.wall[goal])return null;
+  const danger=new Set();
+  G.ents.forEach(e=>{
+    const it=e.intent;
+    if(it&&(it.t==='atk'||it.t==='dash'||it.t==='chain'))(it.cells||[]).forEach(c=>danger.add(key(c.x,c.y)));
+  });
+  const traps=new Set(G.items.filter(i=>(i.type==='spike'||i.type==='mine')&&!i.friendly).map(i=>key(i.x,i.y)));
+  const prev=new Int16Array(N*N).fill(-1);
+  prev[start]=start;const q=[start];
+  for(let qi=0;qi<q.length;qi++){
+    const cur=q[qi];if(cur===goal)break;
+    const x=cur%N,y=(cur/N)|0;
+    for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]]){
+      const nx=x+dx,ny=y+dy;if(!inb(nx,ny))continue;
+      const nk=key(nx,ny);if(G.wall[nk]||prev[nk]!==-1)continue;
+      if(nk!==goal&&(danger.has(nk)||traps.has(nk)||G.ents.some(e=>e.x===nx&&e.y===ny)))continue;
+      prev[nk]=cur;q.push(nk);
+    }
+  }
+  if(prev[goal]===-1)return null;
+  const steps=[];let cur=goal;
+  while(cur!==start){
+    const p=prev[cur];const dx=(cur%N)-(p%N),dy=((cur/N)|0)-((p/N)|0);
+    steps.push(dx>0?'r':dx<0?'l':dy>0?'d':'u');
+    cur=p;
+  }
+  return steps.reverse();
+}
+function runAutoWalk(steps){
+  stopAutoWalk();
+  if(!steps||!steps.length||!G||G.over||uiBlocked())return;
+  const step=()=>{
+    if(!steps.length||!G||G.over||uiBlocked()){stopAutoWalk();return;}
+    const d=steps.shift();act(d);
+    if(steps.length&&G&&!G.over&&!uiBlocked()){
+      const adj=G.ents.some(e=>adjacent(e.x,e.y,G.px,G.py));
+      if(adj){stopAutoWalk();return;}
+      AUTO_WALK_TIMER=setTimeout(step,80);
+    }else stopAutoWalk();
+  };
+  step();
+}
+
 /* ---------- 安装到主屏幕 ----------
    核心游戏仍是单文件；manifest / 图标 / service worker 只增强正式 HTTPS 版。 */
 let INSTALL_PROMPT=null;
@@ -6311,22 +7716,44 @@ addEventListener('keydown',ev=>{
   ev.preventDefault(); act(dir);
 });
 const PAD=document.getElementById('pad');
+let PAD_HOLD=null,PAD_HOLD_DELAY=null,PAD_HELD=false;
+function stopPadHold(){
+  if(PAD_HOLD_DELAY){clearTimeout(PAD_HOLD_DELAY);PAD_HOLD_DELAY=null;}
+  if(PAD_HOLD){clearInterval(PAD_HOLD);PAD_HOLD=null;}
+}
+PAD.addEventListener('pointerdown',ev=>{
+  const b=ev.target.closest('[data-d]');if(!b)return;
+  stopAutoWalk();stopPadHold();PAD_HELD=false;
+  const d=b.dataset.d;
+  PAD_HOLD_DELAY=setTimeout(()=>{
+    PAD_HELD=true;act(d);
+    PAD_HOLD=setInterval(()=>act(d),110);
+  },240);
+});
+addEventListener('pointerup',stopPadHold);
+addEventListener('pointercancel',stopPadHold);
 PAD.addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-d]'); if(!b)return; act(b.dataset.d);
+  if(PAD_HELD){PAD_HELD=false;return;}
+  const b=ev.target.closest('[data-d]'); if(!b)return; stopAutoWalk(); act(b.dataset.d);
 });
 // 快速连点仍会执行两次行动，但绝不让浏览器把它解释成双击放大或长按菜单。
 PAD.addEventListener('dblclick',ev=>ev.preventDefault(),{passive:false});
 PAD.addEventListener('contextmenu',ev=>ev.preventDefault(),{passive:false});
-/* 直接点格子走：只认相邻格（点远处不动，免得误触乱跑） */
+/* 直接点格子走：相邻格立即执行，远处安全格自动 BFS 寻路并在遇敌时停步 */
 cv.addEventListener('click',ev=>{
   if(!G||G.over) return;
+  stopAutoWalk();
   const r=cv.getBoundingClientRect();
   const gx=Math.floor((ev.clientX-r.left)/(r.width/N));
   const gy=Math.floor((ev.clientY-r.top )/(r.height/N));
   if(!inb(gx,gy)) return;
   const dx=gx-G.px, dy=gy-G.py;
-  if(Math.abs(dx)+Math.abs(dy)!==1) return;
-  act(dx===1?'r':dx===-1?'l':dy===1?'d':'u');
+  if(Math.abs(dx)+Math.abs(dy)===1){act(dx===1?'r':dx===-1?'l':dy===1?'d':'u');return;}
+  if(Math.abs(dx)+Math.abs(dy)>1){
+    const path=findSafePath(gx,gy);
+    if(path&&path.length)runAutoWalk(path);
+    else if(!G.wall[key(gx,gy)])fnum(gx,gy,'有阻挡','#9aa3bd');
+  }
 });
 
 document.getElementById('btnSingle').onclick=()=>{
@@ -6382,7 +7809,13 @@ document.getElementById('btnClassStart').onclick=()=>
      rhythm:CLASS_SETUP.rhythm,questions:CLASS_SETUP.questions,
      sceneMode:CLASS_SETUP.sceneMode,fixedScene:CLASS_SETUP.fixedScene,eggLevel:CLASS_SETUP.eggLevel,
      heat:CLASS_SETUP.heat,daily:CLASS_SETUP.daily?todayKey():null});
-document.getElementById('thinkSecret').onclick=()=>revealThinkEgg();
+document.getElementById('thinkSecret').onclick=()=>{
+  const scene=classThinkScene(),egg=classThinkEgg(scene);
+  if(!egg)return;
+  const found=!!G.classroom.discovered[scene.id+':'+egg.id];
+  if(found){revealThinkEgg();return;}
+  document.getElementById('thinkLore').innerHTML='<b>异闻线索</b>　留意画面里与众不同的角落（约 '+egg.name.length+' 字之物），直接点击风景图！';
+};
 document.getElementById('thinkCv').addEventListener('click',ev=>{
   if(!G||!G.classroom||!['think','judge'].includes(G.classroom.phase))return;
   const scene=classThinkScene(),egg=classThinkEgg(scene);if(!egg)return;
@@ -6441,7 +7874,80 @@ btnBack.onclick=()=>{
 document.getElementById('btnMenu').onclick=()=>{show('menu');buildMenu()};
 document.getElementById('btnScoreNow').onclick=()=>renderScoreReport();
 document.getElementById('btnSavePoster').onclick=()=>saveScorePoster(false);
-document.getElementById('btnSharePoster').onclick=()=>saveScorePoster(true);
+
+document.getElementById('btnWxCard').onclick=()=>downloadWxCard();
+document.getElementById('btnSharePoster').onclick=()=>{
+  if(LAST_RESULT&&!LAST_RESULT.classroom){
+    const code=encodeChallenge({day:LAST_RESULT.daily||todayKey(),hero:LAST_RESULT.heroId,
+      heat:LAST_RESULT.heat?LAST_RESULT.heat.id:0,score:LAST_RESULT.score,by:IDENTITY.playerName});
+    if(code&&navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).catch(()=>{});
+      setScoreStatus('已复制同图战书口令（'+code.slice(0,14)+'...），发给朋友粘贴即可同图竞速！','good');
+    }
+  }
+  saveScorePoster(true);
+};
+document.getElementById('btnTeacherGuide').onclick=()=>document.getElementById('teacherGuide').classList.remove('hidden');
+document.getElementById('btnGuideClose').onclick=()=>document.getElementById('teacherGuide').classList.add('hidden');
+document.getElementById('btnTeacherDemo').onclick=()=>startTeacherDemo();
+document.getElementById('btnChronicle').onclick=()=>openChronicle();
+document.getElementById('btnChronicleTop').onclick=()=>openChronicle();
+document.getElementById('btnChronClose').onclick=()=>document.getElementById('chronicleModal').classList.add('hidden');
+document.getElementById('btnChronClear').onclick=()=>{
+  try{localStorage.removeItem(CHRONICLE_KEY);}catch(e){}
+  openChronicle();
+};
+document.getElementById('codexTabs').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-codex-tab]');if(b)buildCodex(b.dataset.codexTab);
+});
+document.querySelectorAll('[data-peek-map]').forEach(b=>{
+  b.addEventListener('click',()=>toggleMapPeek());
+});
+document.getElementById('btnSceneFull').onclick=()=>{
+  const j=document.getElementById('classJudge');
+  const full=j.classList.toggle('scene-full');
+  document.getElementById('btnSceneFull').textContent=full?'返回判分面板':'全屏看景';
+};
+document.getElementById('btnEggHint').onclick=()=>{
+  if(!G||!G.classroom)return;
+  const scene=classThinkScene(),egg=classThinkEgg(scene);
+  if(!egg){document.getElementById('thinkLore').innerHTML='<b>景册札记</b>　本轮风景很安静，没有隐藏异闻。';return;}
+  document.getElementById('thinkLore').innerHTML='<b>异闻提示</b>　留意画面中'+
+    (egg.x<48?'左侧':egg.x>96?'右侧':'中央')+(egg.y<40?'偏上':'偏下')+'的异常细节，点击风景即可发现。';
+};
+document.getElementById('fateCards').addEventListener('click',ev=>{
+  const vb=ev.target.closest('[data-fate-vote]');
+  if(vb&&FATE_STATE){FATE_STATE.votes[Number(vb.dataset.fateVote)]++;renderFateCards();sfx('ui');return;}
+  const pb=ev.target.closest('[data-fate-pick]');
+  if(pb&&FATE_STATE){FATE_STATE.picked=Number(pb.dataset.fatePick);renderFateCards();sfx('ui');}
+});
+document.getElementById('btnFateConfirm').onclick=()=>confirmFateEvent();
+document.querySelectorAll('[data-lex-mode]').forEach(b=>{
+  b.addEventListener('click',()=>{lexSet(b.dataset.lexMode);sfx('ui');});
+});
+document.getElementById('btnChallengeGo').onclick=()=>{
+  const raw=document.getElementById('challengeInput').value;
+  const ch=decodeChallenge(raw);
+  if(!ch){alert('战书口令无效，请确认以 SD2- 开头且完整复制。');return;}
+  startGame(ch.hero,{heat:ch.heat,daily:ch.day,ally:SINGLE_ALLY!==ch.hero?SINGLE_ALLY:null});
+  fnum(G.px,G.py,'应战 '+ch.by,'#ffcd75',true);
+};
+addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'){
+    toggleMapPeek(false);
+    ['codex','research','archive','leaderboard','howto','installHelp','teacherGuide','chronicleModal','shop']
+      .forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('hidden');});
+  }
+});
+// Clear Map Peek automatically when tactic or route closes
+const _origChooseTactic=chooseClassTactic;
+chooseClassTactic=function(id){toggleMapPeek(false);return _origChooseTactic(id);};
+const _origChooseRoute=chooseResearchRoute;
+chooseResearchRoute=function(id){toggleMapPeek(false);return _origChooseRoute(id);};
+// Boot platform adapter & portrait preload
+SD_PLATFORM.init();
+preloadPortraits();
+
 document.getElementById('btnAgain').onclick=()=>{
   const nextLoop=LAST_RESULT&&LAST_RESULT.won?(LAST_RESULT.loop||0)+1:(G.loop||0);
   if(G.classroom){
@@ -6567,7 +8073,7 @@ function simBot(){
   const danger=new Set();
   if(!reckless)
   G.ents.forEach(e=>{ const it=e.intent;
-    if(it&&(it.t==='atk'||it.t==='dash')) (it.cells||[]).forEach(c=>danger.add(key(c.x,c.y))); });
+    if(it&&(it.t==='atk'||it.t==='dash'||it.t==='chain')) (it.cells||[]).forEach(c=>danger.add(key(c.x,c.y))); });
   const here=key(G.px,G.py), inDanger=danger.has(here);
   if(reckless){                                        // 莽夫模式：相邻就打，否则朝目标硬走
     const af=G.ents.filter(e=>adjacent(e.x,e.y,G.px,G.py));
@@ -6595,7 +8101,7 @@ function simBot(){
   // 只有大招（多格红叉）或血亏时才认真躲。
   const myDmg=G.atk + berserkBonus();
   const incoming=G.ents.filter(e=>{ const it=e.intent;
-    return it&&(it.t==='atk'||it.t==='dash')&&(it.cells||[]).some(c=>c.x===G.px&&c.y===G.py); })
+    return it&&(it.t==='atk'||it.t==='dash'||it.t==='chain')&&(it.cells||[]).some(c=>c.x===G.px&&c.y===G.py); })
     .reduce((s,e)=>s+e.atk,0);
   if(adjFoes.length){
     const f=pickFoe(adjFoes);
@@ -6696,6 +8202,9 @@ function selftest(){
   const __classPref0=localStorage.getItem(CLASS_PREF_KEY);
   const __identityStore0=localStorage.getItem(IDENTITY_KEY);
   const __identity0=JSON.stringify(IDENTITY);
+  const __chron0=localStorage.getItem(CHRONICLE_KEY);
+  const __lex0=localStorage.getItem(LEX_KEY);
+  const __lexMode0=LEX_MODE;
   const __meta0=JSON.stringify(META);
   const __teamName0=CLASS_SETUP.teamName;
   const __names0=CLASS_SETUP.names.slice();
@@ -6745,13 +8254,13 @@ function selftest(){
       wall:new Array(N*N).fill(false),stairs:key(0,0),ents:[],items:[],fname:'测'},over||{});
 
   // ── 黑域研究：谜卷、路线与遗物 ──
-  ok('六宗谜卷编号互不重复且各有三条证据',
-    MYSTERY_CASES.length===6&&new Set(MYSTERY_CASES.map(c=>c.id)).size===6&&
+  ok('十宗谜卷编号互不重复且各有三条证据',
+    MYSTERY_CASES.length===10&&new Set(MYSTERY_CASES.map(c=>c.id)).size===10&&
     MYSTERY_CASES.every(c=>c.clues.length===3));
   ok('每宗谜卷都有三个答案、唯一正确项和遗物奖励',
     MYSTERY_CASES.every(c=>c.answers.length===3&&c.correct>=0&&c.correct<3&&researchRelic(c.reward)));
-  ok('研究遗物八件且编号互不重复',
-    RESEARCH_RELICS.length===8&&new Set(RESEARCH_RELICS.map(r=>r.id)).size===8);
+  ok('研究遗物十四件且编号互不重复',
+    RESEARCH_RELICS.length===14&&new Set(RESEARCH_RELICS.map(r=>r.id)).size===14);
   ok('路线图谱包含安全、风险、奇策三类',
     ['safe','risk','wild'].every(k=>RESEARCH_ROUTES.some(r=>r.kind===k)));
   const oldResearch=normalizeResearchMeta(null);
@@ -7045,7 +8554,7 @@ function selftest(){
     CLASS_TACTICS.length>=8&&new Set(CLASS_TACTICS.map(t=>t.id)).size===CLASS_TACTICS.length);
   ok('成绩图二维码是固定网址的完整 33 格矩阵',
     SCORE_QR.length===33&&SCORE_QR.every(r=>r.length===33&&/^[01]+$/.test(r))&&
-    GAME_URL==='https://myskme.github.io/myskme-star-dungeon/');
+    GAME_URL==='https://dungeon.myskme.com/');
   startGame('jin',{sim:true,loop:1});
   loadFloor(1);
   ok('二周目笑爆阵会把可连锁敌人明确标出',
@@ -7340,8 +8849,8 @@ function selftest(){
     ok('文满血留 +1', wenBuff(20)===1);
     ok('文半血留 +2', wenBuff(12)===2);
     ok('文残血留 +3', wenBuff(2)===3);
-    ok('五位星徒都有各自的遗泽', Object.keys(RELAY_LEGACY).length===5 &&
-      HEROES.every(h=>!!RELAY_LEGACY[h.id]));
+    ok('八位星徒都有各自的遗泽', Object.keys(RELAY_LEGACY).length===8 &&
+      HEROES.length===8 && HEROES.every(h=>!!RELAY_LEGACY[h.id]));
   })();
 
   startClassGame(['jin','wen'],{headless:true,rhythm:CLASS_RHYTHM_RELAY,questions:6});
@@ -7566,6 +9075,137 @@ function selftest(){
   ok('自动试玩能打穿九层（至少 1/6 次通关）', wins>=1);
   out.push('　　（机器人 6 次里通关 '+wins+' 次，最深到第 '+deepest+' 层）');
 
+  // 反派群像：只做表现，不碰数值；模拟、无界面与读档续玩不触发
+  {
+    ok('反派首领只挂在本作已有的非头目小怪上，名册齐全',
+      Object.keys(VILLAIN_OF_MOB).every(t=>MOBS[t]&&!MOBS[t].boss&&VILLAINS[VILLAIN_OF_MOB[t]]));
+    ok('雾织者、雾医、雾蝰归雾婆婆，灰塔弩机归标准官',
+      ['witch','medic','viper'].every(t=>VILLAIN_OF_MOB[t]==='grannyFog')&&VILLAIN_OF_MOB.turret==='theStandard');
+    ok('反派首领的阵营职位、中英台词与半身图齐全；只有雾婆婆有被识破图',
+      Object.values(VILLAINS).every(v=>v.name&&v.en&&v.role&&v.line&&v.lineEn&&v.bust)&&
+      !!VILLAINS.grannyFog.busted&&VILLAINS.theStandard.busted===null);
+    ok('首领文字与大宝典一致（雾婆婆、标准官）',
+      VILLAINS.grannyFog.role==='边境沼泽 · 雾织者'&&VILLAINS.grannyFog.line==='去哪儿都一样，雾里都一样。'&&
+      VILLAINS.grannyFog.lineEn==='Every road looks the same in fog.'&&
+      VILLAINS.theStandard.role==='灰塔 · 校准官'&&VILLAINS.theStandard.line==='检测到偏差。'&&
+      VILLAINS.theStandard.lineEn==='Deviation detected.');
+    const plain=mkMob('witch',1,1),elite=mkMob('witch',1,1),tur=mkMob('turret',2,2);elite.elite=true;
+    const snap=JSON.stringify([plain,elite,tur]);
+    ok('普通小怪与精英都能引出幕后首领，头目与无关小怪不引',
+      villainForFoe(plain)==='grannyFog'&&villainForFoe(elite)==='grannyFog'&&villainForFoe(tur)==='theStandard'&&
+      !villainForFoe(mkMob('xuan',1,1))&&!villainForFoe(mkMob('snake',1,1)));
+    const g0=G;
+    const cardEl=document.getElementById('villainCard'),bustEl=document.getElementById('villainBust');
+    cardEl.classList.remove('go');bustEl.classList.remove('go');
+    G={headless:true,over:false,fi:4,ents:[plain,elite,tur]};
+    villainIntro(4);villainBusted(plain);
+    ok('无界面局不播首领登场卡与被识破小窗',
+      !VILLAIN_SEEN.has(G)&&!cardEl.classList.contains('go')&&!bustEl.classList.contains('go'));
+    // 有界面局：G.over 让登场卡停在「已登记、不上屏」，只检每局一次的记账
+    const gRun={over:true,fi:4,ents:[plain,tur]};G=gRun;
+    villainIntro(4);
+    const memo=VILLAIN_SEEN.get(gRun);
+    ok('同一层遇到两位首领的手下，两位都登记登场一次',
+      !!memo&&memo.intro.has('grannyFog')&&memo.intro.has('theStandard'));
+    gRun.ents=[elite];villainIntro(4);
+    ok('同一局再遇到同一位首领的手下，不再重复亮卡', memo.intro.size===2);
+    villainBusted(plain);const first=bustEl.classList.contains('go');
+    bustEl.classList.remove('go');villainBusted(elite);
+    ok('雾婆婆被识破小窗每局只弹第一次（精英也算在内）',
+      first&&!bustEl.classList.contains('go')&&memo.busted.has('grannyFog'));
+    villainBusted(tur);
+    ok('标准官只露脸，不弹被识破小窗', !bustEl.classList.contains('go')&&!memo.busted.has('theStandard'));
+    G={over:false,fi:4,ents:[mkMob('viper',3,3)]};villainBusted(G.ents[0]);
+    ok('读档续玩的局（本局没亮过登场卡）击破也不弹被识破', !bustEl.classList.contains('go'));
+    ok('首领登场与被识破都不改动敌人任何数值', JSON.stringify([plain,elite,tur])===snap);
+    G=g0;cardEl.classList.remove('go');
+    ok('首领登场卡与小窗不拦截点击',
+      [cardEl,bustEl].every(el=>getComputedStyle(el).pointerEvents==='none'));
+  }
+
+
+  // ── 凤凰涅槃 2.0 全面验收 ──
+  {
+    ok('八位星徒含睿、梓、欣，全部使用最新正典字段',
+      ['jin','wen','xi','hao','hai','rui','zi','xin'].every(id=>HEROES.some(h=>h.id===id&&h.alias&&h.team&&h.quote)));
+    ok('海的正典代词已修正为她', !HEROES.find(h=>h.id==='hai').desc.includes('它'));
+    ok('14 组正典双人羁绊编号互不重复且覆盖核心星徒',
+      DUO_BONDS.length===14 && new Set(DUO_BONDS.map(b=>b.id)).size===14);
+    startGame('rui',{sim:true,ally:'xi'});G.wall=new Array(N*N).fill(false);G.coin=0;G.hp=10;G.maxhp=18;
+    const tb=triggerDuoBond(HEROES.find(h=>h.id==='rui'),HEROES.find(h=>h.id==='xi'));
+    ok('触发双人羁绊茶会解题可回 3 血并获 6 金', !!tb && tb.id==='xi_rui' && G.hp===13 && G.coin===6);
+    ok('6 幕狼先生灯下问答各有三策与明示代价',
+      FATE_EVENTS.length===6 && FATE_EVENTS.every(ev=>ev.choices.length===3&&ev.choices.every(c=>c.effect&&c.cost)));
+    ok('7 组遗物共鸣均指向有效遗物',
+      RELIC_COMBOS.length===7 && RELIC_COMBOS.every(c=>researchRelic(c.a)&&researchRelic(c.b)));
+    ok('10 张课堂计谋含移星换斗与薪火相传',
+      CLASS_TACTICS.length===10 && !!classTactic('shift') && !!classTactic('ember_pass'));
+    ok('世界景册默认随章节包含全部 12 处风景',
+      new Set(THINK_CHAPTER_DECKS.flat()).size===12);
+
+    // 击退撞墙、敌人连撞与星火桶连锁
+    G=blank({px:3,py:4,wall:new Array(N*N).fill(false)});
+    G.wall[key(1,4)]=true;
+    const wf=mkMob('snake',2,4);G.ents=[wf];
+    const wh=wf.hp;
+    ok('击退撞墙触发额外 2 点撞墙伤害', pushEnemy(wf,-1,0)==='wall' && wf.hp===wh-2);
+    const ca=mkMob('shell',4,2),cb=mkMob('shell',5,2);G.ents=[ca,cb];
+    ok('击退相撞双方各受 2 点连撞伤害', pushEnemy(ca,1,0)==='collide' && ca.hp===ca.maxhp-2 && cb.hp===cb.maxhp-2);
+    const br={x:4,y:4,type:'barrel'},bf=mkMob('shell',5,4);G.items=[br];G.ents=[bf];
+    detonateBarrel(br);
+    ok('星火桶爆炸造成 5 点范围伤害并消耗自身', G.items.length===0 && bf.hp<bf.maxhp);
+
+    // 新英雄机制：睿穿甲、梓先见、欣八返复起
+    startGame('rui',{sim:true});G.wall=new Array(N*N).fill(false);G.ents=[mkMob('guard',5,4)];
+    const gr=G.ents[0];gr.hp=10;gr.maxhp=10;G.crit=0;playerHit(gr);
+    ok('睿的攻击无视护甲造成完整伤害', gr.hp===7);
+    startGame('zi',{sim:true});G.wall=new Array(N*N).fill(false);G.ents=[mkMob('snake',5,4)];
+    const zf=G.ents[0];zf.hp=10;zf.maxhp=10;playerHit(zf);
+    ok('梓每层首击附带先见星伤 +2', zf.hp===5);
+    startGame('xin',{sim:true});G.wall=new Array(N*N).fill(false);G.hp=2;hurtPlayer(10,null);
+    ok('欣首次致命伤触发八返复起不会阵亡', !G.over && G.hp>=4);
+
+    // 遗泽修复：文背水令 round-end 不再永久叠攻；round start 不提前掉遗泽
+    startClassGame(['wen','jin'],{headless:true,rhythm:CLASS_RHYTHM_RELAY,questions:5});
+    G.wall=new Array(N*N).fill(false);G.ents=[mkMob('snake',8,8)];
+    gradeClassRound([1,1]);
+    const atk0=G.classroom.players[1].atk;
+    G.classroom.legacy={marks:[],buff:2};
+    classLoadPlayer(1);consumeRelayLegacy();
+    ok('接过背水令后当前攻击临时 +2', G.atk===atk0+2);
+    classEnemyTurn();
+    ok('回合结束自动还原背水令临时攻击，不再永久泄露', G.classroom.players[1].atk===atk0);
+
+    // 存档兼容：含 barrel 的地图与新英雄均通过校验
+    startGame('rui',{sim:true});G.items=[{x:3,y:3,type:'barrel'}];
+    ok('存档校验器允许星火桶 barrel 与新英雄 rui', validItemsData(G.items));
+
+    // 双口径切换与战书口令编解码
+    lexSet('store');
+    ok('双口径切换到微信围桌版', LEX_MODE==='store' && L('modeBtn')==='围桌共斗');
+    lexSet('classroom');
+    ok('双口径切回课堂版', LEX_MODE==='classroom' && L('modeBtn')==='课堂模式');
+    const cCode=encodeChallenge({day:'2026-12-28',hero:'rui',heat:2,score:12345,by:'星徒测试'});
+    const cDec=decodeChallenge(cCode);
+    ok('战书口令 SD2 往返编解码正确', !!cDec && cDec.hero==='rui' && cDec.heat===2 && cDec.score===12345);
+
+    // 海报二维码边界与 5:4 微信分享卡
+    const qrRight=POSTER_QR_X-POSTER_QR_MOD*4+POSTER_QR_MOD*41;
+    const qrBottom=POSTER_QR_Y-POSTER_QR_MOD*4+POSTER_QR_MOD*41;
+    ok('海报二维码严格落在页脚框内不再溢出边框', qrRight<=996 && qrBottom<=1340);
+    const prevLast=LAST_RESULT;
+    LAST_RESULT={n:'瑾',heroId:'jin',won:true,fl:9,k:20,t:40,score:18888,heat:HEATS[0],loop:1,
+      stats:EMPTY_PLAYER_STATS(),laughs:2,ts:Date.now(),research:{title:'测',clues:3,relics:2,solved:true}};
+    const wxCv=createWeChatShareCard();
+    ok('微信 5:4 分享卡画布尺寸为 1000×800', wxCv&&wxCv.width===1000&&wxCv.height===800);
+    LAST_RESULT=prevLast;
+
+    // 禁用 emoji 与特殊符号字符核查
+    const allText=JSON.stringify([HEROES,DUO_BONDS,FATE_EVENTS,MYSTERY_CASES,RESEARCH_RELICS,RELIC_COMBOS,CLASS_TACTICS,RELAY_LEGACY,POSTER_QUOTES]);
+    ok('全部新数据文案零 emoji 与零带圈数字/箭头符号',
+      !/[\u{1F300}-\u{1FAFF}\u2460-\u24FF\u2190-\u21FF]/u.test(allText));
+  }
+
   // 总还原（与函数第一行的总快照配对）
   try{
     META=JSON.parse(__meta0); metaSave();
@@ -7581,6 +9221,9 @@ function selftest(){
     if(__identityStore0==null) localStorage.removeItem(IDENTITY_KEY);
     else localStorage.setItem(IDENTITY_KEY,__identityStore0);
     IDENTITY=JSON.parse(__identity0);
+    if(__chron0==null)localStorage.removeItem(CHRONICLE_KEY);else localStorage.setItem(CHRONICLE_KEY,__chron0);
+    if(__lex0==null)localStorage.removeItem(LEX_KEY);else localStorage.setItem(LEX_KEY,__lex0);
+    LEX_MODE=__lexMode0;applyLex();
     CLASS_SETUP.teamName=__teamName0;
     CLASS_SETUP.names=__names0.slice();
     CLASS_SETUP.rhythm=__rhythm0;
@@ -7630,6 +9273,10 @@ function qaScene(mode){
     G.ents=[t, mkMob('viper',4,7), mkMob('shade',2,5)]; }
   else if(mode==='ye'){ setF(8); const q=mkMob('ye',5,4); q.tick=2;
     G.ents=[q, mkMob('shell',3,6), mkMob('shade',2,3)]; }
+  else if(mode==='villain'){ setF(1); G.ents=[mkMob('witch',4,6), mkMob('snake',6,3), mkMob('bomber',2,5)];
+    setTimeout(()=>villainIntro(G.fi),200); }
+  else if(mode==='villain-standard'){ setF(6); G.ents=[mkMob('turret',4,6), mkMob('shell',6,3), mkMob('ram',2,5)];
+    setTimeout(()=>villainIntro(G.fi),200); }
   else if(mode==='ch2'){ setF(3); G.ents=[mkMob('viper',4,7), mkMob('shade',5,4), mkMob('snake',2,5)]; }
   else if(mode==='world'){ setF(7); G.ents=[mkMob('medic',6,4),mkMob('ram',4,7),
     mkMob('summoner',2,5),mkMob('turret',4,2),mkMob('bomber',6,3),mkMob('trapper',2,3)]; }
@@ -7740,7 +9387,7 @@ classPrefLoad();
 syncSoundBtn();
 syncCloudControl();
 buildMenu();
-const MUSIC_WATCH=['menu','classSetup','game','over','research','routeDraft','relicDraft','classThink',
+const MUSIC_WATCH=['menu','classSetup','game','over','research','routeDraft','relicDraft','fateModal','classThink',
   'classJudge','classTactic','classAction'];
 const musicObserver=new MutationObserver(()=>queueMicrotask(refreshMusic));
 MUSIC_WATCH.forEach(id=>{const el=document.getElementById(id);if(el)musicObserver.observe(el,{attributes:true,attributeFilter:['class']});});
@@ -7769,6 +9416,15 @@ else{
     document.body.innerHTML='<pre id="simout" style="padding:20px;font:12px/1.7 monospace;'+
       'color:#f0ecdf;white-space:pre-wrap">星徒地牢 · 平衡模拟（单人每英雄、课堂每人数各 '+per+' 局，用时 '+
       Math.round(performance.now()-t0)+'ms）\n\n'+JSON.stringify(res,null,1)+'</pre>';
+  }else{
+    try{
+      const rawCh=new URLSearchParams(location.search).get('challenge');
+      const qCh=rawCh?decodeChallenge(rawCh):null;
+      if(qCh){
+        const ci=document.getElementById('challengeInput');if(ci)ci.value=rawCh;
+        startGame(qCh.hero,{heat:qCh.heat,daily:qCh.day,ally:SINGLE_ALLY!==qCh.hero?SINGLE_ALLY:null});
+      }
+    }catch(e){}
   }
 }
 </script>

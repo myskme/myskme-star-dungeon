@@ -1,0 +1,13 @@
+{
+  "description": "MYSKME 星徒地牢 · 凤凰涅槃（微信小程序壳工程）",
+  "packOptions": { "ignore": [] },
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "myskme-star-dungeon-wx"
+}

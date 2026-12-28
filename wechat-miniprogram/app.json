@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/index/index"],
+  "window": {
+    "navigationBarTitleText": "星徒地牢",
+    "navigationBarBackgroundColor": "#0d0f18",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0d0f18"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
