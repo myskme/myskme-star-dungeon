@@ -20,10 +20,13 @@ Page({
     const res = getApp().globalData.lastResult;
     const title = res
       ? (res.won ? `我在星徒地牢九层通关，积分 ${res.score}！` : `我在星徒地牢到达第 ${res.fl} 层，来战吗？`)
-      : '星徒地牢 · 像素战术肉鸽与围桌共斗';
+      : '星徒地牢 · 拖拽弹射与围桌共斗';
+    const path = (res && res.challenge)
+      ? '/pages/index/index?challenge=' + encodeURIComponent(res.challenge)
+      : '/pages/index/index';
     return {
       title,
-      path: '/pages/index/index'
+      path
     };
   },
   onShareTimeline() {

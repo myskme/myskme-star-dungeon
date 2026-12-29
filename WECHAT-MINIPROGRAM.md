@@ -11,14 +11,15 @@
 
 2. **平台适配层（`SD_PLATFORM`）**
    - `?wx=1` 或检测到 `window.__wxjs_environment === 'miniprogram'` 时自动添加 `body.wx-capsule`，为微信右上角胶囊按钮预留顶部安全区。
-   - 结算时自动调用 `wx.miniProgram.postMessage({ data })` 回传无隐私战果（积分、胜负、关卡、破防数、羁绊数、队名或化名）。
+   - 结算时自动调用 `wx.miniProgram.postMessage({ data })` 回传无隐私战果（积分、胜负、关卡、周目、破防数、羁绊数、出战星徒 ID、`challenge` 战书口令与队名/化名）。
+   - `wechat-miniprogram/pages/index/index.js` 的 `onShareAppMessage()` 会自动将 `res.challenge` 拼入分享路径 `/pages/index/index?challenge=...`，好友点开即直达同图地牢种子。
 
 3. **无隐私战书口令（`SD2-...`）与 5:4 微信分享卡**
    - 结算页一键导出 **5:4 微信分享卡（`1000×800`）**，可直接用作 `onShareAppMessage` 的 `imageUrl`。
    - 点击「复制战书 / 分享」自动复制 `SD2-...` 战书口令（仅含种子、星徒 ID、契约、分数）。
 
-4. **全触控任意位置拖拽弹射**
-   - 竞技场使用 `pointerdown / pointermove / pointerup` + `setPointerCapture` 与 `touch-action: none`，适配手机微信 WebView、iPad 与希沃智慧大屏。
+4. **全触控任意位置拖拽弹射与移动端一屏适配**
+   - 竞技场使用 `pointerdown / pointermove / pointerup` + `setPointerCapture` 与 `touch-action: none`，配合手机竖屏一屏战斗布局（`390×844` 零滚动拖拽），适配手机微信 WebView、iPad 与希沃智慧大屏。
 
 ## 二、快速上架路线 A：微信小程序 `<web-view>` 壳工程
 
@@ -33,4 +34,4 @@
 
 1. 核心弹射层（`HEROES`、`ENEMIES`、`DUO_BONDS`、`STAGES`、`computeLaunchVector`、`predictTrajectory`、`stepPhysics`、`renderArena`）完全无 DOM 强依赖，可直接抽离为独立 ES 模块。
 2. 存档通过 `safeRead` / `safeWrite` / `safeRemove` 集中封装，可一键注入 `wx.getStorageSync` / `wx.setStorageSync`。
-3. 全套 WebP 美术总计仅 ~1.05 MB（`assets/q-20261228/`、`assets/characters-20261228/`、`assets/realms-20261228/`、`assets/relics-20261228/`），远低于微信小游戏 4 MB 首包限制。
+3. 全套 WebP 美术总计仅 ~1.5 MB（`assets/q-20261228/`、`assets/characters-20261228/`、`assets/realms-20261228/`、`assets/relics-20261228/`），远低于微信小游戏 4 MB 首包限制。
