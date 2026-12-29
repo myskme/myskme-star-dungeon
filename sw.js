@@ -1,6 +1,7 @@
-const CACHE='star-dungeon-shell-20261228-nirvana';
+const CACHE='star-dungeon-shell-20261229-slingshot-r3';
 const SHELL=['./','./index.html','./manifest.webmanifest','./app-icon.svg',
-  './icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+  './icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png',
+  './icons/visual-20261005/favicon-32.png','./icons/visual-20261005/favicon-64.png'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
@@ -19,7 +20,7 @@ self.addEventListener('fetch',event=>{
   const secondGame=new URL('./v2',self.location.href).pathname;
   if(url.pathname===secondGame||url.pathname.startsWith(secondGame+'/'))return;
   if(req.mode==='navigate'){
-    event.respondWith(fetch(req).then(res=>{
+    event.respondWith(fetch(req,{cache:'no-cache'}).then(res=>{
       if(res.ok)caches.open(CACHE).then(cache=>cache.put('./index.html',res.clone()));
       return res;
     }).catch(()=>caches.match('./index.html')));
