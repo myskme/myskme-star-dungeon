@@ -234,7 +234,8 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .affixBar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
 
 /* ── 声音工坊 · 谷地留声机 ── */
-.audTopRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.audTopRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:560px){.audTopRow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .audTog{padding:9px 8px;border-radius:10px;border:1.5px solid #2b3656;background:#101728;font-size:12px;font-weight:700;color:var(--ink2);text-align:center}
 .audTog.on{border-color:var(--gold2);background:#251e12;color:var(--gold2)}
 .sliderGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
@@ -568,8 +569,131 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .tacticChip{padding:7px 10px;border-radius:10px;background:rgba(36,28,15,.9);border:1px solid var(--gold3);font-size:11px;color:var(--gold2);line-height:1.4}
 
 @media(max-width:959px){
-  #metaSidePanel,.orderChip{display:none}
+  #metaSidePanel,.orderChip,.dockDmgChip{display:none}
+  .arenaWrap{width:min(96vw,calc(53dvh * 0.692),460px)}
 }
+
+/* ── Wave 5 多人双模式、接力共鸣、合击特写与荣誉颁奖台 ── */
+.classModeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
+@media(max-width:600px){.classModeGrid{grid-template-columns:1fr}}
+.classModeCard{
+  position:relative;padding:12px 14px;border-radius:12px;border:1.5px solid #283452;
+  background:linear-gradient(180deg,#151e35,#0d1324);text-align:left;transition:border-color .14s,transform .14s,background .14s;
+}
+.classModeCard:hover{border-color:var(--gold);transform:translateY(-1px)}
+.classModeCard.active{border-color:var(--gold2);background:linear-gradient(135deg,rgba(48,36,16,.95),rgba(16,24,42,.95));box-shadow:0 0 0 1px rgba(241,215,146,.32)}
+.cmTop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.cmTop b{font-family:var(--serif);font-size:15px;color:var(--gold2);letter-spacing:.05em}
+.cmBadge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;border:1px solid var(--gold3);color:var(--gold2);background:rgba(210,173,86,.15)}
+.cmBadge.party{border-color:rgba(114,208,255,.6);color:#b8ebff;background:rgba(108,201,245,.16)}
+.classModeCard span{display:block;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.classAffixToggle{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;border-radius:12px;margin-top:8px;
+  border:1.5px solid rgba(114,208,255,.36);background:linear-gradient(95deg,rgba(12,24,42,.92),rgba(24,22,42,.9));text-align:left;width:100%;
+  transition:border-color .14s,box-shadow .14s;
+}
+.classAffixToggle.active{border-color:#ffd875;background:linear-gradient(95deg,rgba(22,38,62,.95),rgba(52,36,16,.94));box-shadow:0 0 16px rgba(114,208,255,.2)}
+.classAffixToggle b{display:block;font-size:13px;color:#b8ebff}
+.classAffixToggle.active b{color:#ffe49c}
+.classAffixToggle small{display:block;font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.4}
+.classBondBar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px 11px;border-radius:11px;background:#0d1426;border:1px solid var(--line2);margin-bottom:8px;
+}
+.classBondBar b{color:var(--gold2)}
+
+.relayWrap{
+  display:flex;align-items:center;gap:7px;margin-top:6px;padding:5px 8px;border-radius:10px;
+  background:rgba(10,16,30,.92);border:1px solid var(--line2);
+}
+.relayWrap.ready{
+  border-color:#ffd875;background:linear-gradient(90deg,rgba(54,34,14,.95),rgba(20,24,42,.95));
+  box-shadow:0 0 16px rgba(255,196,86,.32);
+}
+.relayMeta{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.relayHead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px;font-weight:800;color:var(--gold2);white-space:nowrap}
+.relayTorchPill{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:800;background:rgba(108,201,245,.2);border:1px solid rgba(114,208,255,.55);color:#b8ebff}
+.relayTrack{height:6px;border-radius:999px;background:#070a12;border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.relayFill{display:block;height:100%;background:linear-gradient(90deg,#5ec8f5,#f1d792 65%,#ff8e4c);transition:width .24s var(--ease)}
+.unisonBtn{
+  padding:5px 10px;border-radius:999px;border:1px solid #354162;background:#141d34;
+  color:var(--ink2);font-size:11px;font-weight:800;white-space:nowrap;flex-shrink:0;
+}
+.unisonBtn:disabled{opacity:.6;cursor:not-allowed}
+.unisonBtn.ready{
+  border-color:#ffe49c;background:linear-gradient(90deg,#d9622b,#f2b84b);color:#1b1004;
+  box-shadow:0 0 14px rgba(255,180,72,.55);animation:ultPulse 1.3s ease-in-out infinite;opacity:1;cursor:pointer;
+}
+.dockDmgChip{margin-left:auto;font-size:9.5px;font-weight:800;color:#9ee0ff;opacity:.95;white-space:nowrap;flex-shrink:0}
+.dockNameRow{display:flex;align-items:center;gap:3px;min-width:0;padding-right:22px}
+.dockSubRow{display:flex;align-items:center;gap:5px;min-width:0}
+.dockSubRow small{min-width:0;flex:1}
+
+.handoffBanner{
+  position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:21;pointer-events:none;opacity:0;
+  display:flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;
+  background:linear-gradient(95deg,rgba(12,20,38,.96),rgba(36,28,16,.95));
+  border:1.5px solid var(--gold2);box-shadow:0 10px 26px rgba(0,0,0,.68);max-width:92%;white-space:nowrap;
+}
+.handoffBanner.go{animation:handoffPop 1.8s var(--ease) forwards}
+@keyframes handoffPop{
+  0%{opacity:0;transform:translate(-50%,-10px) scale(.94)}
+  14%{opacity:1;transform:translate(-50%,0) scale(1)}
+  78%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-6px) scale(.98)}
+}
+.handoffBanner img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);background:#090d18;flex-shrink:0}
+.handoffTxt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.handoffTxt b{font-family:var(--serif);font-size:13px;color:var(--gold2);letter-spacing:.04em;white-space:nowrap}
+.handoffTxt small{font-size:10px;color:#b8ebff;font-weight:700;white-space:nowrap}
+
+.unisonCutIn{
+  position:absolute;inset:0;z-index:25;pointer-events:none;opacity:0;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.unisonCutIn.go{animation:unisonSweep 1.38s var(--ease) forwards}
+@keyframes unisonSweep{
+  0%{opacity:0;transform:scale(1.08)}
+  13%{opacity:1;transform:scale(1)}
+  76%{opacity:1}
+  100%{opacity:0;transform:scale(.99)}
+}
+.unisonRibbon{
+  position:relative;width:114%;padding:20px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(100deg,rgba(24,10,8,.95),rgba(130,52,18,.96) 50%,rgba(26,14,12,.95));
+  border-top:3px solid #ffe8a0;border-bottom:3px solid #ffe8a0;
+  box-shadow:0 0 56px rgba(255,190,72,.58),0 18px 44px rgba(0,0,0,.82);
+  clip-path:polygon(0 12%,100% 0,100% 88%,0 100%);transform:rotate(-3deg);
+}
+.unisonFaces{display:flex;align-items:center;justify-content:center}
+.unisonFaces img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2.5px solid #ffe8a0;background:#0b1020;box-shadow:0 4px 12px rgba(0,0,0,.65)}
+.unisonFaces img+img{margin-left:-10px}
+.unisonKicker{font-size:10px;font-weight:800;letter-spacing:.22em;color:#ffe69c;text-transform:uppercase}
+.unisonTitle{font-family:var(--serif);font-size:28px;font-weight:900;color:#fff6d2;letter-spacing:.12em;text-shadow:0 3px 16px rgba(0,0,0,.86)}
+.unisonSub{font-size:11.5px;color:#ffdca2;font-weight:700}
+
+.awardsBox{
+  margin:10px 0 12px;padding:12px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(20,26,46,.95),rgba(11,16,30,.96));border:1.5px solid var(--gold3);
+}
+.awardsHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.awardsHead b{font-family:var(--serif);font-size:16px;color:var(--gold2);letter-spacing:.08em}
+.awardsHead span{font-size:11px;color:var(--ink2)}
+.awardsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:9px}
+.awardsGrid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.awardsGrid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.awardsGrid,.awardsGrid.cols-2,.awardsGrid.cols-3{grid-template-columns:1fr}}
+.awardCard{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;background:#0e1528;border:1px solid #2a3656;text-align:left}
+.awardCard.mvp{border-color:#ffe07d;background:linear-gradient(120deg,rgba(56,40,16,.94),rgba(18,24,42,.95));box-shadow:0 0 16px rgba(241,215,146,.22)}
+.awardCard img{width:46px;height:46px;object-fit:contain;border-radius:9px;background:#080c18;flex-shrink:0}
+.awardBody{min-width:0;flex:1}
+.awardNameRow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.awardNameRow b{font-size:13px;color:var(--ink);white-space:nowrap}
+.awardCard.mvp .awardNameRow b{color:#ffe89e}
+.awardBadge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid var(--gold3);color:var(--gold2);background:rgba(210,173,86,.16);white-space:nowrap}
+.awardCard.mvp .awardBadge{border-color:#ffe699;background:linear-gradient(90deg,#f5c85c,#ffe69c);color:#1a1004}
+.awardStats{font-size:10.5px;color:var(--ink2);line-height:1.45;margin-top:2px}
+
 
 /* ── 16:9 希沃智慧大屏 / 桌面三栏零滚动剧场 ── */
 @media(min-width:960px) and (min-height:600px){
@@ -845,13 +969,20 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
       </div>
     </div>
 
-    <div class="secthead">每 轮 题 量 与 挑 战 设 定</div>
-    <div class="optGrid" id="classOptsRow"></div>
+    <div class="secthead">多 人 节 奏 模 式</div>
+    <div class="classModeGrid" id="classModeRow"></div>
 
-    <div class="secthead">思 考 景 册 与 异 闻 密 度</div>
-    <div class="optGrid" id="classSceneRow"></div>
+    <div class="secthead" id="classOptsHead">每 轮 题 量 与 挑 战 设 定</div>
+    <div class="optGrid" id="classOptsRow"></div>
+    <div id="classAffixSlot"></div>
+
+    <div id="classSceneBlock">
+      <div class="secthead">思 考 景 册 与 异 闻 密 度</div>
+      <div class="optGrid" id="classSceneRow"></div>
+    </div>
 
     <div class="secthead">为 每 个 座 位 指 派 星 徒（12 位可选）</div>
+    <div class="classBondBar"><div id="classBondPreview" style="font-size:12px;color:var(--ink);line-height:1.5;flex:1;min-width:180px"></div><button type="button" class="chipBtn active" id="btnClassAutoSquad">一键黄金配队</button></div>
     <div class="seatGrid" id="classSeats"></div>
 
     <button class="gbtn primary" id="btnClassStart" style="width:100%;padding:14px;font-size:16px">开 始 共 同 闯 关</button>
@@ -881,6 +1012,17 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
         <span class="pill cyan" id="hudTurnMode">自由弹射</span>
       </div>
       <div class="squadDock" id="squadDock"></div>
+      <div class="relayWrap" id="relayWrap">
+        <div class="relayMeta">
+          <div class="relayHead">
+            <span id="relayLabel">合击共鸣</span>
+            <span class="relayTorchPill hidden" id="relayTorch">接力 +18%</span>
+            <span id="relayPct">0%</span>
+          </div>
+          <div class="relayTrack"><i class="relayFill" id="relayFill" style="width:0%"></i></div>
+        </div>
+        <button type="button" class="unisonBtn" id="btnTeamUnison" disabled>全员合击</button>
+      </div>
     </div>
 
     <div class="panel mobileEmptyHidden" id="metaSidePanel">
@@ -915,6 +1057,8 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
       </div>
       <div id="duoBanner" role="status" aria-live="polite"></div>
       <div id="ultCutIn" class="ultCutIn" aria-hidden="true"></div>
+      <div id="handoffBanner" class="handoffBanner" role="status" aria-live="polite"></div>
+      <div id="unisonCutIn" class="unisonCutIn" aria-hidden="true"></div>
       <div id="shotRecap" class="shotRecap" role="status" aria-live="polite"></div>
       <div class="stageBanner" id="stageBanner"><span></span></div>
       <div class="stageTip" id="stageTip">按住屏幕任意处向后拖拽瞄准，松手弹射！</div>
@@ -960,6 +1104,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
       <h1 id="overTitle">九 层 通 关</h1>
       <div id="overSum" style="font-size:13px;color:var(--ink2);line-height:1.7;margin-top:6px"></div>
     </div>
+    <div id="overAwards" class="awardsBox hidden"></div>
     <button class="gbtn ult armed hidden" id="btnNextLoop" style="width:100%;padding:13px;font-size:15px;margin-bottom:10px"><span>踏入二周目 · 无月轮回（保留遗物强化 · 迎战轮换头目）</span></button>
     <button class="gbtn primary" id="btnScoreNow" style="width:100%;padding:13px;font-size:15px">立即计算积分与生成战绩海报</button>
     <div id="scoreReport" class="hidden" style="margin-top:10px">
@@ -1250,6 +1395,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
       <button type="button" class="audTog on" id="audTogSfx">战斗音效：开</button>
       <button type="button" class="audTog on" id="audTogMusic">背景原声：开</button>
       <button type="button" class="audTog on" id="audTogAmb">环境声景：开</button>
+      <button type="button" class="audTog on" id="audTogFx">光效档位：高光</button>
     </div>
     <div class="sliderGrid">
       <div class="slBox"><label for="volMaster"><span>主音量</span><b id="volMasterVal">85%</b></label><input id="volMaster" type="range" min="0" max="100" value="85"></div>
@@ -1377,9 +1523,9 @@ function fnvHex(str){return hashStr(str).toString(36);}
 /* ── 口径词表（课堂版 / 微信围桌版） ── */
 const LEX_TABLE=Object.freeze({
   modeBtn:['课堂模式','围桌共斗'],
-  modeDesc:['全班答完 5–6 题一屏倍率判分，告别百步走格子——每人上台爽拉一发蓄力满贯弹！','同屏策问一屏定倍率，告别繁琐走格——每人轮流爽拉一发蓄力满贯弹！'],
+  modeDesc:['支持「课堂策问」与「围桌接力」双模式——全员接力传火、满槽触发「全员合击 · 凤凰齐鸣」与赛后荣誉颁奖台！','支持「围桌自由接力」与「策问倍率」双模式——同屏传机轮弹、全员合击齐鸣与本场 MVP 荣誉颁奖台！'],
   setupTitle:['课堂模式','围桌共斗'],
-  setupSub:['一屏判分 · 一发蓄力弹射 · 友情连携破局','同屏共商 · 一发蓄力弹射 · 友情连携破局'],
+  setupSub:['双模式切换 · 接力传火 · 全员合击 · 荣誉颁奖台','免判分自由接力 · 接力传火 · 全员合击 · 荣誉颁奖台'],
   thinkEyebrow:['答 题 阶 段 · 静 景 攒 题 · 一 屏 倍 率','策 问 阶 段 · 静 景 共 商 · 一 屏 倍 率'],
   judgePrompt:['每人只点一次倍率，答完上台爽拉一发蓄力弹射','每人只点一次倍率，商定后轮流爽拉一发蓄力弹射'],
   rankTab:['课堂小队','围桌战队'],
@@ -1887,7 +2033,8 @@ function getCurrentSeason(dateObj){
 
 /* ── 多总线氛围声音工坊（10 首原声曲库 + 4 种谷地声景 + 动态战斗强化） ── */
 let AUDIO_ON=true,MUSIC_ON=true,AMB_ON=true;
-let AUDIO_PREFS={sfxOn:true,musicOn:true,ambOn:true,masterVol:0.85,musicVol:0.72,sfxVol:0.9,ambVol:0.55};
+let AUDIO_PREFS={sfxOn:true,musicOn:true,ambOn:true,masterVol:0.85,musicVol:0.72,sfxVol:0.9,ambVol:0.55,fxQuality:'high'};
+function fxHigh(){return !REDUCED_MOTION&&AUDIO_PREFS.fxQuality!=='eco';}
 let ACTX=null,MASTER_GAIN=null,SFX_BUS=null,MUSIC_BUS=null,AMB_BUS=null,NOISE_BUF=null;
 let MUSIC_TIMER=null,MUSIC_SCENE='menu',MUSIC_STEP=0;
 let AMB_NODE=null,AMB_SCENE='court',AMB_TIMER=null;
@@ -1902,7 +2049,8 @@ function loadAudioPrefs(){
       masterVol:clamp(Number(d.masterVol!=null?d.masterVol:0.85),0,1),
       musicVol:clamp(Number(d.musicVol!=null?d.musicVol:0.72),0,1),
       sfxVol:clamp(Number(d.sfxVol!=null?d.sfxVol:0.9),0,1),
-      ambVol:clamp(Number(d.ambVol!=null?d.ambVol:0.55),0,1)
+      ambVol:clamp(Number(d.ambVol!=null?d.ambVol:0.55),0,1),
+      fxQuality:d.fxQuality==='eco'?'eco':'high'
     };
   }
   AUDIO_ON=AUDIO_PREFS.sfxOn;
@@ -2011,7 +2159,9 @@ const SFX={
   bossIntro:()=>{tone(146.8,0.42,'sawtooth',0.09,110);tone(220,0.36,'triangle',0.075,196,0.05);tone(440,0.3,'sine',0.06,523.3,0.12);noiseHit(0.28,360,0.8,0.08);},
   ultCut:()=>{tone(293.7,0.22,'sawtooth',0.085,587.3);tone(587.3,0.32,'triangle',0.095,1174.7,0.06);tone(880,0.38,'sine',0.075,1318.5,0.12);noiseHit(0.18,1600,1.4,0.065);},
   abyssWave:()=>{[220,329.6,440,659.3].forEach((f,i)=>tone(f,0.34,'triangle',0.08,f*1.04,i*0.08));noiseHit(0.22,1100,1.8,0.045);},
-  affixPulse:()=>{tone(392,0.14,'sine',0.065,587.3);tone(587.3,0.22,'triangle',0.06,784,0.06);}
+  affixPulse:()=>{tone(392,0.14,'sine',0.065,587.3);tone(587.3,0.22,'triangle',0.06,784,0.06);},
+  turnHandoff:()=>{tone(523.3,0.11,'sine',0.065,659.3);tone(784,0.16,'triangle',0.06,880,0.05);},
+  teamUnison:()=>{[261.6,329.6,392,523.3,659.3,784,1046.5].forEach((f,i)=>tone(f,0.42,i%2?'sine':'triangle',0.09,f*1.02,i*0.055));noiseHit(0.32,1200,1.1,0.09);}
 };
 
 /* ── 十首多轨原创合成曲库 ── */
@@ -2296,6 +2446,7 @@ function serializeRun(g){
     routeHistory:g.routeHistory,activeIdx:g.activeIdx,shopBought:g.shopBought||{},
     playerName:g.playerName||'星徒旅人',
     endless:!!g.endless,seasonal:!!g.seasonal,seasonId:g.seasonId||'',affixes:Array.isArray(g.affixes)?g.affixes.slice():[],
+    relayGauge:Math.round(g.relayGauge||0),relayBuff:g.relayBuff?Object.assign({},g.relayBuff):null,unisons:g.unisons||0,
     allies:g.allies.map(a=>({heroId:a.heroId,name:a.name,seat:a.seat,isPhantom:!!a.isPhantom,
       x:Math.round(a.x),y:Math.round(a.y),sp:a.sp,maxSp:a.maxSp,band:a.band||1,
       actedThisRound:!!a.actedThisRound,chainedBy:a.chainedBy||null})),
@@ -2306,10 +2457,11 @@ function serializeRun(g){
     props:g.props.map(p=>({kind:p.kind,x:Math.round(p.x),y:Math.round(p.y),r:p.r,val:p.val})),
     pillars:(g.pillars||[]).map(p=>({x:Math.round(p.x),y:Math.round(p.y),r:p.r})),
     hazards:(g.hazards||[]).map(h=>({kind:h.kind,ownerUid:h.ownerUid||'',x:Math.round(h.x||360),y:Math.round(h.y||480),r:h.r||56,h:h.h||34,ttl:h.ttl||2})),
-    classroom:g.classroom?{teamName:g.classroom.teamName,qCount:g.classroom.qCount,maxStages:g.classroom.maxStages,
+    classroom:g.classroom?{teamName:g.classroom.teamName,playMode:g.classroom.playMode||'quiz',qCount:g.classroom.qCount,maxStages:g.classroom.maxStages,
       sceneDensity:g.classroom.sceneDensity,round:g.classroom.round,stageLimit:g.classroom.stageLimit,
       discovered:g.classroom.discovered||{},tacticHistory:g.classroom.tacticHistory||[],
-      players:g.classroom.players.map(p=>({name:p.name,heroId:p.heroId,score:p.score,studyPoints:p.studyPoints,shots:p.shots}))}:null
+      players:g.classroom.players.map(p=>({name:p.name,heroId:p.heroId,score:p.score,studyPoints:p.studyPoints,shots:p.shots,
+        dmg:p.dmg||0,kills:p.kills||0,breaks:p.breaks||0,duos:p.duos||0,assists:p.assists||0,maxShot:p.maxShot||0,bestCombo:p.bestCombo||0}))}:null
   };
 }
 function persistRun(){if(G&&!G.sim&&!G.headless&&G.phase!=='over'&&!NETWORK_DISABLED){const s=serializeRun(G);if(s)safeWrite(saveKeyFor(G),s);}}
@@ -2348,7 +2500,7 @@ function cleanseArena(silent){
 }
 
 /* ── 状态初始化 ── */
-function resetFX(){FX={particles:[],rings:[],lasers:[],pillars:[],slashes:[],texts:[],trail:[],ambient:[],shake:0,hitStop:0,duoTimer:0,comboScale:1};}
+function resetFX(){FX={particles:[],rings:[],lasers:[],pillars:[],slashes:[],texts:[],trail:[],ambient:[],ghosts:[],tethers:[],bursts:[],flash:null,shake:0,hitStop:0,duoTimer:0,comboScale:1};}
 function makeAllyObj(heroId,x,y,opts){
   const h=HERO_MAP[heroId]||HEROES[0];
   const o=opts||{};
@@ -2387,7 +2539,7 @@ function newRun(opts){
     playerName:cleanDisplayName(o.playerName||IDENTITY.playerName,'星徒旅人',12),
     stageIdx:0,turn:1,phase:'aim',
     score:0,coin:15,hp:maxhp,maxhp,shield:startShield,phoenixLeft:1,
-    kills:0,totalDmg:0,maxCombo:0,breaks:0,duos:0,weakHits:0,propsHit:0,
+    kills:0,totalDmg:0,maxCombo:0,breaks:0,duos:0,weakHits:0,propsHit:0,unisons:0,relayGauge:0,relayBuff:null,
     boons:[],relics:[],shopBought:{},
     atkBonus:0,spdMul:1,friendMul:1,duoMul:1,weakBonus:0,
     caseId:pickOne(rng,MYSTERY_CASES).id,caseClues:[],caseSolvedThisRun:false,casePrompted:false,pendingCaseModal:false,
@@ -2397,6 +2549,7 @@ function newRun(opts){
     allies:[],enemies:[],props:[],pillars:[],hazards:[],
     classroom:classroom?{
       teamName:cleanDisplayName(classroom.teamName,'星徒小队',16),
+      playMode:classroom.playMode==='party'?'party':'quiz',
       qCount:clamp(Number(classroom.qCount)||5,3,10),
       maxStages:clamp(Number(classroom.maxStages)||6,3,9),
       stageLimit:clamp(Number(classroom.maxStages)||6,3,9),
@@ -2405,7 +2558,7 @@ function newRun(opts){
       players:classroom.players.map((p,i)=>({
         seat:i+1,name:cleanDisplayName(p.name,'星徒'+(i+1),10),
         heroId:HERO_MAP[p.heroId]?p.heroId:HEROES[i%HEROES.length].id,
-        score:0,studyPoints:0,shots:0,band:2
+        score:0,studyPoints:0,shots:0,band:2,dmg:0,kills:0,breaks:0,duos:0,assists:0,maxShot:0,bestCombo:0
       }))
     }:null
   };
@@ -2413,7 +2566,7 @@ function newRun(opts){
   // 构建场上星徒球体（课堂少于 3 人时补充幻影同伴，保证友情连携永不缺席）
   const baseAllies=[];
   if(G.classroom){
-    G.classroom.players.forEach((p,i)=>baseAllies.push(makeAllyObj(p.heroId,360,820,{id:'p_'+i,name:p.name,seat:i+1})));
+    G.classroom.players.forEach((p,i)=>baseAllies.push(makeAllyObj(p.heroId,360,820,{id:'p_'+i,name:p.name,seat:i+1,band:G.classroom.playMode==='party'?2:1})));
     const padPool=HEROES.map(h=>h.id).filter(id=>!baseAllies.some(a=>a.heroId===id));
     let pi=0;
     while(baseAllies.length<3&&pi<padPool.length){
@@ -2451,7 +2604,7 @@ function restoreRun(saved){
     mode:saved.classroom?'classroom':'personal',sim:false,headless:false,rng,
     tactic:null,routeMod:null,flightFrames:0,activeShotDuoFired:false,
     activeShotEnemyHits:0,activeShotFriendHits:0,activeShotAllyIds:new Set(),
-    shotSummary:null,pendingCaseModal:false,endless:!!saved.endless,seasonal:!!saved.seasonal,seasonId:saved.seasonId||'',affixes:Array.isArray(saved.affixes)?saved.affixes.slice():[],phase:'aim'
+    shotSummary:null,pendingCaseModal:false,endless:!!saved.endless,seasonal:!!saved.seasonal,seasonId:saved.seasonId||'',affixes:Array.isArray(saved.affixes)?saved.affixes.slice():[],relayGauge:Number(saved.relayGauge)||0,relayBuff:saved.relayBuff||null,unisons:Number(saved.unisons)||0,phase:'aim'
   },saved);
   G.allies=saved.allies.map((a,i)=>makeAllyObj(a.heroId,a.x,a.y,{
     id:'r_'+i,name:a.name,seat:a.seat,isPhantom:a.isPhantom,sp:a.sp,band:a.band,
@@ -2469,7 +2622,8 @@ function restoreRun(saved){
   G.pillars=(saved.pillars||[]).map((p,i)=>({uid:'pl_'+i,x:p.x,y:p.y,r:p.r||25,pulse:0}));
   G.hazards=(saved.hazards||[]).map((h,i)=>Object.assign({uid:'hz_'+i},h));
   if(G.classroom){
-    G.classroom.players=G.classroom.players.map((p,i)=>Object.assign({seat:i+1,band:2},p));
+    G.classroom.playMode=G.classroom.playMode==='party'?'party':'quiz';
+    G.classroom.players=G.classroom.players.map((p,i)=>Object.assign({seat:i+1,band:2,dmg:0,kills:0,breaks:0,duos:0,assists:0,maxShot:0,bestCombo:0},p));
   }
   resetFX();
   return G;
@@ -2736,13 +2890,47 @@ function findSmartAimTarget(ally){
 /* ── 特效工具 ── */
 function addText(x,y,txt,color,size){
   if(G&&(G.sim||G.headless))return;
-  FX.texts.push({x,y,txt,color:color||'#ffe29a',size:size||26,life:1,maxLife:1,vy:-65});
+  FX.texts.push({x,y,txt,color:color||'#ffe29a',size:size||26,life:1,maxLife:1,vy:-68,vx:(Math.random()-0.5)*28});
 }
-function addSparks(x,y,color,n){
+function addSparks(x,y,color,n,shape){
   if(G&&(G.sim||G.headless))return;
+  const maxP=fxHigh()?160:90;
   for(let i=0;i<n;i++){
-    const a=Math.random()*Math.PI*2,sp=90+Math.random()*280;
-    FX.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:2.5+Math.random()*4,color,life:0.45+Math.random()*0.35,maxLife:0.8});
+    const a=Math.random()*Math.PI*2,sp=95+Math.random()*295;
+    const sh=shape||(i%3===0?'star':'spark');
+    FX.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:2.4+Math.random()*4.2,color,shape:sh,rot:Math.random()*6.28,spin:(Math.random()-0.5)*10,life:0.42+Math.random()*0.36,maxLife:0.78});
+  }
+  if(FX.particles.length>maxP)FX.particles.splice(0,FX.particles.length-maxP);
+}
+function addGhost(ally){
+  if(!ally||(G&&(G.sim||G.headless))||!fxHigh())return;
+  if(!FX.ghosts)FX.ghosts=[];
+  FX.ghosts.push({heroId:ally.heroId,x:ally.x,y:ally.y,r:ally.r,color:ally.ultArmed?'#ffe07d':ally.hero.color,life:0.24,maxLife:0.24});
+  if(FX.ghosts.length>14)FX.ghosts.shift();
+}
+function addTether(x1,y1,x2,y2,color,w){
+  if(G&&(G.sim||G.headless))return;
+  if(!FX.tethers)FX.tethers=[];
+  FX.tethers.push({x1,y1,x2,y2,color:color||'#ffe07d',w:w||7,life:0.62,maxLife:0.62,seed:Math.random()*6.28});
+}
+function addBurst(x,y,r,count,color){
+  if(G&&(G.sim||G.headless))return;
+  if(!FX.bursts)FX.bursts=[];
+  FX.bursts.push({x,y,r:r||70,count:count||10,color:color||'#ffe07d',rot:Math.random()*Math.PI,life:0.28,maxLife:0.28});
+}
+function addFlash(color,alpha){
+  if((G&&(G.sim||G.headless))||!fxHigh())return;
+  const a=Math.min(0.36,alpha||0.2);
+  FX.flash={color:color||'#ffe07d',alpha:a,maxAlpha:a};
+}
+function chargeRelay(amount,x,y){
+  if(!G||!amount||amount<=0)return;
+  const prev=G.relayGauge||0;
+  G.relayGauge=Math.min(100,prev+amount);
+  if(prev<100&&G.relayGauge>=100&&!G.sim&&!G.headless){
+    if(SFX.affixPulse)SFX.affixPulse();
+    addRing(x||AW/2,y||780,140,'#ffe07d',8);
+    addText(x||AW/2,(y||780)-28,'全员合击就绪!','#ffe69c',26);
   }
 }
 function addRing(x,y,maxR,color,w){
@@ -2780,6 +2968,7 @@ function baseAtkOf(ally){
     const b=ally.band||1;
     a*=b===3?1.75:b===2?1.35:1.0;
   }
+  if(G.relayBuff&&G.relayBuff.active)a*=(1+(G.relayBuff.bonus||0.18));
   return a*(ally.dmgBuff||1);
 }
 function checkYeCrownAwaken(e){
@@ -2820,9 +3009,13 @@ function damageEnemy(e,rawDmg,opts){
         const brkBonus=Math.round((e.maxhp*0.14+24)*(hasCombo('rc2')?1.35:1)*(hasAffix('af_fragile_shield')?2.0:1));
         dmg+=brkBonus;
         G.breaks++;G.activeShotBreaks=(G.activeShotBreaks||0)+1;G.score+=160;
+        if(G.classroom&&G.classroom.players[G.activeIdx]){const pl=G.classroom.players[G.activeIdx];pl.breaks=(pl.breaks||0)+1;pl.score=(pl.score||0)+12;}
+        if(!o.noRelay)chargeRelay(22,e.x,e.y);
         addText(e.x,e.y-e.r-26,'破防 BREAK!','#c9a0ff',32);
         addRing(e.x,e.y,e.r*3.1,'#c28cff',9);
-        addSparks(e.x,e.y,'#d8b4ff',22);
+        addBurst(e.x,e.y,e.r*2.4,12,'#d8b4ff');
+        addFlash('#c9a0ff',0.24);
+        addSparks(e.x,e.y,'#d8b4ff',22,'star');
         SFX.shieldBreak();
         triggerHitStop(0.055,14);
       }else if(!o.quiet){
@@ -2841,6 +3034,7 @@ function damageEnemy(e,rawDmg,opts){
   e.hitFlash=1;e.hurtScale=0.22;
   G.totalDmg+=dmg;
   if(activeAlly())activeAlly().shotDmg=(activeAlly().shotDmg||0)+dmg;
+  if(G.classroom&&G.classroom.players[G.activeIdx]&&!o.noPlayerDmg){const pl=G.classroom.players[G.activeIdx];pl.dmg=(pl.dmg||0)+dmg;}
 
   if(!o.quiet){
     const col=o.crit?'#ffd95e':o.label==='壁咚!'?'#ff9860':o.label==='友情!'?'#79e2ff':'#fff6e0';
@@ -2862,9 +3056,10 @@ function damageEnemy(e,rawDmg,opts){
     G.coin+=gained;
     G.score+=e.isBoss?650:120;
     if(hasCombo('rc5'))G.hp=Math.min(G.maxhp,G.hp+1);
-    addSparks(e.x,e.y,e.def.color,e.isBoss?34:18);
+    if(G.classroom&&G.classroom.players[G.activeIdx]&&!o.noPlayerDmg){const pl=G.classroom.players[G.activeIdx];pl.kills=(pl.kills||0)+1;pl.score=(pl.score||0)+(e.isBoss?25:8);}
+    addSparks(e.x,e.y,e.def.color,e.isBoss?34:18,'star');
     addRing(e.x,e.y,e.r*2.4,'#ffd782',7);
-    if(e.isBoss)triggerHitStop(0.065,18);
+    if(e.isBoss){addBurst(e.x,e.y,160,14,'#ffe49c');addFlash('#ffe07d',0.30);triggerHitStop(0.065,18);}
   }
   return dmg;
 }
@@ -2894,6 +3089,8 @@ function triggerFriendship(ally){
   addRing(ally.x,ally.y,110,ally.hero.color,5);
   addText(ally.x,ally.y-ally.r-14,ally.hero.friendName,ally.hero.color,20);
   G.score+=45;
+  chargeRelay(G.classroom?18:14,ally.x,ally.y);
+  if(G.classroom&&!ally.isPhantom&&ally.seat>0){const pl=G.classroom.players[ally.seat-1];if(pl){pl.assists=(pl.assists||0)+1;pl.score=(pl.score||0)+5;}}
   if(hasCombo('rc7')&&G.rng()<0.5)ally.sp=Math.min(ally.maxSp,ally.sp+1);
 
   switch(ally.hero.friendType){
@@ -3029,6 +3226,11 @@ function triggerDuoBond(bond,hA,hB,isGeneric){
   G.activeShotDuoFired=true;
   clearParrotEcho();
   G.duos++;G.score+=240;
+  if(G.classroom&&G.classroom.players[G.activeIdx]){const pl=G.classroom.players[G.activeIdx];pl.duos=(pl.duos||0)+1;pl.score=(pl.score||0)+15;}
+  chargeRelay(24,AW/2,460);
+  const _a1=G.allies.find(x=>hA&&x.heroId===hA.id),_a2=G.allies.find(x=>hB&&x.heroId===hB.id);
+  if(_a1&&_a2)addTether(_a1.x,_a1.y,_a2.x,_a2.y,'#ffe07d',11);
+  addFlash('#ffe07d',0.22);
   const dMul=(G.duoMul||1)*(hasRelic('letter')?1.3:1)*(hasAffix('af_bond_surge')?1.45:1);
   const dmg=Math.round((bond.power||28)*dMul);
   if(hasCombo('rc4'))G.hp=Math.min(G.maxhp,G.hp+8);
@@ -3041,6 +3243,7 @@ function triggerDuoBond(bond,hA,hB,isGeneric){
     if(bond.fx==='shield_knock'){const a=Math.atan2(e.y-500,e.x-360);e.vx+=Math.cos(a)*360;e.vy+=Math.sin(a)*360;}
     if(bond.fx==='mark_break')e.marked=true;
     if(bond.fx==='pillar_all')addPillar(e.x,e.y,'#ffe07d');
+    addBurst(e.x,e.y,68,8,'#ffe07d');
     damageEnemy(e,dmg,{shieldDmg:bond.shieldDmg||1,pierceShield:bond.fx==='pillar_all',label:isGeneric?'传灯':'羁绊'});
   });
   if(!G.sim&&!G.headless){
@@ -3058,6 +3261,8 @@ function applyUltOnLaunch(ally){
   if(!G.sim&&!G.headless&&typeof showUltCutIn==='function')showUltCutIn(ally);
   else SFX.ult();
   addRing(ally.x,ally.y,150,'#ffc65c',10);
+  addBurst(ally.x,ally.y,130,12,'#ffe07d');
+  addFlash(ally.hero.arch==='pierce'?'#72d0ff':'#ff9c54',0.26);
   addText(ally.x,ally.y-50,ally.hero.ultName+'!','#ffe07d',32);
   if(ally.hero.ultType==='full_heal_nova'){
     const h=Math.round(G.maxhp*0.28);G.hp=Math.min(G.maxhp,G.hp+h);G.shield+=18;
@@ -3159,8 +3364,11 @@ function handlePropHit(pr,ally){
   if(pr.kind==='barrel'){
     const rad=Math.round((hasBoon('barrel_boom')?200:155)*(hasAffix('af_powder_fest')?1.25:1));
     SFX.boom();triggerHitStop(0.04,13);
+    chargeRelay(12,pr.x,pr.y);
     addRing(pr.x,pr.y,rad,'#ff7f40',12);
-    addSparks(pr.x,pr.y,'#ffaa44',24);
+    addBurst(pr.x,pr.y,rad*0.72,12,'#ffae54');
+    addFlash('#ff7f40',0.24);
+    addSparks(pr.x,pr.y,'#ffaa44',24,'star');
     addText(pr.x,pr.y,'星火轰爆!','#ffb85c',28);
     G.enemies.forEach(e=>{
       if(e.hp>0&&dist(pr.x,pr.y,e.x,e.y)<=rad+e.r){
@@ -3350,7 +3558,10 @@ function stepPhysics(dt){
           if(isWeak){
             const wMul=(ally.hero.id==='rui'?2.0:1.75)+(G.weakBonus||0)+(hasBoon('weak_eye')?0.25:0)+(hasRelic('quill')?0.25:0)+(currentTacticId()==='t_weak'?0.35:0)+(hasAffix('af_weak_hunt')?0.5:0)+(ally.hero.id==='rui'&&ally.ultArmed?0.4:0);
             dmg*=wMul;G.weakHits++;G.score+=55;SFX.weakCrit();
-            addSparks(e.x-nx*e.r,e.y-ny*e.r,'#ffd95e',14);
+            chargeRelay(8,e.x,e.y);
+            addBurst(e.x-nx*e.r,e.y-ny*e.r,56,8,'#ffe07d');
+            addFlash('#ffd95e',0.15);
+            addSparks(e.x-nx*e.r,e.y-ny*e.r,'#ffd95e',14,'star');
           }else{
             if(hasAffix('af_weak_hunt'))dmg*=0.80;
             SFX.hitEnemy(ally.combo-1);
@@ -3381,6 +3592,8 @@ function stepPhysics(dt){
       if(o===ally||ally.allyHitIds.has(o.id))continue;
       if(dist(ally.x,ally.y,o.x,o.y)<=ally.r+o.r+4){
         ally.allyHitIds.add(o.id);G.activeShotAllyIds.add(o.id);G.activeShotFriendHits++;
+        addTether(ally.x,ally.y,o.x,o.y,o.hero.color,6);
+        addSparks((ally.x+o.x)/2,(ally.y+o.y)/2,'#9ee8ff',10,'star');
         if(ally.chainedBy){ally.chainedBy=null;addText(ally.x,ally.y-28,'同伴解锁!','#9ee8ff',20);}
         triggerFriendship(o);
         const bond=findDuoBond(ally.heroId,o.heroId);
@@ -3449,10 +3662,12 @@ function stepPhysics(dt){
     }
   }
 
-  // 彗星拖尾
+  // 彗星拖尾与高速残影
   if(!G.sim&&!G.headless){
-    FX.trail.push({x:ally.x,y:ally.y,life:0.32,color:ally.ultArmed?'#ffe07d':ally.hero.color});
-    if(FX.trail.length>22)FX.trail.shift();
+    const _spd=Math.hypot(ally.vx,ally.vy);
+    FX.trail.push({x:ally.x,y:ally.y,life:0.34,color:ally.ultArmed?'#ffe07d':ally.hero.color});
+    if(FX.trail.length>24)FX.trail.shift();
+    if(G.flightFrames%3===0&&(_spd>480||ally.ultArmed||(G.classroom&&ally.band===3)))addGhost(ally);
   }
 
   // 阻尼减速（子鱼拥有更丝滑的低阻水流滑行）与 300 帧硬上限
@@ -3479,6 +3694,94 @@ function applyStopHazards(ally){
   }
 }
 
+/* ── 全员合击 · 凤凰齐鸣（不消耗当前出手回合） ── */
+function triggerTeamUnison(){
+  if(!G||G.phase!=='aim'||(G.relayGauge||0)<100)return false;
+  const live=G.enemies.filter(e=>e.hp>0);
+  if(!live.length)return false;
+  G.relayGauge=0;
+  G.unisons=(G.unisons||0)+1;
+  G.score+=380;
+  G.hp=Math.min(G.maxhp,G.hp+16);
+  G.shield+=16;
+  cleanseArena(true);
+  if(G.classroom){G.classroom.players.forEach(p=>{p.score=(p.score||0)+10;});}
+  // 星阵连线与齐射光束
+  for(let i=0;i<G.allies.length;i++){
+    const a1=G.allies[i],a2=G.allies[(i+1)%G.allies.length];
+    if(a1&&a2&&a1!==a2)addTether(a1.x,a1.y,a2.x,a2.y,'#ffe07d',9);
+    const tgt=live[i%live.length];
+    if(a1&&tgt)addLaser(a1.x,a1.y,tgt.x,tgt.y,i%2?'#72d0ff':'#ffe07d',14);
+  }
+  const uDmg=Math.round((34+G.allies.length*10+G.stageIdx*5)*(G.classroom?1.15:1.0));
+  live.forEach(e=>{
+    if(e.isBoss)addPillar(e.x,e.y,'#ffe49c');
+    addBurst(e.x,e.y,110,12,'#ffe49c');
+    damageEnemy(e,uDmg,{shieldDmg:2,pierceShield:true,crit:true,noRelay:true,noPlayerDmg:true,label:'合击!'});
+  });
+  addFlash('#ffe07d',0.34);
+  triggerHitStop(0.065,16);
+  if(!G.sim&&!G.headless){
+    if(SFX.teamUnison)SFX.teamUnison();else SFX.ult();
+    if(typeof showUnisonCutIn==='function')showUnisonCutIn();
+  }
+  G.enemies=G.enemies.filter(e=>e.hp>0);
+  if(G.enemies.length===0){
+    if(G.pendingCaseModal&&!G.sim&&!G.headless&&typeof openCaseModal==='function'){
+      G.pendingCaseModal=false;G.phase='modal';
+      openCaseModal(()=>onStageCleared());
+      return true;
+    }
+    onStageCleared();
+    return true;
+  }
+  G.phase='aim';
+  persistRun();
+  if(typeof updateHUD==='function')updateHUD();
+  return true;
+}
+
+/* ── 多人荣誉颁奖台（人人有高光称号 · 零淘汰） ── */
+function computeMultiplayerAwards(players){
+  if(!Array.isArray(players)||!players.length)return [];
+  const scored=players.map((p,idx)=>{
+    const dmg=Math.round(p.dmg||0),breaks=p.breaks||0,duos=p.duos||0,assists=p.assists||0,kills=p.kills||0,bestCombo=p.bestCombo||0,maxShot=Math.round(p.maxShot||0);
+    const total=dmg+breaks*120+duos*140+assists*70+kills*110+bestCombo*30;
+    return {seat:p.seat||idx+1,name:p.name||('星徒'+(idx+1)),heroId:p.heroId||'jin',dmg,breaks,duos,assists,kills,bestCombo,maxShot,total};
+  });
+  let mvpSeat=scored[0].seat,bestTotal=-1;
+  scored.forEach(s=>{if(s.total>bestTotal){bestTotal=s.total;mvpSeat=s.seat;}});
+  const used=new Set();
+  const pickRules=[
+    {t:'碎盾先锋',fn:s=>s.breaks},
+    {t:'羁绊之星',fn:s=>s.duos*2+s.assists},
+    {t:'连击舞者',fn:s=>s.bestCombo},
+    {t:'一击破晓',fn:s=>s.maxShot},
+    {t:'破阵主力',fn:s=>s.dmg+s.kills*80},
+    {t:'守夜灯火',fn:s=>s.seat}
+  ];
+  const assigned={};
+  assigned[mvpSeat]='星渊 MVP';used.add('星渊 MVP');
+  pickRules.forEach(rule=>{
+    const cand=scored.filter(s=>!assigned[s.seat]).sort((a,b)=>rule.fn(b)-rule.fn(a))[0];
+    if(cand&&!used.has(rule.t)&&(rule.fn(cand)>0||rule.t==='守夜灯火')){
+      assigned[cand.seat]=rule.t;used.add(rule.t);
+    }
+  });
+  const fallbacks=['守夜灯火','破阵主力','星火行者','灵光协奏','踏潮新星','明灯护航'];
+  return scored.map((s)=>{
+    let title=assigned[s.seat];
+    if(!title){title=fallbacks.find(ft=>!used.has(ft))||('星徒'+s.seat+'号');used.add(title);}
+    const parts=['总伤 '+s.dmg];
+    if(s.breaks>0)parts.push('破防 '+s.breaks);
+    if(s.duos>0)parts.push('羁绊 '+s.duos);
+    if(s.assists>0)parts.push('助攻 '+s.assists);
+    if(s.kills>0)parts.push('击破 '+s.kills);
+    if(s.bestCombo>1)parts.push('连击 ×'+s.bestCombo);
+    return Object.assign({},s,{title,isMvp:s.seat===mvpSeat,statsText:parts.join(' · ')});
+  });
+}
+
 function finishShot(){
   const ally=activeAlly();
   if(ally){
@@ -3486,6 +3789,11 @@ function finishShot(){
     applyStopHazards(ally);
     if(!ally.ultArmed)ally.sp=Math.min(ally.maxSp,ally.sp+1);
     ally.actedThisRound=true;
+    const _pl=G.classroom&&G.classroom.players[G.activeIdx];
+    if(_pl){_pl.maxShot=Math.max(_pl.maxShot||0,Math.round(ally.shotDmg||0));_pl.bestCombo=Math.max(_pl.bestCombo||0,ally.combo||0);}
+    const _passTorch=!!(G.classroom&&(G.activeShotFriendHits>0||(G.activeShotBreaks||0)>0||G.activeShotDuoFired||ally.combo>=3));
+    G.relayBuff=null;
+    if(_passTorch&&G.classroom.players.length>1){G.relayBuff={active:true,fromName:_pl?_pl.name:ally.name,bonus:0.18};}
     if(!G.sim&&!G.headless&&typeof showShotRecap==='function'&&
       (G.classroom||ally.shotDmg>=45||ally.combo>=3||G.activeShotDuoFired||(G.activeShotBreaks||0)>0||G.activeShotUsedUlt)){
       showShotRecap(ally);
@@ -3516,13 +3824,17 @@ function finishShot(){
       if(nextIdx<G.classroom.players.length){
         G.activeIdx=nextIdx;G.phase='aim';
         persistRun();if(typeof updateHUD==='function')updateHUD();
+        if(!G.sim&&!G.headless&&typeof showHandoffBanner==='function')showHandoffBanner(G.allies[nextIdx]);
         return;
       }
       resolveEnemyTurn();
       if(G.phase!=='over'){
         G.turn++;G.classroom.round++;
-        G.activeIdx=0;G.allies.forEach(a=>{a.actedThisRound=false;a.ultArmed=false;});
-        if(!G.sim&&!G.headless&&typeof openClassJudge==='function')openClassJudge();
+        G.activeIdx=0;G.allies.forEach(a=>{a.actedThisRound=false;if(G.classroom.playMode!=='party')a.ultArmed=false;});
+        if(G.classroom.playMode==='party'){
+          G.phase='aim';persistRun();
+          if(!G.sim&&!G.headless&&typeof showHandoffBanner==='function')showHandoffBanner(G.allies[0]);
+        }else if(!G.sim&&!G.headless&&typeof openClassJudge==='function')openClassJudge();
         else G.phase='aim';
       }
     }else{
@@ -3659,7 +3971,7 @@ function onStageCleared(){
     G.hp=Math.min(G.maxhp,G.hp+18);
     spawnStage(G.stageIdx+1);
     G.phase='modal';
-    setTimeout(()=>{if(G&&G.classroom&&G.phase!=='over'&&typeof openClassJudge==='function')openClassJudge();},950);
+    setTimeout(()=>{if(G&&G.classroom&&G.phase!=='over'){if(G.classroom.playMode==='party'&&typeof openClassTactic==='function')openClassTactic();else if(typeof openClassJudge==='function')openClassJudge();}},950);
     return;
   }
   // 单人小队：按关卡节奏弹出 强化 / 遗物 / 问答 / 路线抉择
@@ -3702,13 +4014,14 @@ function finishRun(won,endedEarly){
   const res={
     won:!!won,endedEarly:!!endedEarly,score,stage:G.stageIdx+1,fl:G.stageIdx+1,loop:G.loop||0,
     endless:!!G.endless,seasonal:!!G.seasonal,seasonId:G.seasonId||'',affixes:Array.isArray(G.affixes)?G.affixes.slice():[],
-    kills:G.kills,breaks:G.breaks,duos:G.duos,maxCombo:G.maxCombo,weakHits:G.weakHits,
+    kills:G.kills,breaks:G.breaks,duos:G.duos,maxCombo:G.maxCombo,weakHits:G.weakHits,unisons:G.unisons||0,
     coin:G.coin,seed:G.seed,contracts:G.contracts.slice(),challenge,
     playerName:G.playerName,heroes,
     caseSolved:!!G.caseSolvedThisRun,
     classroom:G.classroom?{
-      teamName:G.classroom.teamName,
-      players:G.classroom.players.map(p=>({name:p.name,heroId:p.heroId,heroName:HERO_MAP[p.heroId].name,score:p.score,shots:p.shots}))
+      teamName:G.classroom.teamName,playMode:G.classroom.playMode||'quiz',
+      players:G.classroom.players.map(p=>({seat:p.seat,name:p.name,heroId:p.heroId,heroName:HERO_MAP[p.heroId].name,score:p.score,shots:p.shots,dmg:p.dmg||0,kills:p.kills||0,breaks:p.breaks||0,duos:p.duos||0,assists:p.assists||0,maxShot:p.maxShot||0,bestCombo:p.bestCombo||0})),
+      awards:computeMultiplayerAwards(G.classroom.players)
     }:null,ts:Date.now()
   };
   LAST_RESULT=res;
@@ -4217,20 +4530,55 @@ function renderArena(now){
     }
   }
 
-  // 5. 锥形流光彗星拖尾
+  // 4.8 首领逆向双环星阵魔法阵
+  for(const e of G.enemies){
+    if(e.hp<=0||!e.isBoss)continue;
+    ctx.save();ctx.translate(e.x,e.y);
+    const rr=e.r*1.46;
+    const bgHalo=ctx.createRadialGradient(0,0,e.r*0.3,0,0,rr*1.12);
+    bgHalo.addColorStop(0,e.crownAwakened?'rgba(255,214,96,0.20)':'rgba(220,76,68,0.18)');
+    bgHalo.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=bgHalo;ctx.beginPath();ctx.arc(0,0,rr*1.12,0,Math.PI*2);ctx.fill();
+    ctx.rotate(t*0.34);
+    ctx.strokeStyle=e.crownAwakened?'rgba(255,224,120,0.42)':'rgba(240,116,96,0.34)';
+    ctx.lineWidth=1.8;ctx.setLineDash([10,8]);
+    ctx.beginPath();ctx.arc(0,0,rr,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    ctx.rotate(-t*0.62);
+    ctx.strokeStyle=e.crownAwakened?'rgba(255,236,158,0.38)':'rgba(241,215,146,0.28)';
+    ctx.lineWidth=1.4;ctx.beginPath();
+    for(let k=0;k<8;k++){const a=k*Math.PI/4;const px=Math.cos(a)*rr*0.86,py=Math.sin(a)*rr*0.86;if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+    ctx.closePath();ctx.stroke();
+    ctx.restore();
+  }
+
+  // 5. 锥形流光彗星拖尾（加色辉光）
   if(FX.trail.length>1){
-    ctx.save();ctx.lineCap='round';
+    ctx.save();if(fxHigh())ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
     for(let i=1;i<FX.trail.length;i++){
       const p0=FX.trail[i-1],p1=FX.trail[i];
       const frac=i/FX.trail.length;
-      ctx.globalAlpha=p1.life*0.44*frac;
-      ctx.strokeStyle=p1.color;ctx.lineWidth=6+frac*20;
+      ctx.globalAlpha=p1.life*0.52*frac;
+      ctx.strokeStyle=p1.color;ctx.lineWidth=7+frac*22;
       ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();
-      ctx.globalAlpha=p1.life*0.32*frac;
-      ctx.strokeStyle='#fff8e0';ctx.lineWidth=2+frac*7;
+      ctx.globalAlpha=p1.life*0.42*frac;
+      ctx.strokeStyle='#fffbe8';ctx.lineWidth=2.4+frac*8;
       ctx.stroke();
     }
     ctx.restore();
+  }
+
+  // 5.5 高速残影（保持 Q 版端正）
+  if(FX.ghosts&&FX.ghosts.length){
+    for(let i=FX.ghosts.length-1;i>=0;i--){
+      const g=FX.ghosts[i];g.life-=0.016;
+      if(g.life<=0){FX.ghosts.splice(i,1);continue;}
+      const k=g.life/g.maxLife;
+      ctx.save();ctx.globalAlpha=k*0.34;
+      ctx.beginPath();ctx.arc(g.x,g.y,g.r*(0.85+0.12*k),0,Math.PI*2);
+      ctx.fillStyle=g.color;ctx.fill();
+      drawSpriteBadge(ctx,g.heroId,g.x,g.y,g.r*0.95,g.color,'星');
+      ctx.restore();
+    }
   }
 
   // 6. 强敌与首领 Q 版人偶 + 延迟血条 + 四芒弱点星印 + 晶棱护盾
@@ -4325,8 +4673,32 @@ function renderArena(now){
     ctx.beginPath();ctx.ellipse(0,a.r*0.8,a.r*0.98,a.r*0.36,0,0,Math.PI*2);
     ctx.fillStyle='rgba(0,0,0,0.56)';ctx.fill();
     if(isAct){
+      const actPool=ctx.createRadialGradient(0,4,8,0,4,a.r+30);
+      actPool.addColorStop(0,a.ultArmed?'rgba(255,180,72,0.34)':'rgba(241,215,146,0.22)');
+      actPool.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=actPool;ctx.beginPath();ctx.arc(0,4,a.r+30,0,Math.PI*2);ctx.fill();
       ctx.beginPath();ctx.arc(0,0,a.r+11+Math.sin(t*6)*3,0,Math.PI*2);
       ctx.lineWidth=3.8;ctx.strokeStyle=a.ultArmed?'#ffb74d':'#f1d792';ctx.stroke();
+      if(G.relayBuff&&G.relayBuff.active){
+        ctx.save();ctx.strokeStyle='rgba(114,208,255,0.88)';ctx.lineWidth=2.4;ctx.setLineDash([7,5]);
+        ctx.rotate(t*1.8);ctx.beginPath();ctx.arc(0,0,a.r+19,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+        for(let rk=0;rk<3;rk++){const ra=rk*Math.PI*2/3;drawStar4(ctx,Math.cos(ra)*(a.r+19),Math.sin(ra)*(a.r+19),5.5,2,'#a8ebff',ra);}
+        ctx.restore();
+        if(G.phase==='aim')drawPillLabel(ctx,'接力 +18%',0,-a.r-(G.classroom&&!a.isPhantom?34:22),'#102030','#8ad8ff','#e6f7ff','800 9.5px sans-serif');
+      }
+      if(G.phase==='flying'){
+        const spNow=Math.hypot(a.vx,a.vy);
+        if(spNow>480||a.ultArmed||(G.classroom&&a.band===3)){
+          const ang=Math.atan2(a.vy,a.vx);
+          ctx.save();ctx.rotate(ang);if(fxHigh())ctx.globalCompositeOperation='lighter';
+          ctx.strokeStyle=a.ultArmed?'rgba(255,212,102,0.72)':'rgba(150,224,255,0.52)';
+          ctx.lineWidth=4;ctx.lineCap='round';
+          ctx.beginPath();ctx.arc(a.r*0.2,0,a.r+12,-0.88,0.88);ctx.stroke();
+          ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,0.68)';
+          ctx.beginPath();ctx.arc(a.r*0.35,0,a.r+16,-0.58,0.58);ctx.stroke();
+          ctx.restore();
+        }
+      }
     }else if(a.sp>=a.maxSp){
       ctx.beginPath();ctx.arc(0,0,a.r+7,0,Math.PI*2);
       ctx.lineWidth=2.8;ctx.strokeStyle='rgba(255,190,82,0.85)';ctx.stroke();
@@ -4355,7 +4727,24 @@ function renderArena(now){
     ctx.restore();
   }
 
-  // 8. 激光、星柱、剑弧、扩散环、火花与浮动文字
+  // 8. 加色辉光层：羁绊连线、激光、剑弧、星柱、扩散环、放射星刺与多形粒子
+  ctx.save();
+  if(fxHigh())ctx.globalCompositeOperation='lighter';
+  if(FX.tethers&&FX.tethers.length){
+    for(let i=FX.tethers.length-1;i>=0;i--){
+      const th=FX.tethers[i];th.life-=0.016;
+      if(th.life<=0){FX.tethers.splice(i,1);continue;}
+      const k=th.life/th.maxLife;
+      const mx=(th.x1+th.x2)/2+Math.sin(t*14+th.seed)*18;
+      const my=(th.y1+th.y2)/2+Math.cos(t*12+th.seed)*14;
+      ctx.save();ctx.globalAlpha=k*0.92;ctx.lineCap='round';
+      ctx.strokeStyle=th.color;ctx.lineWidth=th.w*k;
+      ctx.beginPath();ctx.moveTo(th.x1,th.y1);ctx.quadraticCurveTo(mx,my,th.x2,th.y2);ctx.stroke();
+      ctx.strokeStyle='#fffbe8';ctx.lineWidth=Math.max(1.5,th.w*0.36*k);ctx.stroke();
+      drawStar4(ctx,mx,my,12*k+3,4*k+1,'#fff7d6',t*4+th.seed);
+      ctx.restore();
+    }
+  }
   for(let i=FX.lasers.length-1;i>=0;i--){
     const l=FX.lasers[i];l.life-=0.016;
     if(l.life<=0){FX.lasers.splice(i,1);continue;}
@@ -4370,18 +4759,18 @@ function renderArena(now){
     if(sl.life<=0){FX.slashes.splice(i,1);continue;}
     const k=sl.life/sl.maxLife;
     ctx.save();ctx.translate(sl.x,sl.y);ctx.rotate(sl.ang);ctx.globalAlpha=k;
-    ctx.strokeStyle=sl.color;ctx.lineWidth=9*k;ctx.lineCap='round';
+    ctx.strokeStyle=sl.color;ctx.lineWidth=10*k;ctx.lineCap='round';
     ctx.beginPath();ctx.arc(0,0,sl.len*0.68,-1.05,1.05);ctx.stroke();
-    ctx.strokeStyle='#fff';ctx.lineWidth=3.5*k;ctx.stroke();
+    ctx.strokeStyle='#fff';ctx.lineWidth=3.8*k;ctx.stroke();
     ctx.restore();
   }
   for(let i=FX.pillars.length-1;i>=0;i--){
     const p=FX.pillars[i];p.life-=0.016;
     if(p.life<=0){FX.pillars.splice(i,1);continue;}
-    const k=p.life/p.maxLife,w=82*k;
+    const k=p.life/p.maxLife,w=88*k;
     ctx.save();ctx.globalAlpha=k;ctx.fillStyle=p.color;
     ctx.fillRect(p.x-w/2,0,w,p.y+28);
-    ctx.fillStyle='#fff';ctx.fillRect(p.x-w*0.2,0,w*0.4,p.y+28);
+    ctx.fillStyle='#fff';ctx.fillRect(p.x-w*0.22,0,w*0.44,p.y+28);
     ctx.restore();
   }
   for(let i=FX.rings.length-1;i>=0;i--){
@@ -4391,22 +4780,50 @@ function renderArena(now){
     ctx.save();ctx.globalAlpha=k;ctx.strokeStyle=r.color;ctx.lineWidth=r.w*k;
     ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke();ctx.restore();
   }
+  if(FX.bursts&&FX.bursts.length){
+    for(let i=FX.bursts.length-1;i>=0;i--){
+      const b=FX.bursts[i];b.life-=0.016;
+      if(b.life<=0){FX.bursts.splice(i,1);continue;}
+      const k=b.life/b.maxLife;
+      ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.globalAlpha=k;
+      const rIn=b.r*(1-k)*0.42,rOut=b.r*(1.12-k*0.35);
+      ctx.strokeStyle=b.color;ctx.lineWidth=3.2*k+0.8;ctx.lineCap='round';
+      for(let s=0;s<b.count;s++){
+        const a=s*(Math.PI*2/b.count);
+        ctx.beginPath();ctx.moveTo(Math.cos(a)*rIn,Math.sin(a)*rIn);ctx.lineTo(Math.cos(a)*rOut,Math.sin(a)*rOut);ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
   for(let i=FX.particles.length-1;i>=0;i--){
     const p=FX.particles[i];p.life-=0.016;
     if(p.life<=0){FX.particles.splice(i,1);continue;}
     p.x+=p.vx*0.016;p.y+=p.vy*0.016;p.vx*=0.94;p.vy*=0.94;
-    ctx.save();ctx.globalAlpha=p.life/p.maxLife;ctx.fillStyle=p.color;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore();
+    const k=p.life/p.maxLife;
+    ctx.save();ctx.globalAlpha=k;
+    if(p.shape==='star'){
+      drawStar4(ctx,p.x,p.y,p.r*1.9*k+1.2,p.r*0.6*k+0.5,p.color,(p.rot||0)+t*(p.spin||3));
+    }else if(p.shape==='spark'){
+      ctx.strokeStyle=p.color;ctx.lineWidth=Math.max(1.5,p.r*0.68*k);ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*0.042,p.y-p.vy*0.042);ctx.stroke();
+    }else{
+      ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r*k+0.5,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
   }
+  ctx.restore();
   for(let i=FX.trail.length-1;i>=0;i--){FX.trail[i].life-=0.025;if(FX.trail[i].life<=0)FX.trail.splice(i,1);}
   for(let i=FX.texts.length-1;i>=0;i--){
     const tx=FX.texts[i];tx.life-=0.018;
     if(tx.life<=0){FX.texts.splice(i,1);continue;}
-    tx.y+=tx.vy*0.016;tx.vy*=0.92;
-    ctx.save();ctx.globalAlpha=Math.min(1,tx.life*1.8);
+    tx.x+=(tx.vx||0)*0.016;tx.y+=tx.vy*0.016;tx.vx=(tx.vx||0)*0.94;tx.vy*=0.92;
+    const age=1-tx.life/tx.maxLife;
+    const pop=age<0.16?(1.46-age*2.875):1;
+    ctx.save();ctx.translate(tx.x,tx.y);ctx.scale(pop,pop);
+    ctx.globalAlpha=Math.min(1,tx.life*1.8);
     ctx.font='italic 900 '+tx.size+'px sans-serif';ctx.textAlign='center';
-    ctx.lineWidth=5;ctx.strokeStyle='#0a0d16';ctx.strokeText(tx.txt,tx.x,tx.y);
-    ctx.fillStyle=tx.color;ctx.fillText(tx.txt,tx.x,tx.y);ctx.restore();
+    ctx.lineWidth=5;ctx.strokeStyle='#0a0d16';ctx.strokeText(tx.txt,0,0);
+    ctx.fillStyle=tx.color;ctx.fillText(tx.txt,0,0);ctx.restore();
   }
 
   // 9. 飞行实时连击与总伤徽章（避开首领血条）
@@ -4423,6 +4840,17 @@ function renderArena(now){
     ctx.fillStyle='#9ee0ff';ctx.font='700 12px sans-serif';
     ctx.fillText('本发总伤 '+act.shotDmg,66,18);
     ctx.restore();
+  }
+  // 10. 边缘辉光瞬闪（破防 / 奥义 / 合击 / 首领击破）
+  if(FX.flash&&FX.flash.alpha>0.01){
+    ctx.save();
+    const fl=ctx.createRadialGradient(AW/2,AH/2,120,AW/2,AH/2,640);
+    fl.addColorStop(0,'rgba(255,255,255,0)');
+    fl.addColorStop(1,FX.flash.color);
+    ctx.globalAlpha=FX.flash.alpha;ctx.fillStyle=fl;ctx.fillRect(0,0,AW,AH);
+    ctx.restore();
+    FX.flash.alpha*=0.85;
+    if(FX.flash.alpha<=0.01)FX.flash=null;
   }
   ctx.restore();
 }
@@ -4565,7 +4993,7 @@ let SOLO_PICK=['jin','xi','hai'];
 let SOLO_DAILY=false;
 let SOLO_CONTRACTS=[];
 let PENDING_CHALLENGE=null;
-let CLASS_PREFS={teamName:'星徒小队',count:3,qCount:5,maxStages:6,sceneDensity:'normal',
+let CLASS_PREFS={teamName:'星徒小队',count:3,qCount:5,maxStages:6,sceneDensity:'normal',playMode:LEX_MODE==='store'?'party':'quiz',useSeasonAffix:false,
   seats:[
     {name:'星徒一',heroId:'jin'},{name:'星徒二',heroId:'xi'},{name:'星徒三',heroId:'hai'},
     {name:'星徒四',heroId:'wen'},{name:'星徒五',heroId:'rui'},{name:'星徒六',heroId:'zi'}
@@ -4797,13 +5225,32 @@ function renderSoloPicker(){
 function loadClassPrefs(){
   const d=safeRead(CLASS_PREF_KEY,null);
   if(d&&Array.isArray(d.seats)&&d.seats.length>=6){
-    CLASS_PREFS=Object.assign({},CLASS_PREFS,d);
+    CLASS_PREFS=Object.assign({},CLASS_PREFS,d,{playMode:d.playMode==='party'?'party':(d.playMode==='quiz'?'quiz':CLASS_PREFS.playMode),useSeasonAffix:!!d.useSeasonAffix});
   }
 }
 function saveClassPrefs(){if(!NETWORK_DISABLED)safeWrite(CLASS_PREF_KEY,CLASS_PREFS);}
+function buildRecommendedClassSquad(count){
+  const order=['jin','xi','hai','wen','rui','zi','hao','zeng','lin','nuo','xin','ziyu'];
+  return order.slice(0,Math.max(1,Math.min(6,Number(count)||3)));
+}
 function renderClassSetup(){
   applyLex();
+  const isParty=CLASS_PREFS.playMode==='party';
+  const se=getCurrentSeason();
   const tn=$('classTeamName');if(tn)tn.value=CLASS_PREFS.teamName||'星徒小队';
+  const mr=$('classModeRow');
+  if(mr){
+    const modes=[
+      {id:'quiz',t:'课堂策问共斗',badge:'教学推荐',bc:'',d:'静景攒题后一屏定倍率（×1/×2/×3），×3 满贯直开奥义，适合课堂与导学。'},
+      {id:'party',t:'围桌自由接力',badge:'聚会直开',bc:'party',d:'免判分零打断！全员轮流弹射传火（接力 +18%）、满槽触发全员合击与 MVP 颁奖台。'}
+    ];
+    mr.innerHTML=modes.map(m=>'<button type="button" class="classModeCard'+(CLASS_PREFS.playMode===m.id?' active':'')+'" data-cmode="'+m.id+'">'
+      +'<div class="cmTop"><b>'+m.t+'</b><span class="cmBadge '+m.bc+'">'+m.badge+'</span></div>'
+      +'<span>'+m.d+'</span></button>').join('');
+    mr.querySelectorAll('[data-cmode]').forEach(b=>{
+      b.onclick=()=>{CLASS_PREFS.playMode=b.dataset.cmode;saveClassPrefs();renderClassSetup();};
+    });
+  }
   const cr=$('classCountRow');
   if(cr){
     cr.innerHTML=[1,2,3,4,5,6].map(n=>'<button class="chipBtn'+(CLASS_PREFS.count===n?' active':'')+'" data-cnt="'+n+'">'+n+' 人</button>').join('');
@@ -4811,20 +5258,52 @@ function renderClassSetup(){
       b.onclick=()=>{CLASS_PREFS.count=Number(b.dataset.cnt);saveClassPrefs();renderClassSetup();};
     });
   }
+  setTxt('classOptsHead',isParty?'挑 战 关 卡 与 赛 季 词 缀':'每 轮 题 量 与 挑 战 设 定');
   const opts=$('classOptsRow');
   if(opts){
-    const qOpts=[4,5,6].map(q=>'<button class="optCard'+(CLASS_PREFS.qCount===q?' active':'')+'" data-qc="'+q+'"><b>每轮 '+q+' 题</b>答完一屏定倍率</button>').join('');
+    const qOpts=isParty?'':[4,5,6].map(q=>'<button class="optCard'+(CLASS_PREFS.qCount===q?' active':'')+'" data-qc="'+q+'"><b>每轮 '+q+' 题</b>答完一屏定倍率</button>').join('');
     const sOpts=[{v:3,t:'3 关短局',d:'约 10 分钟速通'},{v:6,t:'6 关半场',d:'两章首领完整体验'},{v:9,t:'9 关全塔',d:'直通终局首领「叶王」'}]
       .map(s=>'<button class="optCard'+(CLASS_PREFS.maxStages===s.v?' active':'')+'" data-ms="'+s.v+'"><b>'+s.t+'</b>'+s.d+'</button>').join('');
     opts.innerHTML=qOpts+sOpts;
     opts.querySelectorAll('[data-qc]').forEach(b=>{b.onclick=()=>{CLASS_PREFS.qCount=Number(b.dataset.qc);saveClassPrefs();renderClassSetup();};});
     opts.querySelectorAll('[data-ms]').forEach(b=>{b.onclick=()=>{CLASS_PREFS.maxStages=Number(b.dataset.ms);saveClassPrefs();renderClassSetup();};});
   }
+  const afSlot=$('classAffixSlot');
+  if(afSlot){
+    afSlot.innerHTML='<button type="button" class="classAffixToggle'+(CLASS_PREFS.useSeasonAffix?' active':'')+'" id="btnClassAffix">'
+      +'<div><b>叠加本周赛季词缀 · '+htmlSafe(se.id+' '+se.title)+'</b>'
+      +'<small>'+se.affixes.map(a=>htmlSafe(a.name)+'（'+htmlSafe(a.tag)+' +'+Math.round(a.mult*100)+'%）').join(' · ')+'</small></div>'
+      +'<span class="pill '+(CLASS_PREFS.useSeasonAffix?'amber':'')+'">'+(CLASS_PREFS.useSeasonAffix?('已叠加 ×'+se.scoreMul.toFixed(2)):'点击叠加')+'</span></button>';
+    const ab=$('btnClassAffix');if(ab)ab.onclick=()=>{CLASS_PREFS.useSeasonAffix=!CLASS_PREFS.useSeasonAffix;saveClassPrefs();renderClassSetup();};
+  }
+  const scBlk=$('classSceneBlock');if(scBlk)scBlk.classList.toggle('hidden',isParty);
   const sr=$('classSceneRow');
   if(sr){
     const ds=[{v:'normal',t:'标准绘本异闻',d:'每景 2 处隐藏星光线索'},{v:'quiet',t:'纯净静景',d:'仅展示谷地风景不抢注意力'}];
     sr.innerHTML=ds.map(d=>'<button class="optCard'+(CLASS_PREFS.sceneDensity===d.v?' active':'')+'" data-sd="'+d.v+'"><b>'+d.t+'</b>'+d.d+'</button>').join('');
     sr.querySelectorAll('[data-sd]').forEach(b=>{b.onclick=()=>{CLASS_PREFS.sceneDensity=b.dataset.sd;saveClassPrefs();renderClassSetup();};});
+  }
+  const pickedH=CLASS_PREFS.seats.slice(0,CLASS_PREFS.count).map(s=>s&&s.heroId||'jin');
+  const activeBonds=[];const seenBond=new Set();
+  for(let i=0;i<pickedH.length;i++){
+    for(let j=i+1;j<pickedH.length;j++){
+      const b=findDuoBond(pickedH[i],pickedH[j]);
+      if(b&&!seenBond.has(b.name)){seenBond.add(b.name);activeBonds.push(b);}
+    }
+  }
+  const bp=$('classBondPreview');
+  if(bp){
+    bp.innerHTML=activeBonds.length
+      ?('已激活 <b>'+activeBonds.length+'</b> 组正典双人羁绊：'+activeBonds.slice(0,5).map(b=>'<b>「'+htmlSafe(b.name)+'」</b>').join(' · ')+(activeBonds.length>5?' 等':''))
+      :'当前阵容尚未激活正典羁绊，点右侧「一键黄金配队」可自动搭配高连携阵容。';
+  }
+  const autoBtn=$('btnClassAutoSquad');
+  if(autoBtn){
+    autoBtn.onclick=()=>{
+      const rec=buildRecommendedClassSquad(CLASS_PREFS.count);
+      rec.forEach((hid,i)=>{if(CLASS_PREFS.seats[i])CLASS_PREFS.seats[i].heroId=hid;});
+      saveClassPrefs();renderClassSetup();
+    };
   }
   const seats=$('classSeats');
   if(seats){
@@ -4842,6 +5321,8 @@ function renderClassSetup(){
       b.onclick=()=>{const [i,hid]=b.dataset.sh.split(':');CLASS_PREFS.seats[Number(i)].heroId=hid;saveClassPrefs();renderClassSetup();};
     });
   }
+  const startBtn=$('btnClassStart');
+  if(startBtn)startBtn.textContent=isParty?'立 即 围 桌 接 力 开 战':'开 始 共 同 闯 关';
 }
 
 /* ── 战斗主舞台 HUD、首领横条、双人羁绊与首领特写横幅 ── */
@@ -4883,6 +5364,30 @@ function showUltCutIn(ally){
     +'<div class="ultQuote">「'+htmlSafe(ally.hero.quote)+'」</div></div></div>';
   el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
   if(SFX.ultCut)SFX.ultCut();else SFX.ult();
+}
+function showHandoffBanner(ally){
+  if(!G||G.sim||G.headless||!ally||!G.classroom)return;
+  const el=$('handoffBanner');if(!el)return;
+  const seatTxt=ally.seat>0?('席位 '+ally.seat+' · '):'助战 · ';
+  const extra=G.relayBuff&&G.relayBuff.active
+    ?('接力 +'+Math.round((G.relayBuff.bonus||0.18)*100)+'%（来自 '+htmlSafe(G.relayBuff.fromName||'同伴')+'）')
+    :(ally.hero.name+' · 倍率 ×'+(ally.band||1));
+  el.innerHTML='<img src="'+faceUrl(ally.heroId)+'" alt="" onerror="this.style.display=\'none\'">'
+    +'<div class="handoffTxt"><b>轮到 '+htmlSafe(seatTxt+ally.name)+'</b><small>'+extra+'</small></div>';
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+  if(SFX.turnHandoff)SFX.turnHandoff();
+}
+function showUnisonCutIn(){
+  if(!G||G.sim||G.headless)return;
+  const el=$('unisonCutIn');if(!el)return;
+  const faces=G.allies.slice(0,6).map(a=>'<img src="'+faceUrl(a.heroId)+'" alt="" onerror="this.style.display=\'none\'">').join('');
+  const teamLbl=G.classroom?G.classroom.teamName:'星徒小队';
+  el.innerHTML='<div class="unisonRibbon">'
+    +'<div class="unisonFaces">'+faces+'</div>'
+    +'<div class="unisonKicker">TEAM UNISON · '+htmlSafe(teamLbl)+'</div>'
+    +'<div class="unisonTitle">全员合击 · 凤凰齐鸣</div>'
+    +'<div class="unisonSub">星阵连携净化场地 · 破盾贯伤 · 不耗本回合</div></div>';
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
 }
 function showShotRecap(ally){
   if(!G||G.sim||G.headless||!ally)return;
@@ -5008,11 +5513,13 @@ function updateHUD(){
       const tag=G.classroom&&!a.isPhantom?('×'+(a.band||1)):(a.hero.arch==='pierce'?'贯穿':'反射');
       const chainTag=a.chainedBy?'<span class="chainChip">锁链</span>':'';
       const ord=!G.classroom?(isAct?'<span class="orderChip">当前</span>':i===nextIdx?'<span class="orderChip">下位</span>':''):'';
+      const plStat=G.classroom&&!a.isPhantom&&a.seat>0?G.classroom.players[a.seat-1]:null;
+      const dmgChip=plStat&&plStat.dmg>0?'<span class="dockDmgChip">'+Math.round(plStat.dmg)+'伤</span>':'';
       return '<button type="button" data-dock-idx="'+i+'" class="dockCard'+(isAct?' active':'')+(isPrev?' previewing':'')+(ready?' ultReady':'')+(a.chainedBy?' chained':'')+bCls+'">'
         +'<span class="dockTag">'+tag+'</span>'
         +'<img src="'+spriteUrl(a.heroId)+'" alt="'+a.hero.name+'" onerror="this.style.visibility=\'hidden\'">'
-        +'<div style="min-width:0;flex:1"><b>'+htmlSafe(G.classroom&&!a.isPhantom?a.name:a.hero.name)+ord+chainTag+'</b>'
-        +'<small>'+a.hero.friendName+'</small>'
+        +'<div style="min-width:0;flex:1"><div class="dockNameRow"><b>'+htmlSafe(G.classroom&&!a.isPhantom?a.name:a.hero.name)+ord+chainTag+'</b></div>'
+        +'<div class="dockSubRow"><small>'+a.hero.friendName+'</small>'+dmgChip+'</div>'
         +'<div class="dockSp"><i style="width:'+Math.round((a.sp/Math.max(1,a.maxSp))*100)+'%"></i></div></div></button>';
     }).join('');
     dock.querySelectorAll('[data-dock-idx]').forEach(btn=>{
@@ -5089,6 +5596,24 @@ function updateHUD(){
   const rb=$('btnResearch2');if(rb)rb.classList.toggle('clueReady',clueReady);
   const cp=$('cluePips');
   if(cp){cp.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<G.caseClues.length));}
+  const rPct=Math.round(clamp(G.relayGauge||0,0,100));
+  const rReady=rPct>=100;
+  const rWrap=$('relayWrap');if(rWrap)rWrap.classList.toggle('ready',rReady);
+  const rFill=$('relayFill');if(rFill)rFill.style.width=rPct+'%';
+  setTxt('relayPct',rPct+'%');
+  setTxt('relayLabel',G.classroom?'团队合击共鸣':'星徒合击共鸣');
+  const rTorch=$('relayTorch');
+  if(rTorch){
+    const hasTorch=!!(G.relayBuff&&G.relayBuff.active);
+    rTorch.classList.toggle('hidden',!hasTorch);
+    if(hasTorch)rTorch.textContent='接力 +'+Math.round((G.relayBuff.bonus||0.18)*100)+'%';
+  }
+  const uBtn=$('btnTeamUnison');
+  if(uBtn){
+    uBtn.classList.toggle('ready',rReady&&G.phase==='aim');
+    uBtn.disabled=!(rReady&&G.phase==='aim');
+    uBtn.textContent=rReady?'释放合击!':'全员合击';
+  }
   const aa=$('btnAutoAim');if(aa)aa.disabled=G.phase!=='aim';
   setTxt('btnBack',CLASS_END_ARMED?'再点确认撤离':(G.classroom?L('leaveBtn'):'撤离'));
   updateAudioLabels();
@@ -5188,6 +5713,7 @@ function openClassTactic(){
       closeModal('classTactic');
       G.phase='aim';G.activeIdx=0;
       persistRun();updateHUD();
+      if(G.classroom&&typeof showHandoffBanner==='function')showHandoffBanner(G.allies[0]);
       const st=STAGES[G.stageIdx]||STAGES[0];startMusic(st.bgm||'court');
     };
   });
@@ -5480,10 +6006,11 @@ function openArchive(){
   setTxt('archiveMsg','');applyLex();openModal('archiveModal');
 }
 function renderAudioModal(){
-  const sfxT=$('audTogSfx'),musT=$('audTogMusic'),ambT=$('audTogAmb');
+  const sfxT=$('audTogSfx'),musT=$('audTogMusic'),ambT=$('audTogAmb'),fxT=$('audTogFx');
   if(sfxT){sfxT.classList.toggle('on',AUDIO_ON);sfxT.textContent='战斗音效：'+(AUDIO_ON?'开':'关');}
   if(musT){musT.classList.toggle('on',MUSIC_ON);musT.textContent='背景原声：'+(MUSIC_ON?'开':'关');}
   if(ambT){ambT.classList.toggle('on',AMB_ON);ambT.textContent='环境声景：'+(AMB_ON?'开':'关');}
+  if(fxT){const hi=AUDIO_PREFS.fxQuality!=='eco';fxT.classList.toggle('on',hi);fxT.textContent='光效档位：'+(hi?'高光':'省电');}
   const setSl=(id,vid,v)=>{const el=$(id);if(el)el.value=Math.round(v*100);setTxt(vid,Math.round(v*100)+'%');};
   setSl('volMaster','volMasterVal',AUDIO_PREFS.masterVol);
   setSl('volMusic','volMusicVal',AUDIO_PREFS.musicVol);
@@ -5526,7 +6053,9 @@ function renderAudioModal(){
       {k:'pil',t:'星柱清音',fn:()=>SFX.pillarHit(2)},
       {k:'ult',t:'奥义特写',fn:()=>SFX.ultCut()},
       {k:'bos',t:'首领登场',fn:()=>SFX.bossIntro()},
-      {k:'aby',t:'星渊进阶',fn:()=>SFX.abyssWave()}
+      {k:'aby',t:'星渊进阶',fn:()=>SFX.abyssWave()},
+      {k:'uni',t:'全员合击',fn:()=>SFX.teamUnison()},
+      {k:'hnd',t:'轮换接棒',fn:()=>SFX.turnHandoff()}
     ];
     sr.innerHTML=cues.map(c=>'<button type="button" class="chipBtn" data-sfx="'+c.k+'">'+c.t+'</button>').join('');
     sr.querySelectorAll('[data-sfx]').forEach(btn=>{
@@ -5597,8 +6126,22 @@ function openOverScreen(res){
   const ot=$('overTitle');if(ot)ot.className=res.won||res.endedEarly?'':'lose';
   const sum=$('overSum');
   if(sum){
-    sum.innerHTML='总积分 <b style="color:var(--amber);font-size:20px">'+res.score+'</b> · 第 '+res.stage+(res.endless?' 层':' 关')+' · 击破 '+res.kills+' · 破防 '+res.breaks+' · 双人羁绊 '+res.duos+' · 最高连击 '+res.maxCombo
+    sum.innerHTML='总积分 <b style="color:var(--amber);font-size:20px">'+res.score+'</b> · 第 '+res.stage+(res.endless?' 层':' 关')+' · 击破 '+res.kills+' · 破防 '+res.breaks+' · 双人羁绊 '+res.duos+(res.unisons>0?' · 全员合击 '+res.unisons:'')+' · 最高连击 '+res.maxCombo
       +(res.classroom?'<br>小队：'+htmlSafe(res.classroom.teamName)+'（'+res.classroom.players.map(p=>htmlSafe(p.name)+' '+p.score+'星').join(' / ')+'）':'');
+  }
+  const awBox=$('overAwards');
+  if(awBox){
+    const awards=res.classroom&&Array.isArray(res.classroom.awards)?res.classroom.awards:[];
+    if(awards.length){
+      awBox.classList.remove('hidden');
+      awBox.innerHTML='<div class="awardsHead"><b>星 徒 荣 誉 颁 奖 台</b><span>'+htmlSafe(res.classroom.teamName)+' · '+(res.classroom.playMode==='party'?'围桌自由接力':'课堂策问共斗')+' · 全员零淘汰高光认证</span></div>'
+        +'<div class="awardsGrid '+((awards.length===2||awards.length===4)?'cols-2':(awards.length>=3?'cols-3':''))+'">'+awards.map(a=>'<div class="awardCard'+(a.isMvp?' mvp':'')+'">'
+        +'<img src="'+spriteUrl(a.heroId)+'" alt="" onerror="this.style.visibility=\'hidden\'">'
+        +'<div class="awardBody"><div class="awardNameRow"><b>'+htmlSafe(a.name)+'</b><span class="awardBadge">'+htmlSafe(a.title)+'</span></div>'
+        +'<div class="awardStats">'+htmlSafe(a.statsText)+'</div></div></div>').join('')+'</div>';
+    }else{
+      awBox.classList.add('hidden');awBox.innerHTML='';
+    }
   }
   const nl=$('btnNextLoop');
   if(nl){
@@ -5664,6 +6207,8 @@ function bindArenaInput(){
       launchShot(ang,1);updateHUD();
     }else if(e.key==='u'||e.key==='U'){
       const a=activeAlly();if(a&&a.sp>=a.maxSp){a.ultArmed=!a.ultArmed;updateHUD();}
+    }else if(e.key==='t'||e.key==='T'){
+      if((G.relayGauge||0)>=100){ensureAudio();triggerTeamUnison();}
     }
   });
 }
@@ -5965,7 +6510,45 @@ function runSelftest(){
     ok('SD2_SEASONAL_ROUNDTRIP',decSea&&decSea.mode==='seasonal'&&decSea.affixes.length===2&&decSea.seasonId==='S2026-W53');
     ok('ENDLESS_SAVE_ISOLATION',keyForSlot('endless')===ENDLESS_RUN_KEY&&ENDLESS_RUN_KEY!==RUN_KEY&&ENDLESS_RUN_KEY!==CLASS_RUN_KEY);
 
-    // 17. 《自鸣棋 2.0》正典名录校验
+    // 17. Wave 5 电影级光效、多人自由接力、全员合击与荣誉颁奖台校验
+    ok('FX_WAVE5_HELPERS',typeof addGhost==='function'&&typeof addTether==='function'&&typeof addBurst==='function'&&typeof addFlash==='function'&&typeof fxHigh==='function');
+    ok('SFX_WAVE5_COMPLETE',typeof SFX.turnHandoff==='function'&&typeof SFX.teamUnison==='function');
+    const prevFxQ=AUDIO_PREFS.fxQuality;AUDIO_PREFS.fxQuality='eco';saveAudioPrefs();const lpFx=loadAudioPrefs();
+    ok('FX_QUALITY_PREF_ROUNDTRIP',lpFx.fxQuality==='eco'||NETWORK_DISABLED);
+    AUDIO_PREFS.fxQuality=prevFxQ;saveAudioPrefs();
+
+    const rec4=buildRecommendedClassSquad(4);
+    let recBonds=0;for(let i=0;i<rec4.length;i++)for(let j=i+1;j<rec4.length;j++){if(findDuoBond(rec4[i],rec4[j]))recBonds++;}
+    ok('CLASS_AUTO_SQUAD_BONDS',rec4.length===4&&new Set(rec4).size===4&&recBonds>=2,'bonds='+recBonds);
+
+    newRun({seed:'TEST-PARTY',sim:true,headless:true,affixes:['af_ricochet','af_powder_fest'],
+      classroom:{teamName:'围桌测试队',playMode:'party',qCount:5,maxStages:3,players:[{name:'甲',heroId:'jin'},{name:'乙',heroId:'xi'},{name:'丙',heroId:'hai'},{name:'丁',heroId:'wen'}]}});
+    ok('PARTY_MODE_NO_JUDGE',G.classroom.playMode==='party'&&G.allies.length===4&&G.allies[0].band===2);
+    ok('CLASS_SEASON_AFFIX_COOP',hasAffix('af_ricochet')&&hasAffix('af_powder_fest')&&G.pillars.length>=2&&G.props.filter(p=>p.kind==='barrel').length>=2);
+
+    G.activeShotFriendHits=1;G.activeIdx=0;G.enemies=[{uid:'pt1',def:ENEMIES.laoya,x:360,y:280,vx:0,vy:0,r:34,hp:300,maxhp:300,atk:8,cd:3,maxCd:3,shield:0,shieldMax:0,stunned:false,weakAngle:Math.PI/2}];
+    finishShot();
+    ok('RELAY_TORCH_PASS',!!(G.relayBuff&&G.relayBuff.active&&G.activeIdx===1));
+
+    G.relayGauge=100;G.phase='aim';const hpBeforeUni=G.enemies[0].hp;
+    const uniOk=triggerTeamUnison();
+    ok('TEAM_UNISON_STRIKE',uniOk&&G.unisons===1&&G.relayGauge===0&&G.enemies[0].hp<hpBeforeUni);
+
+    damageEnemy(G.enemies[0],42,{direct:true});
+    triggerFriendship(G.allies[2]);
+    ok('PLAYER_STATS_ATTRIBUTION',(G.classroom.players[1].dmg||0)>=42&&(G.classroom.players[2].assists||0)>=1);
+
+    const awards=computeMultiplayerAwards(G.classroom.players);
+    ok('MULTIPLAYER_AWARDS_PODIUM',awards.length===4&&awards.filter(a=>a.isMvp).length===1&&new Set(awards.map(a=>a.title)).size===4);
+
+    const w5Sim=G.sim,w5Head=G.headless;G.sim=false;G.headless=false;
+    const serW5=serializeRun(G);G.sim=w5Sim;G.headless=w5Head;
+    ok('WAVE5_SAVE_SERIALIZE',serW5&&serW5.classroom&&serW5.classroom.playMode==='party'&&typeof serW5.relayGauge==='number'&&typeof serW5.classroom.players[0].dmg==='number');
+
+    const ceW5=cloudEntry('classroom',{teamName:'围桌四班',score:4888,awards,players:G.classroom.players});
+    ok('CLOUD_PRIVACY_WAVE5',ceW5.score===10004888&&!('awards' in ceW5)&&!('players' in ceW5)&&!('students' in ceW5));
+
+    // 18. 《自鸣棋 2.0》正典名录校验
     ok('CANON_ZIMINGQI_NAMES',
       ENEMIES.xuan.name==='璇'&&ENEMIES.hui.name==='慧'&&ENEMIES.wan.name==='菀'&&
       ENEMIES.parrot.name==='鹦鹉教授'&&ENEMIES.ye.name==='叶王'&&
@@ -6020,9 +6603,10 @@ function wireEvents(){
     const players=CLASS_PREFS.seats.slice(0,CLASS_PREFS.count).map((s,i)=>({
       name:cleanDisplayName(s.name,'星徒'+(i+1),10),heroId:s.heroId||'jin'
     }));
-    newRun({classroom:{teamName:CLASS_PREFS.teamName,qCount:CLASS_PREFS.qCount,maxStages:CLASS_PREFS.maxStages,sceneDensity:CLASS_PREFS.sceneDensity,players}});
+    const affixes=CLASS_PREFS.useSeasonAffix?getCurrentSeason().affixIds:[];
+    newRun({affixes,classroom:{teamName:CLASS_PREFS.teamName,playMode:CLASS_PREFS.playMode,qCount:CLASS_PREFS.qCount,maxStages:CLASS_PREFS.maxStages,sceneDensity:CLASS_PREFS.sceneDensity,players}});
     showScreen('game');
-    openClassJudge();
+    if(CLASS_PREFS.playMode==='party'){updateHUD();showHandoffBanner(G.allies[0]);}else{openClassJudge();}
   };
   $('btnChallengeGo').onclick=()=>{
     const ch=decodeChallenge($('challengeInput').value);
@@ -6034,6 +6618,7 @@ function wireEvents(){
 
   // 战斗按钮
   $('btnUlt').onclick=()=>{const a=activeAlly();if(a&&a.sp>=a.maxSp&&G.phase==='aim'){a.ultArmed=!a.ultArmed;updateHUD();}};
+  const tu=$('btnTeamUnison');if(tu)tu.onclick=()=>{ensureAudio();triggerTeamUnison();};
   $('btnAutoAim').onclick=()=>{ensureAudio();if(G&&G.phase==='aim'){launchShot(findSmartAimTarget(activeAlly()),1);updateHUD();}};
   $('btnShop').onclick=()=>openShop();
   $('btnShopClose').onclick=()=>closeModal('shopModal');
@@ -6045,6 +6630,7 @@ function wireEvents(){
   const tSfx=$('audTogSfx');if(tSfx)tSfx.onclick=()=>{AUDIO_ON=!AUDIO_ON;saveAudioPrefs();updateAudioLabels();renderAudioModal();};
   const tMus=$('audTogMusic');if(tMus)tMus.onclick=()=>{MUSIC_ON=!MUSIC_ON;saveAudioPrefs();if(MUSIC_ON)startMusic(MUSIC_SCENE);else stopMusic();updateAudioLabels();renderAudioModal();};
   const tAmb=$('audTogAmb');if(tAmb)tAmb.onclick=()=>{AMB_ON=!AMB_ON;saveAudioPrefs();if(AMB_ON)startAmbience(AMB_SCENE);else stopAmbience();updateAudioLabels();renderAudioModal();};
+  const tFx=$('audTogFx');if(tFx)tFx.onclick=()=>{AUDIO_PREFS.fxQuality=AUDIO_PREFS.fxQuality==='eco'?'high':'eco';saveAudioPrefs();renderAudioModal();};
   [['volMaster','masterVol','volMasterVal'],['volMusic','musicVol','volMusicVal'],['volSfx','sfxVol','volSfxVal']].forEach(([sid,key,vid])=>{
     const sl=$(sid);if(sl)sl.oninput=()=>{AUDIO_PREFS[key]=Number(sl.value)/100;setTxt(vid,sl.value+'%');applyAudioMix();saveAudioPrefs();};
   });
