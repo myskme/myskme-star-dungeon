@@ -1,5 +1,6 @@
 App({
   globalData: {
-    lastResult: null
+    lastResult: null,
+    lastRoom: null
   }
 });

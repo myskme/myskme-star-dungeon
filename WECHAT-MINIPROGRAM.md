@@ -35,3 +35,13 @@
 1. 核心弹射层（`HEROES`、`ENEMIES`、`DUO_BONDS`、`STAGES`、`computeLaunchVector`、`predictTrajectory`、`stepPhysics`、`renderArena`）完全无 DOM 强依赖，可直接抽离为独立 ES 模块。
 2. 存档通过 `safeRead` / `safeWrite` / `safeRemove` 集中封装，可一键注入 `wx.getStorageSync` / `wx.setStorageSync`。
 3. 全套 WebP 美术总计仅 ~1.5 MB（`assets/q-20261228/`、`assets/characters-20261228/`、`assets/realms-20261228/`、`assets/relics-20261228/`），远低于微信小游戏 4 MB 首包限制。
+
+## 四、Wave 6 新增：零服务器联机房（`SD3-` / `SD3R-`）与一键体检脚本
+
+1. **深链参数透传**：`wechat-miniprogram/pages/index/index.js` 现支持 `challenge`、`room`、`report`、`mode` 四项分享参数直达对应场景，并在 `web-view` 加载失败时展示深空金纹重试面板。
+2. **智能分享优先级**：`onWebMessage` 区分房间邀请（`type: 'room'`）与结算战果，转发好友时自动优先携带最新的 `SD3-` 联机房链接或 `SD2-` 同图战书链接。
+3. **上线前一键体检**：在仓库根目录运行：
+   ```bash
+   node scripts/build-wx-package.mjs
+   ```
+   自动校验内联脚本语法、零禁符、零缺失 DOM ID、`GAME_URL` / `CLOUD_API`、`POSTER_QR` 坐标、`sw.js` 缓存与 `./v2` 排除规则、微信壳工程全部 `.json` / `.js` 及首包体积（需 `< 4.00 MB`）。

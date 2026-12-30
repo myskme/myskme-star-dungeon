@@ -25,6 +25,7 @@ MYSKME 世界观下的**拖拽弹射 × 友情连携肉鸽**旗舰重制版。�
   - **多轨氛围声音工坊 · 谷地留声机**：内置独立主控/音乐/音效/声景四总线混音（低通滤波 + 动态压限），包含 **10 首原创多轨合成曲库**（支持点击即播与动态战斗强弱层）、**4 种程序化环境声景**（暮风庭院 / 暗潮拍岸 / 灰塔深鸣 / 星渊寒风）及 6 项精选音效试音条，自动记忆音量偏好。
   - **课堂模式 / 围桌共斗（1–6 人）**：大屏静景攒题（支持全屏看景与隐藏「谷地异闻」点击探索）后一屏 `×1 / ×2 / ×3` 定倍率并投票选计谋（支持「偷看当前战场」），**每人上台爽拉一发蓄力满贯弹（`×3` 奥义直开）**，1–2 人自动补位幻影助战星徒保证连携体验。
   - **Wave 5 · 电影级光效与多人自由接力**：加色辉光特效管线（高速残影、飞行冲击风锥、羁绊星弦连线、放射星刺、首领双环魔法阵、边缘瞬闪与高光/省电档位切换）；多人「围桌自由接力」免判分双模式、赛季词缀共斗、一键黄金配队、接力火炬（+18%）、满槽「全员合击 · 凤凰齐鸣」特写与赛后 MVP 荣誉颁奖台（自测通过 80 / 失败 0）。
+  - **Wave 6 · 零服务器联机房与微信打包体检**：支持 `SD3-` 同图房间码与 `SD3R-` 战报码导入合并（同浏览器 `BroadcastChannel` 跨标签页实时同步）、`#roomModal` 同房英雄榜、微信深链（`?room=` / `?report=` / `?challenge=` / `?mode=`）与断网重试面板，附带零依赖体检脚本 `node scripts/build-wx-package.mjs`（自测通过 90 / 失败 0）。
 - **生态与跨端铺垫**
   - 保留 `10000000 + score` 云榜 v3 编码、零学生隐私上传、`SD1-` 整包备份码、`SD2-` 同图战书码、`1080×1440` 典藏竖版海报（内嵌静音区严格居中的 33×33 二维码与学院徽记水印）与 `1000×800` 5:4 微信分享卡。
   - 内置 `LEX_TABLE`（`?lex=store&wx=1` 切换为「围桌共斗」+ 微信胶囊安全区）与支持 `?challenge=` 直达同图分享的 `wechat-miniprogram/` 壳工程。
@@ -38,4 +39,4 @@ MYSKME 世界观下的**拖拽弹射 × 友情连携肉鸽**旗舰重制版。�
 
 ## 离线与兼容
 
-核心零外部脚本依赖，使用进行中存档键 `starDungeon_v3_run` / `starDungeon_v3_class_run` / `starDungeon_v3_endless_run`、`starDungeon_audio_v1`，并完整保留 `starDungeon_identity_v1`、`starDungeon_meta_v1`、`starDungeon_rankings_v1`、`starDungeon_chronicle_v1`、`starDungeon_lex_v1`、`starDungeon_classroom_prefs_v1` 与 `SD1-` 备份码兼容。
+核心零外部脚本依赖，使用进行中存档键 `starDungeon_v3_run` / `starDungeon_v3_class_run` / `starDungeon_v3_endless_run`、`starDungeon_audio_v1`、`starDungeon_rooms_v1`，并完整保留 `starDungeon_identity_v1`、`starDungeon_meta_v1`、`starDungeon_rankings_v1`、`starDungeon_chronicle_v1`、`starDungeon_lex_v1`、`starDungeon_classroom_prefs_v1` 与 `SD1-` 备份码兼容。

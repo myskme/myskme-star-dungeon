@@ -1,1 +1,7 @@
-<web-view src="{{entryUrl}}" bindmessage="onWebMessage"></web-view>
+<web-view wx:if="{{!loadError}}" src="{{entryUrl}}" bindmessage="onWebMessage" bindload="onWebLoad" binderror="onWebError"></web-view>
+<view wx:if="{{loadError}}" class="errBox">
+  <view class="errEyebrow">MYSKME · STAR DUNGEON</view>
+  <view class="errTitle">星徒地牢 · 暂未连通</view>
+  <view class="errDesc">请检查网络连接或确认已在微信公众平台配置业务域名 dungeon.myskme.com。</view>
+  <button class="retryBtn" bindtap="onRetry">重新连接</button>
+</view>

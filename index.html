@@ -694,6 +694,38 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .awardCard.mvp .awardBadge{border-color:#ffe699;background:linear-gradient(90deg,#f5c85c,#ffe69c);color:#1a1004}
 .awardStats{font-size:10.5px;color:var(--ink2);line-height:1.45;margin-top:2px}
 
+/* ── Wave 6 零服务器联机同图房（SD3- / SD3R-） ── */
+.challengeBarActions{display:flex;gap:6px;flex-shrink:0}
+@media(max-width:560px){.challengeBarActions{width:100%}.challengeBarActions .gbtn{flex:1}}
+.roomHeroCard{
+  padding:12px 14px;border-radius:13px;margin-bottom:10px;
+  background:linear-gradient(125deg,rgba(16,28,50,.95),rgba(38,28,16,.93));
+  border:1.5px solid rgba(114,208,255,.5);
+}
+.roomTopRow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.roomCodeBig{
+  display:inline-flex;align-items:center;padding:3px 11px;border-radius:999px;
+  font-family:monospace;font-size:15px;font-weight:900;letter-spacing:.12em;
+  color:#1a1004;background:linear-gradient(90deg,#f5cb62,#ffe89e);box-shadow:0 0 12px rgba(241,215,146,.35);
+}
+.roomMetaLine{font-size:11.5px;color:var(--ink2);line-height:1.55}
+.roomActRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+@media(max-width:560px){.roomActRow{grid-template-columns:1fr}}
+.roomModeRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.roomImportRow{display:flex;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.roomImportRow input{flex:1;min-width:170px;background:#070b14;border:1px solid #2b3554;border-radius:9px;padding:8px 10px;font-size:12px}
+.roomRecentRow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.overRoomBar{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:12px;margin-bottom:10px;
+  background:linear-gradient(95deg,rgba(14,26,46,.95),rgba(34,28,16,.94));
+  border:1.5px solid rgba(114,208,255,.52);
+}
+.overRoomBar b{color:#b8ebff;font-size:13px}
+.overRoomBar small{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
+.overRoomBtns{display:flex;gap:6px;flex-wrap:wrap}
+
+
 
 /* ── 16:9 希沃智慧大屏 / 桌面三栏零滚动剧场 ── */
 @media(min-width:960px) and (min-height:600px){
@@ -930,8 +962,11 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
   </div>
 
   <div class="challengeBar">
-    <input id="challengeInput" maxlength="260" placeholder="粘贴好友战书口令（SD2-...）挑战同一座星徒地牢" autocomplete="off">
-    <button class="gbtn" id="btnChallengeGo">应战同图</button>
+    <input id="challengeInput" maxlength="520" placeholder="粘贴战书(SD2-...)、联机房(SD3-...)或战报(SD3R-...)口令" autocomplete="off">
+    <div class="challengeBarActions">
+      <button class="gbtn" id="btnChallengeGo">应战同图</button>
+      <button class="gbtn primary" id="btnRoomHub">联机开房</button>
+    </div>
   </div>
 
   <div class="utilGrid">
@@ -985,6 +1020,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
     <div class="classBondBar"><div id="classBondPreview" style="font-size:12px;color:var(--ink);line-height:1.5;flex:1;min-width:180px"></div><button type="button" class="chipBtn active" id="btnClassAutoSquad">一键黄金配队</button></div>
     <div class="seatGrid" id="classSeats"></div>
 
+    <button type="button" class="gbtn" id="btnClassMakeRoom" style="width:100%;padding:11px;margin-bottom:8px">生成同图联机房码（SD3-... · 发给好友异地同图比拼）</button>
     <button class="gbtn primary" id="btnClassStart" style="width:100%;padding:14px;font-size:16px">开 始 共 同 闯 关</button>
   </div>
 </section>
@@ -995,7 +1031,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
     <div class="arenaTopBar">
       <div class="hpBlock">
         <div class="stageRow">
-          <span class="stageLabel"><b id="hudStage">第 1 关/9</b><span class="dotSep">·</span><span id="hudChapter">谷地庭院</span><span class="pill gold hidden" id="hudLoop">二周目</span></span>
+          <span class="stageLabel"><b id="hudStage">第 1 关/9</b><span class="dotSep">·</span><span id="hudChapter">谷地庭院</span><span class="pill gold hidden" id="hudLoop">二周目</span><span class="pill cyan hidden" id="hudRoom">房 #000000</span></span>
           <span class="pill gold" id="hudCoin">星币 0</span>
         </div>
         <div class="hpRow">
@@ -1105,6 +1141,13 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
       <div id="overSum" style="font-size:13px;color:var(--ink2);line-height:1.7;margin-top:6px"></div>
     </div>
     <div id="overAwards" class="awardsBox hidden"></div>
+    <div id="overRoomBar" class="overRoomBar hidden">
+      <div><b id="overRoomTitle">联机同图房</b><small id="overRoomSub">已自动计入本房英雄榜，复制战报码发给好友即可合并排名。</small></div>
+      <div class="overRoomBtns">
+        <button type="button" class="chipBtn active" id="btnCopyRoomReport">复制战报码 (SD3R-...)</button>
+        <button type="button" class="chipBtn" id="btnOpenOverRoom">查看同房英雄榜</button>
+      </div>
+    </div>
     <button class="gbtn ult armed hidden" id="btnNextLoop" style="width:100%;padding:13px;font-size:15px;margin-bottom:10px"><span>踏入二周目 · 无月轮回（保留遗物强化 · 迎战轮换头目）</span></button>
     <button class="gbtn primary" id="btnScoreNow" style="width:100%;padding:13px;font-size:15px">立即计算积分与生成战绩海报</button>
     <div id="scoreReport" class="hidden" style="margin-top:10px">
@@ -1412,6 +1455,26 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
   </div>
 </div>
 
+<!-- ══════════════ 弹层：零服务器联机同图房（SD3- / SD3R-） ══════════════ -->
+<div id="roomModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="联机同图房">
+  <div class="mbox">
+    <div class="eyebrow" style="text-align:center">CO-OP ROOM · ZERO-SERVER SYNC</div>
+    <h2>联 机 同 图 房</h2>
+    <div class="msub">生成 SD3- 房间码发给好友异地同图冲榜；完赛后复制 SD3R- 战报码粘贴回来即可合并同房排名（同浏览器多标签页自动实时同步）。</div>
+    <div id="roomHeroCard" class="roomHeroCard"></div>
+    <div class="secthead" style="margin-top:6px">粘 贴 房 间 码 / 战 报 码</div>
+    <div class="roomImportRow">
+      <input id="roomPasteInput" maxlength="600" placeholder="粘贴好友发来的 SD3- 联机房码、直达链接或 SD3R- 战报码" autocomplete="off">
+      <button type="button" class="gbtn primary" id="btnRoomImport">识别入房 / 导入战报</button>
+    </div>
+    <div id="roomStatus" style="font-size:12px;color:#8ee0a6;min-height:18px;margin-bottom:6px;text-align:center"></div>
+    <div class="roomRecentRow" id="roomRecentRow"></div>
+    <div class="secthead" style="margin-top:6px">同 房 英 雄 榜</div>
+    <div class="listBox" id="roomBoardList"></div>
+    <button type="button" class="gbtn" id="btnRoomClose" style="width:100%;margin-top:12px">收起房间大厅</button>
+  </div>
+</div>
+
 <script>
 'use strict';
 /* ══════════════ 星徒地牢 · 凤凰涅槃（弹射重制版）— 数据、常量、资源与音频 ══════════════ */
@@ -1430,6 +1493,7 @@ const RUN_KEY='starDungeon_v3_run';
 const CLASS_RUN_KEY='starDungeon_v3_class_run';
 const ENDLESS_RUN_KEY='starDungeon_v3_endless_run';
 const AUDIO_PREF_KEY='starDungeon_audio_v1';
+const ROOM_KEY='starDungeon_rooms_v1';
 const NETWORK_DISABLED=location.hash==='#selftest'||location.hash.startsWith('#qa')||location.hash.startsWith('#sim');
 const QA_RANKS=location.hash.startsWith('#qa');
 const REDUCED_MOTION=(()=>{try{return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
@@ -1551,6 +1615,14 @@ const SD_PLATFORM={
     try{
       if(window.wx&&window.wx.miniProgram&&typeof window.wx.miniProgram.postMessage==='function'){
         window.wx.miniProgram.postMessage({data:payload});return true;
+      }
+    }catch(e){}
+    return false;
+  },
+  postRoom:payload=>{
+    try{
+      if(window.wx&&window.wx.miniProgram&&typeof window.wx.miniProgram.postMessage==='function'){
+        window.wx.miniProgram.postMessage({data:Object.assign({type:'room'},payload)});return true;
       }
     }catch(e){}
     return false;
@@ -2161,7 +2233,8 @@ const SFX={
   abyssWave:()=>{[220,329.6,440,659.3].forEach((f,i)=>tone(f,0.34,'triangle',0.08,f*1.04,i*0.08));noiseHit(0.22,1100,1.8,0.045);},
   affixPulse:()=>{tone(392,0.14,'sine',0.065,587.3);tone(587.3,0.22,'triangle',0.06,784,0.06);},
   turnHandoff:()=>{tone(523.3,0.11,'sine',0.065,659.3);tone(784,0.16,'triangle',0.06,880,0.05);},
-  teamUnison:()=>{[261.6,329.6,392,523.3,659.3,784,1046.5].forEach((f,i)=>tone(f,0.42,i%2?'sine':'triangle',0.09,f*1.02,i*0.055));noiseHit(0.32,1200,1.1,0.09);}
+  teamUnison:()=>{[261.6,329.6,392,523.3,659.3,784,1046.5].forEach((f,i)=>tone(f,0.42,i%2?'sine':'triangle',0.09,f*1.02,i*0.055));noiseHit(0.32,1200,1.1,0.09);},
+  roomJoin:()=>{[440,587.3,880].forEach((f,i)=>tone(f,0.18,'triangle',0.075,f*1.03,i*0.06));}
 };
 
 /* ── 十首多轨原创合成曲库 ── */
@@ -2433,6 +2506,164 @@ function decodeChallenge(code){
   }catch(e){return null;}
 }
 
+/* ── Wave 6 零服务器联机同图房（SD3- / SD3R-）与多标签页 BroadcastChannel 同步 ── */
+const ROOM_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function makeRoomCode(seed){
+  let h=hashStr(String(seed||Date.now())+'|room'),out='';
+  for(let i=0;i<6;i++){
+    out+=ROOM_CHARS[h%ROOM_CHARS.length];
+    h=Math.floor(h/ROOM_CHARS.length)+hashStr(out+'|'+i);
+    h=h>>>0;
+  }
+  return out;
+}
+function encodeRoomPacket(cfg){
+  const c=cfg||{};
+  const seed=String(c.seed||('RM-'+Date.now().toString(36).toUpperCase())).slice(0,24);
+  const rc=String(c.roomCode||makeRoomCode(seed)).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)||'RM0001';
+  const heroes=(Array.isArray(c.heroes)?c.heroes:['jin','xi','hai']).filter(id=>HERO_MAP[id]).slice(0,6);
+  const affixes=(Array.isArray(c.affixes)?c.affixes:[]).filter(id=>SEASON_AFFIXES.some(x=>x.id===id)).slice(0,3);
+  const obj={v:3,rc,s:seed,tn:cleanDisplayName(c.name||c.teamName,'星徒同图房',14),
+    m:c.playMode==='quiz'?'quiz':'party',ms:clamp(Number(c.maxStages)||3,3,9),
+    af:affixes,hs:heroes.length?heroes:['jin','xi','hai'],h:cleanDisplayName(c.host||'房主','房主',10)};
+  const json=JSON.stringify(obj),sig=fnvHex(json+'|room3');
+  return 'SD3-'+toB64(json)+'.'+sig;
+}
+function decodeRoomPacket(raw){
+  let txt=String(raw||'').trim();
+  if(!txt)return null;
+  try{if(txt.includes('%'))txt=decodeURIComponent(txt);}catch(e){}
+  const m=txt.match(/SD3-([A-Za-z0-9\-_+/=]+)\.([a-z0-9]+)/i);
+  if(!m)return null;
+  try{
+    const json=fromB64(m[1]);
+    if(fnvHex(json+'|room3')!==m[2].toLowerCase())return null;
+    const obj=JSON.parse(json);
+    if(!obj||obj.v!==3||!obj.s||!obj.rc)return null;
+    const validH=(Array.isArray(obj.hs)?obj.hs:[]).filter(id=>HERO_MAP[id]).slice(0,6);
+    const validAf=(Array.isArray(obj.af)?obj.af:[]).filter(id=>SEASON_AFFIXES.some(x=>x.id===id)).slice(0,3);
+    const rawCode='SD3-'+m[1]+'.'+m[2].toLowerCase();
+    return {
+      roomCode:String(obj.rc).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),
+      seed:String(obj.s).slice(0,24),
+      name:cleanDisplayName(obj.tn,'星徒同图房',14),
+      playMode:obj.m==='quiz'?'quiz':'party',
+      maxStages:clamp(Number(obj.ms)||3,3,9),
+      affixes:validAf,
+      heroes:validH.length?validH:['jin','xi','hai'],
+      host:cleanDisplayName(obj.h,'房主',10),
+      rawCode
+    };
+  }catch(e){return null;}
+}
+function encodeRoomReport(res){
+  if(!res||!res.roomCode)return '';
+  const name=res.classroom?res.classroom.teamName:(res.playerName||'星徒旅人');
+  const obj={v:3,rc:String(res.roomCode).toUpperCase().slice(0,8),s:String(res.seed||'').slice(0,24),
+    n:cleanDisplayName(name,'星徒旅人',14),sc:Math.max(0,Math.round(Number(res.score)||0)),
+    st:clamp(Number(res.stage)||1,1,99),w:res.won?1:0,k:Math.max(0,Number(res.kills)||0),
+    br:Math.max(0,Number(res.breaks)||0),du:Math.max(0,Number(res.duos)||0),un:Math.max(0,Number(res.unisons)||0),
+    hs:(Array.isArray(res.heroes)?res.heroes:[]).filter(id=>HERO_MAP[id]).slice(0,3),
+    ts:Number(res.ts)||Date.now()};
+  const json=JSON.stringify(obj),sig=fnvHex(json+'|rep3');
+  return 'SD3R-'+toB64(json)+'.'+sig;
+}
+function decodeRoomReport(raw){
+  let txt=String(raw||'').trim();
+  if(!txt)return null;
+  try{if(txt.includes('%'))txt=decodeURIComponent(txt);}catch(e){}
+  const m=txt.match(/SD3R-([A-Za-z0-9\-_+/=]+)\.([a-z0-9]+)/i);
+  if(!m)return null;
+  try{
+    const json=fromB64(m[1]);
+    if(fnvHex(json+'|rep3')!==m[2].toLowerCase())return null;
+    const obj=JSON.parse(json);
+    if(!obj||obj.v!==3||!obj.rc||!obj.n)return null;
+    return {
+      roomCode:String(obj.rc).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),
+      seed:String(obj.s||'').slice(0,24),
+      name:cleanDisplayName(obj.n,'星徒旅人',14),
+      score:Math.max(0,Math.round(Number(obj.sc)||0)),
+      stage:clamp(Number(obj.st)||1,1,99),
+      won:!!obj.w,
+      kills:Math.max(0,Number(obj.k)||0),
+      breaks:Math.max(0,Number(obj.br)||0),
+      duos:Math.max(0,Number(obj.du)||0),
+      unisons:Math.max(0,Number(obj.un)||0),
+      heroes:(Array.isArray(obj.hs)?obj.hs:[]).filter(id=>HERO_MAP[id]).slice(0,3),
+      ts:Number(obj.ts)||Date.now()
+    };
+  }catch(e){return null;}
+}
+let _MEM_ROOMS={};
+function loadRooms(){
+  if(NETWORK_DISABLED)return _MEM_ROOMS;
+  const d=safeRead(ROOM_KEY,null);
+  return d&&typeof d==='object'&&!Array.isArray(d)?d:{};
+}
+function saveRooms(map){
+  const list=Object.values(map||{}).filter(r=>r&&r.roomCode&&r.packet)
+    .sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,12);
+  const out={};list.forEach(r=>{out[r.roomCode]=r;});
+  if(NETWORK_DISABLED)_MEM_ROOMS=out;
+  else safeWrite(ROOM_KEY,out);
+  return out;
+}
+function upsertRoom(packet,rawCode){
+  if(!packet||!packet.roomCode)return null;
+  const map=loadRooms();
+  const code=String(packet.roomCode).toUpperCase().slice(0,8);
+  const prev=map[code];
+  const rec={
+    roomCode:code,
+    rawCode:rawCode||packet.rawCode||encodeRoomPacket(packet),
+    packet:Object.assign({},packet,{roomCode:code}),
+    entries:prev&&Array.isArray(prev.entries)?prev.entries.slice():[],
+    updatedAt:Date.now()
+  };
+  map[code]=rec;
+  saveRooms(map);
+  return rec;
+}
+function roomEntryCompare(a,b){return (b.score||0)-(a.score||0)||(b.stage||0)-(a.stage||0)||(b.breaks||0)-(a.breaks||0)||(a.ts||0)-(b.ts||0);}
+function recordRoomEntry(roomCode,entry){
+  if(!roomCode||!entry)return {added:false,entries:[]};
+  const code=String(roomCode).toUpperCase().slice(0,8);
+  const map=loadRooms();
+  if(!map[code]){
+    map[code]={roomCode:code,rawCode:'',packet:{roomCode:code,seed:entry.seed||'',name:'联机房 #'+code,playMode:'party',maxStages:3,affixes:[],heroes:entry.heroes||['jin','xi','hai'],host:'同图旅人'},entries:[],updatedAt:Date.now()};
+  }
+  const key=e=>[e.name,e.score,e.stage,e.ts].join('|');
+  const ek=key(entry);
+  let added=false;
+  if(!map[code].entries.some(x=>key(x)===ek)){
+    map[code].entries.push(Object.assign({},entry));
+    added=true;
+  }
+  map[code].entries.sort(roomEntryCompare);
+  map[code].entries=map[code].entries.slice(0,30);
+  map[code].updatedAt=Date.now();
+  saveRooms(map);
+  return {added,entries:map[code].entries.slice()};
+}
+const ROOM_CH=(typeof BroadcastChannel==='function'&&!NETWORK_DISABLED)?(()=>{try{return new BroadcastChannel('star_dungeon_room_v1');}catch(e){return null;}})():null;
+function broadcastRoomEvent(ev){if(ROOM_CH&&ev){try{ROOM_CH.postMessage(ev);}catch(e){}}}
+if(ROOM_CH){
+  ROOM_CH.onmessage=e=>{
+    const ev=e&&e.data;if(!ev||typeof ev!=='object')return;
+    if(ev.type==='room_upsert'&&ev.packet){
+      upsertRoom(ev.packet,ev.rawCode);
+    }else if(ev.type==='room_report'&&ev.roomCode&&ev.entry){
+      recordRoomEntry(ev.roomCode,ev.entry);
+    }
+    const rm=document.getElementById('roomModal');
+    if(rm&&!rm.classList.contains('hidden')&&typeof renderRoomModal==='function'){
+      renderRoomModal(ev.roomCode||ACTIVE_ROOM_CODE);
+    }
+  };
+}
+
+
 /* ── 存档与断点续玩 ── */
 function saveKeyFor(g){return g&&g.classroom?CLASS_RUN_KEY:(g&&g.endless?ENDLESS_RUN_KEY:RUN_KEY);}
 function serializeRun(g){
@@ -2447,6 +2678,7 @@ function serializeRun(g){
     playerName:g.playerName||'星徒旅人',
     endless:!!g.endless,seasonal:!!g.seasonal,seasonId:g.seasonId||'',affixes:Array.isArray(g.affixes)?g.affixes.slice():[],
     relayGauge:Math.round(g.relayGauge||0),relayBuff:g.relayBuff?Object.assign({},g.relayBuff):null,unisons:g.unisons||0,
+    roomCode:g.roomCode||'',roomName:g.roomName||'',roomRaw:g.roomRaw||'',
     allies:g.allies.map(a=>({heroId:a.heroId,name:a.name,seat:a.seat,isPhantom:!!a.isPhantom,
       x:Math.round(a.x),y:Math.round(a.y),sp:a.sp,maxSp:a.maxSp,band:a.band||1,
       actedThisRound:!!a.actedThisRound,chainedBy:a.chainedBy||null})),
@@ -2536,6 +2768,9 @@ function newRun(opts){
     mode:classroom?'classroom':(seasonal?'seasonal':(endless?'endless':'personal')),sim:!!o.sim,headless:!!o.headless,
     seed,rng,daily:!!o.daily,contracts,loop:o.loop||0,
     endless,seasonal,seasonId:seasonal?(o.seasonId||getCurrentSeason().id):'',affixes,
+    roomCode:String(o.roomCode||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),
+    roomName:cleanDisplayName(o.roomName||'','',14),
+    roomRaw:String(o.roomRaw||'').slice(0,520),
     playerName:cleanDisplayName(o.playerName||IDENTITY.playerName,'星徒旅人',12),
     stageIdx:0,turn:1,phase:'aim',
     score:0,coin:15,hp:maxhp,maxhp,shield:startShield,phoenixLeft:1,
@@ -2604,7 +2839,7 @@ function restoreRun(saved){
     mode:saved.classroom?'classroom':'personal',sim:false,headless:false,rng,
     tactic:null,routeMod:null,flightFrames:0,activeShotDuoFired:false,
     activeShotEnemyHits:0,activeShotFriendHits:0,activeShotAllyIds:new Set(),
-    shotSummary:null,pendingCaseModal:false,endless:!!saved.endless,seasonal:!!saved.seasonal,seasonId:saved.seasonId||'',affixes:Array.isArray(saved.affixes)?saved.affixes.slice():[],relayGauge:Number(saved.relayGauge)||0,relayBuff:saved.relayBuff||null,unisons:Number(saved.unisons)||0,phase:'aim'
+    shotSummary:null,pendingCaseModal:false,endless:!!saved.endless,seasonal:!!saved.seasonal,seasonId:saved.seasonId||'',affixes:Array.isArray(saved.affixes)?saved.affixes.slice():[],relayGauge:Number(saved.relayGauge)||0,relayBuff:saved.relayBuff||null,unisons:Number(saved.unisons)||0,roomCode:saved.roomCode||'',roomName:saved.roomName||'',roomRaw:saved.roomRaw||'',phase:'aim'
   },saved);
   G.allies=saved.allies.map((a,i)=>makeAllyObj(a.heroId,a.x,a.y,{
     id:'r_'+i,name:a.name,seat:a.seat,isPhantom:a.isPhantom,sp:a.sp,band:a.band,
@@ -4014,6 +4249,7 @@ function finishRun(won,endedEarly){
   const res={
     won:!!won,endedEarly:!!endedEarly,score,stage:G.stageIdx+1,fl:G.stageIdx+1,loop:G.loop||0,
     endless:!!G.endless,seasonal:!!G.seasonal,seasonId:G.seasonId||'',affixes:Array.isArray(G.affixes)?G.affixes.slice():[],
+    roomCode:G.roomCode||'',roomName:G.roomName||'',roomRaw:G.roomRaw||'',roomReport:'',
     kills:G.kills,breaks:G.breaks,duos:G.duos,maxCombo:G.maxCombo,weakHits:G.weakHits,unisons:G.unisons||0,
     coin:G.coin,seed:G.seed,contracts:G.contracts.slice(),challenge,
     playerName:G.playerName,heroes,
@@ -4024,6 +4260,7 @@ function finishRun(won,endedEarly){
       awards:computeMultiplayerAwards(G.classroom.players)
     }:null,ts:Date.now()
   };
+  if(res.roomCode)res.roomReport=encodeRoomReport(res);
   LAST_RESULT=res;
   if(!G.sim&&!G.headless&&!NETWORK_DISABLED){
     clearRunSave(G.classroom?'classroom':(G.endless?'endless':'personal'));
@@ -4050,10 +4287,18 @@ function finishRun(won,endedEarly){
       RANKS.personal=RANKS.personal.sort(rankPersonalCompare).slice(0,30);
     }
     rankSave();
+    if(res.roomCode){
+      res.roomReport=encodeRoomReport(res);
+      const rEntry={roomCode:res.roomCode,seed:res.seed,name:res.classroom?res.classroom.teamName:(res.playerName||'星徒旅人'),
+        score:res.score,stage:res.stage,won:res.won,kills:res.kills,breaks:res.breaks,duos:res.duos,unisons:res.unisons||0,heroes:res.heroes,ts:res.ts};
+      recordRoomEntry(res.roomCode,rEntry);
+      broadcastRoomEvent({type:'room_report',roomCode:res.roomCode,entry:rEntry});
+    }
     SD_PLATFORM.postResult({
       score,won:res.won,stage:res.stage,fl:res.stage,loop:res.loop,mode:G.mode,
       breaks:res.breaks,duos:res.duos,heroes:res.heroes,challenge,
-      teamName:res.classroom?res.classroom.teamName:res.playerName
+      teamName:res.classroom?res.classroom.teamName:res.playerName,
+      roomCode:res.roomCode||'',roomReport:res.roomReport||''
     });
     if(IDENTITY.cloud)cloudSubmitRecord(G.classroom?'classroom':'personal',G.classroom?{teamName:res.classroom.teamName,score}:{name:res.playerName,score});
     if(won)SFX.victory();else SFX.defeat();
@@ -4906,7 +5151,8 @@ function renderScorePoster(res){
   const label=res.classroom?res.classroom.teamName:(res.playerName||'星徒旅人');
   const afTxt=res.seasonal&&res.affixes&&res.affixes.length?(' · '+res.seasonId+' · '+res.affixes.map(id=>{const x=SEASON_AFFIXES.find(a=>a.id===id);return x?x.name:'';}).filter(Boolean).join('+')):(res.endless?' · 无尽星渊':(res.loop>0?(' · 第 '+(res.loop+1)+' 周目'):''));
   const subUnit=res.endless?'层':'关';
-  ctx.fillStyle='#f4ecdc';ctx.font='700 28px sans-serif';ctx.fillText(label+' · 第 '+res.stage+' '+subUnit+afTxt,W/2,302);
+  const rmTxt=res.roomCode?(' · 联机房 #'+res.roomCode):'';
+  ctx.fillStyle='#f4ecdc';ctx.font='700 28px sans-serif';ctx.fillText(label+' · 第 '+res.stage+' '+subUnit+afTxt+rmTxt,W/2,302);
 
   drawRoundRectPath(ctx,140,340,W-280,150,16);
   ctx.fillStyle='rgba(24,20,14,0.84)';ctx.fill();
@@ -4971,7 +5217,7 @@ function renderWxCard(res){
   ctx.fillStyle='#d2ad56';ctx.font='700 22px sans-serif';ctx.fillText('MYSKME · 拖拽弹射 × 友情连携',W/2,126);
   ctx.fillStyle='#f1d792';ctx.font='900 60px serif';ctx.fillText('星徒地牢 · 凤凰涅槃',W/2,196);
   ctx.fillStyle='#ffd26a';ctx.font='900 96px sans-serif';ctx.fillText(String(res.score),W/2,300);
-  ctx.fillStyle='#b4bed4';ctx.font='700 26px sans-serif';ctx.fillText('第 '+res.stage+' 关 · 破防 '+res.breaks+' · 羁绊 '+res.duos,W/2,356);
+  ctx.fillStyle='#b4bed4';ctx.font='700 26px sans-serif';ctx.fillText('第 '+res.stage+' 关 · 破防 '+res.breaks+' · 羁绊 '+res.duos+(res.roomCode?(' · 房 #'+res.roomCode):''),W/2,356);
   const hids=(res.heroes&&res.heroes.length?res.heroes:['jin','xi','hai']).slice(0,3);
   hids.forEach((hid,i)=>{
     const cx=270+i*230,cy=535;
@@ -5003,6 +5249,8 @@ let DEFERRED_INSTALL=null;
 let PREVIEW_ALLY_IDX=null;
 let CODEX_HERO_FILTER='all';
 let SOLO_RUN_MODE='solo';
+let ACTIVE_ROOM_CODE='';
+let ROOM_LAUNCH_MODE='coop';
 
 function applyLex(){
   const btnC=$('btnClass');
@@ -5042,7 +5290,7 @@ function closeModal(id){
 }
 function closeAllModals(){
   ['classJudge','classTactic','boonModal','routeModal','relicModal','fateModal','shopModal',
-   'codexModal','researchModal','caseModal','audioModal','archiveModal','rankModal','chronicleModal','teacherGuide','howtoModal','installModal']
+   'codexModal','researchModal','caseModal','audioModal','roomModal','archiveModal','rankModal','chronicleModal','teacherGuide','howtoModal','installModal']
    .forEach(closeModal);
 }
 
@@ -5436,6 +5684,8 @@ function updateHUD(){
   const st=G.endless?makeEndlessStage(G.stageIdx):(STAGES[G.stageIdx]||STAGES[0]);
   setTxt('hudStage',G.endless?('第 '+(G.stageIdx+1)+' 层'):('第 '+(G.stageIdx+1)+' 关'+(G.classroom?'/'+(G.classroom.stageLimit||6):'/9')));
   setTxt('hudChapter',st.ch.split('·')[1].trim());
+  const rmEl=$('hudRoom');
+  if(rmEl){rmEl.classList.toggle('hidden',!G.roomCode);if(G.roomCode)rmEl.textContent='房 #'+G.roomCode;}
   const loopEl=$('hudLoop');
   if(loopEl){
     const showBadge=!!(G.endless||G.loop>0);
@@ -6063,6 +6313,165 @@ function renderAudioModal(){
     });
   }
 }
+
+/* ── Wave 6 零服务器联机同图房大厅与统一口令入口 ── */
+function createNewRoomFromPrefs(customOpts){
+  const o=customOpts||{};
+  const se=getCurrentSeason();
+  const seed=o.seed||('RM-'+Date.now().toString(36).toUpperCase().slice(-5)+'-'+Math.random().toString(36).slice(2,5).toUpperCase());
+  const heroes=Array.isArray(o.heroes)&&o.heroes.length?o.heroes:CLASS_PREFS.seats.slice(0,Math.max(3,CLASS_PREFS.count)).map(s=>s.heroId||'jin');
+  const affixes=Array.isArray(o.affixes)?o.affixes:(CLASS_PREFS.useSeasonAffix?se.affixIds:[]);
+  const cfg={
+    seed,
+    roomCode:o.roomCode||makeRoomCode(seed),
+    name:cleanDisplayName(o.name||CLASS_PREFS.teamName,'星徒同图房',14),
+    playMode:o.playMode||CLASS_PREFS.playMode||'party',
+    maxStages:o.maxStages||CLASS_PREFS.maxStages||3,
+    affixes,
+    heroes,
+    host:cleanDisplayName(o.host||IDENTITY.playerName,'房主',10)
+  };
+  const rawCode=encodeRoomPacket(cfg);
+  const packet=decodeRoomPacket(rawCode);
+  const rec=upsertRoom(packet,rawCode);
+  ACTIVE_ROOM_CODE=packet.roomCode;
+  broadcastRoomEvent({type:'room_upsert',packet,rawCode});
+  SD_PLATFORM.postRoom({roomCode:packet.roomCode,name:packet.name,rawCode,seed:packet.seed,playMode:packet.playMode,maxStages:packet.maxStages,affixes:packet.affixes});
+  return rec;
+}
+function renderRoomModal(code){
+  const map=loadRooms();
+  const rooms=Object.values(map).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  let cur=(code&&map[String(code).toUpperCase()])||(ACTIVE_ROOM_CODE&&map[ACTIVE_ROOM_CODE])||rooms[0]||null;
+  if(!cur){cur=createNewRoomFromPrefs();}
+  ACTIVE_ROOM_CODE=cur.roomCode;
+  const pk=cur.packet||{};
+  const afTxt=(pk.affixes&&pk.affixes.length)
+    ?pk.affixes.map(id=>{const x=SEASON_AFFIXES.find(a=>a.id===id);return x?x.name:'';}).filter(Boolean).join(' / ')
+    :'无附加词缀';
+  const heroBox=$('roomHeroCard');
+  if(heroBox){
+    const rawUrl=GAME_URL+'?room='+encodeURIComponent(cur.rawCode||encodeRoomPacket(pk));
+    heroBox.innerHTML='<div class="roomTopRow"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+      +'<span class="roomCodeBig">#'+htmlSafe(cur.roomCode)+'</span>'
+      +'<b style="color:var(--gold2);font-family:var(--serif);font-size:15px">'+htmlSafe(pk.name||'星徒同图房')+'</b></div>'
+      +'<span class="pill cyan">'+(pk.playMode==='quiz'?'课堂策问':'围桌接力')+' · '+(pk.maxStages||3)+' 关</span></div>'
+      +'<div class="roomMetaLine">固定种子 <code>'+htmlSafe(pk.seed||'-')+'</code> · 房主 '+htmlSafe(pk.host||'房主')+' · 词缀：'+htmlSafe(afTxt)+'</div>'
+      +'<div class="roomModeRow"><span style="font-size:11px;color:var(--ink2)">本机出战身份：</span>'
+      +'<button type="button" class="chipBtn'+(ROOM_LAUNCH_MODE==='coop'?' active':'')+'" data-rmode="coop">沿用多人席位</button>'
+      +'<button type="button" class="chipBtn'+(ROOM_LAUNCH_MODE==='solo'?' active':'')+'" data-rmode="solo">单人代表出战</button></div>'
+      +'<div class="roomActRow">'
+      +'<button type="button" class="gbtn" id="btnRoomCopyCode">复制房码 (SD3-)</button>'
+      +'<button type="button" class="gbtn" id="btnRoomCopyLink">复制直达链接</button>'
+      +'<button type="button" class="gbtn" id="btnRoomCreateNew">新建同图房</button></div>'
+      +'<button type="button" class="gbtn primary" id="btnRoomLaunch" style="width:100%;margin-top:9px;padding:12px;font-size:14px">立即入房 · 同图开战（#'+htmlSafe(cur.roomCode)+'）</button>';
+    heroBox.querySelectorAll('[data-rmode]').forEach(b=>{
+      b.onclick=()=>{ROOM_LAUNCH_MODE=b.dataset.rmode;renderRoomModal(cur.roomCode);};
+    });
+    const bCode=$('btnRoomCopyCode');
+    if(bCode)bCode.onclick=async()=>{
+      const msg='加入我的《星徒地牢》同图联机房 #'+cur.roomCode+'（'+pk.name+'）：'+cur.rawCode+'  入口：'+GAME_URL;
+      try{await navigator.clipboard.writeText(msg);setTxt('roomStatus','已复制 SD3- 房间口令！发给群聊或好友即可同图开战。');}
+      catch(e){setTxt('roomStatus','请手动复制口令：'+cur.rawCode);}
+      SD_PLATFORM.postRoom({roomCode:cur.roomCode,name:pk.name,rawCode:cur.rawCode,seed:pk.seed});
+    };
+    const bLink=$('btnRoomCopyLink');
+    if(bLink)bLink.onclick=async()=>{
+      try{await navigator.clipboard.writeText(rawUrl);setTxt('roomStatus','已复制直达房间链接，点开即自动入房。');}
+      catch(e){setTxt('roomStatus','请手动复制链接：'+rawUrl);}
+    };
+    const bNew=$('btnRoomCreateNew');
+    if(bNew)bNew.onclick=()=>{
+      const nr=createNewRoomFromPrefs();
+      setTxt('roomStatus','已创建新联机房 #'+nr.roomCode+'，快把房码发给好友吧！');
+      renderRoomModal(nr.roomCode);
+    };
+    const bGo=$('btnRoomLaunch');
+    if(bGo)bGo.onclick=()=>launchFromRoom(cur,ROOM_LAUNCH_MODE==='solo');
+  }
+  const rcRow=$('roomRecentRow');
+  if(rcRow){
+    const recList=Object.values(loadRooms()).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,6);
+    rcRow.innerHTML=recList.map(r=>'<button type="button" class="chipBtn'+(r.roomCode===cur.roomCode?' active':'')+'" data-rpick="'+htmlSafe(r.roomCode)+'">#'+htmlSafe(r.roomCode)+' ('+((r.entries||[]).length)+')</button>').join('');
+    rcRow.querySelectorAll('[data-rpick]').forEach(b=>{b.onclick=()=>renderRoomModal(b.dataset.rpick);});
+  }
+  const bl=$('roomBoardList');
+  if(bl){
+    const entries=Array.isArray(cur.entries)?cur.entries:[];
+    bl.innerHTML=entries.length?entries.map((e,i)=>{
+      const faces=(e.heroes||[]).slice(0,3).map(hid=>'<img src="'+faceUrl(hid)+'" alt="" onerror="this.style.display=\'none\'">').join('');
+      const badge=i===0?'<span class="tierPill master">本房冠军</span>':(e.won?'<span class="tierPill van">通关</span>':'');
+      const det='第 '+(e.stage||1)+' 关 · 破防 '+(e.breaks||0)+' · 羁绊 '+(e.duos||0)+((e.unisons||0)>0?' · 合击 '+e.unisons:'');
+      return '<div class="itemRow"><div class="rankFaces">'+faces+'</div>'
+        +'<div><b>第 '+(i+1)+' 名 · '+htmlSafe(e.name)+badge+'</b><span>'+det+'</span></div><strong>'+(e.score||0)+'</strong></div>';
+    }).join(''):'<div class="itemRow"><div><span>本房尚无战绩，开打一局或粘贴好友 SD3R- 战报码即可上榜！</span></div></div>';
+  }
+}
+function openRoomModal(code){
+  ensureAudio();
+  setTxt('roomStatus','');
+  renderRoomModal(code);
+  openModal('roomModal');
+}
+function launchFromRoom(roomObj,launchAsSolo){
+  if(!roomObj||!roomObj.packet)return;
+  ensureAudio();
+  const pk=roomObj.packet;
+  const raw=roomObj.rawCode||encodeRoomPacket(pk);
+  closeAllModals();
+  if(launchAsSolo){
+    const heroes=(pk.heroes&&pk.heroes.length>=3?pk.heroes.slice(0,3):SOLO_PICK.slice(0,3));
+    newRun({heroes,seed:pk.seed,affixes:pk.affixes||[],playerName:IDENTITY.playerName,
+      roomCode:pk.roomCode,roomName:pk.name,roomRaw:raw});
+    showScreen('game');updateHUD();
+  }else{
+    const cnt=Math.max(1,Math.min(6,CLASS_PREFS.count||3));
+    const players=Array.from({length:cnt}).map((_,i)=>{
+      const s=CLASS_PREFS.seats[i]||{name:'星徒'+(i+1),heroId:HEROES[i%HEROES.length].id};
+      const hid=s.heroId||(pk.heroes&&pk.heroes[i%pk.heroes.length])||'jin';
+      return {name:cleanDisplayName(s.name,'星徒'+(i+1),10),heroId:hid};
+    });
+    newRun({seed:pk.seed,affixes:pk.affixes||[],roomCode:pk.roomCode,roomName:pk.name,roomRaw:raw,
+      classroom:{teamName:CLASS_PREFS.teamName||pk.name,playMode:pk.playMode||'party',
+        qCount:CLASS_PREFS.qCount||5,maxStages:pk.maxStages||3,sceneDensity:CLASS_PREFS.sceneDensity||'normal',players}});
+    showScreen('game');
+    if(pk.playMode==='quiz'){openClassJudge();}else{updateHUD();if(typeof showHandoffBanner==='function')showHandoffBanner(G.allies[0]);}
+  }
+  if(SFX.roomJoin)SFX.roomJoin();
+}
+function handleUniversalCodeInput(rawText){
+  const raw=String(rawText||'').trim();
+  if(!raw){alert('请先粘贴 SD2- 战书、SD3- 联机房或 SD3R- 战报口令。');return false;}
+  const rep=decodeRoomReport(raw);
+  if(rep){
+    const res=recordRoomEntry(rep.roomCode,rep);
+    broadcastRoomEvent({type:'room_report',roomCode:rep.roomCode,entry:rep});
+    openRoomModal(rep.roomCode);
+    setTxt('roomStatus',res.added?('已导入「'+rep.name+'」战报（'+rep.score+' 分），同房英雄榜已更新！'):'该条战报已在榜中，无需重复导入。');
+    if(SFX.roomJoin)SFX.roomJoin();
+    return true;
+  }
+  const rm=decodeRoomPacket(raw);
+  if(rm){
+    const rec=upsertRoom(rm,rm.rawCode);
+    broadcastRoomEvent({type:'room_upsert',packet:rm,rawCode:rm.rawCode});
+    openRoomModal(rec.roomCode);
+    setTxt('roomStatus','已识别联机房 #'+rec.roomCode+'（'+rm.name+'），点击下方按钮即可同图开战！');
+    if(SFX.roomJoin)SFX.roomJoin();
+    return true;
+  }
+  const ch=decodeChallenge(raw);
+  if(ch){
+    SOLO_PICK=ch.heroes.slice();SOLO_CONTRACTS=ch.contracts.slice();PENDING_CHALLENGE=ch;
+    if(ch.mode)SOLO_RUN_MODE=ch.mode;
+    $('singlePicker').classList.remove('hidden');renderSoloPicker();
+    $('btnSoloStart').click();
+    return true;
+  }
+  alert('口令格式无效，请确认包含完整的 SD2-...、SD3-... 或 SD3R-... 口令。');
+  return false;
+}
+
 function openAudioModal(){
   ensureAudio();
   renderAudioModal();
@@ -6141,6 +6550,25 @@ function openOverScreen(res){
         +'<div class="awardStats">'+htmlSafe(a.statsText)+'</div></div></div>').join('')+'</div>';
     }else{
       awBox.classList.add('hidden');awBox.innerHTML='';
+    }
+  }
+  const orb=$('overRoomBar');
+  if(orb){
+    if(res.roomCode){
+      orb.classList.remove('hidden');
+      setTxt('overRoomTitle','联机房 #'+res.roomCode+(res.roomName?(' · '+res.roomName):''));
+      const repCode=res.roomReport||encodeRoomReport(res);
+      setTxt('overRoomSub','已自动计入本房英雄榜，复制 SD3R- 战报码发给好友即可合并排名。');
+      const bc=$('btnCopyRoomReport');
+      if(bc)bc.onclick=async()=>{
+        const msg='星徒地牢同图房 #'+res.roomCode+' 战报（'+res.score+' 分）：'+repCode+'  入口：'+GAME_URL;
+        try{await navigator.clipboard.writeText(msg);setTxt('scoreStatus','已复制 SD3R- 联机战报码！');}
+        catch(e){setTxt('scoreStatus','请手动复制战报码：'+repCode);}
+      };
+      const bo=$('btnOpenOverRoom');
+      if(bo)bo.onclick=()=>openRoomModal(res.roomCode);
+    }else{
+      orb.classList.add('hidden');
     }
   }
   const nl=$('btnNextLoop');
@@ -6287,7 +6715,7 @@ function runSim(runs){
 /* ── 完整自测套件（#selftest / ?selftest=1） ── */
 function runSelftest(){
   const snap={};
-  [RUN_KEY,CLASS_RUN_KEY,RANK_KEY,META_KEY,CHRONICLE_KEY,LEX_KEY].forEach(k=>{try{snap[k]=localStorage.getItem(k);}catch(e){}});
+  [RUN_KEY,CLASS_RUN_KEY,ENDLESS_RUN_KEY,RANK_KEY,META_KEY,CHRONICLE_KEY,LEX_KEY,ROOM_KEY].forEach(k=>{try{snap[k]=localStorage.getItem(k);}catch(e){}});
   const results=[];
   const ok=(name,cond,detail)=>results.push({name,pass:!!cond,detail:detail||''});
 
@@ -6548,7 +6976,42 @@ function runSelftest(){
     const ceW5=cloudEntry('classroom',{teamName:'围桌四班',score:4888,awards,players:G.classroom.players});
     ok('CLOUD_PRIVACY_WAVE5',ceW5.score===10004888&&!('awards' in ceW5)&&!('players' in ceW5)&&!('students' in ceW5));
 
-    // 18. 《自鸣棋 2.0》正典名录校验
+    // 18. Wave 6 零服务器联机房（SD3- / SD3R-）与微信小程序深链桥接校验
+    const rRaw=encodeRoomPacket({seed:'RM-TEST99',name:'云巅共斗房',playMode:'party',maxStages:6,affixes:['af_ricochet'],heroes:['jin','xi','hai','wen'],host:'瑾'});
+    const rDec=decodeRoomPacket(rRaw);
+    ok('SD3_ROOM_ROUNDTRIP',rRaw.startsWith('SD3-')&&rDec&&rDec.seed==='RM-TEST99'&&rDec.roomCode.length===6&&rDec.affixes[0]==='af_ricochet'&&rDec.heroes.length===4);
+
+    const rUrl='https://dungeon.myskme.com/?room='+encodeURIComponent(rRaw);
+    const rDecUrl=decodeRoomPacket(rUrl);
+    ok('SD3_ROOM_EXTRACT_FROM_URL',!!(rDecUrl&&rDecUrl.roomCode===rDec.roomCode&&rDecUrl.seed==='RM-TEST99'));
+
+    const repRaw=encodeRoomReport({roomCode:rDec.roomCode,seed:'RM-TEST99',playerName:'测试甲',score:3888,stage:4,won:false,kills:10,breaks:3,duos:2,unisons:1,heroes:['jin','xi','hai'],ts:1001});
+    const repDec=decodeRoomReport('战报分享 '+repRaw+' 来战！');
+    ok('SD3R_REPORT_ROUNDTRIP',repRaw.startsWith('SD3R-')&&repDec&&repDec.roomCode===rDec.roomCode&&repDec.score===3888&&repDec.unisons===1);
+
+    _MEM_ROOMS={};upsertRoom(rDec,rRaw);
+    recordRoomEntry(rDec.roomCode,{name:'低分队',score:1200,stage:2,breaks:1,ts:1});
+    recordRoomEntry(rDec.roomCode,{name:'高分队',score:4500,stage:6,breaks:4,ts:2});
+    const dupCheck=recordRoomEntry(rDec.roomCode,{name:'高分队',score:4500,stage:6,breaks:4,ts:2});
+    ok('ROOM_LEDGER_SORT_DEDUP',!dupCheck.added&&dupCheck.entries.length===2&&dupCheck.entries[0].name==='高分队');
+
+    newRun({seed:rDec.seed,roomCode:rDec.roomCode,roomName:rDec.name,roomRaw:rRaw,affixes:rDec.affixes,heroes:['jin','xi','hai'],sim:true,headless:true});
+    ok('ROOM_RUN_SEED_ISOLATION',G.roomCode===rDec.roomCode&&G.seed==='RM-TEST99'&&hasAffix('af_ricochet'));
+
+    const w6Sim=G.sim,w6Head=G.headless;G.sim=false;G.headless=false;
+    const serW6=serializeRun(G);G.sim=w6Sim;G.headless=w6Head;
+    ok('ROOM_SAVE_SERIALIZE',serW6&&serW6.roomCode===rDec.roomCode&&serW6.roomName===rDec.name&&serW6.roomRaw===rRaw);
+
+    finishRun(false,true);
+    ok('ROOM_FINISH_GENERATES_REPORT',!!(LAST_RESULT&&LAST_RESULT.roomReport&&decodeRoomReport(LAST_RESULT.roomReport).roomCode===rDec.roomCode));
+
+    ok('WX_PLATFORM_BRIDGE',typeof SD_PLATFORM.postRoom==='function'&&typeof SD_PLATFORM.postResult==='function');
+    ok('SFX_ROOM_JOIN',typeof SFX.roomJoin==='function');
+
+    const ceW6=cloudEntry('classroom',{teamName:'同图云榜队',score:5200,roomCode:rDec.roomCode,roomReport:LAST_RESULT.roomReport});
+    ok('CLOUD_PRIVACY_WAVE6',ceW6.score===10005200&&!('roomReport' in ceW6)&&!('players' in ceW6)&&!('students' in ceW6));
+
+    // 19. 《自鸣棋 2.0》正典名录校验
     ok('CANON_ZIMINGQI_NAMES',
       ENEMIES.xuan.name==='璇'&&ENEMIES.hui.name==='慧'&&ENEMIES.wan.name==='菀'&&
       ENEMIES.parrot.name==='鹦鹉教授'&&ENEMIES.ye.name==='叶王'&&
@@ -6608,13 +7071,19 @@ function wireEvents(){
     showScreen('game');
     if(CLASS_PREFS.playMode==='party'){updateHUD();showHandoffBanner(G.allies[0]);}else{openClassJudge();}
   };
-  $('btnChallengeGo').onclick=()=>{
-    const ch=decodeChallenge($('challengeInput').value);
-    if(!ch){alert('战书口令格式无效，请确认是以 SD2- 开头的完整口令。');return;}
-    SOLO_PICK=ch.heroes.slice();SOLO_CONTRACTS=ch.contracts.slice();PENDING_CHALLENGE=ch;
-    $('singlePicker').classList.remove('hidden');renderSoloPicker();
-    $('btnSoloStart').click();
+  $('btnChallengeGo').onclick=()=>handleUniversalCodeInput($('challengeInput').value);
+  const rh=$('btnRoomHub');if(rh)rh.onclick=()=>openRoomModal(ACTIVE_ROOM_CODE);
+  const mr=$('btnClassMakeRoom');if(mr)mr.onclick=()=>{
+    CLASS_PREFS.teamName=cleanDisplayName($('classTeamName').value,'星徒小队',16);saveClassPrefs();
+    const rec=createNewRoomFromPrefs();
+    openRoomModal(rec.roomCode);
+    setTxt('roomStatus','已生成同图联机房 #'+rec.roomCode+'！点击复制房码发给好友异地同图比拼。');
   };
+  const rImp=$('btnRoomImport');if(rImp)rImp.onclick=()=>{
+    const v=$('roomPasteInput').value;
+    if(handleUniversalCodeInput(v))$('roomPasteInput').value='';
+  };
+  const rCls=$('btnRoomClose');if(rCls)rCls.onclick=()=>closeModal('roomModal');
 
   // 战斗按钮
   $('btnUlt').onclick=()=>{const a=activeAlly();if(a&&a.sp>=a.maxSp&&G.phase==='aim'){a.ultArmed=!a.ultArmed;updateHUD();}};
@@ -6795,10 +7264,21 @@ function boot(){
 
   if(handleHashRoute())return;
   try{
-    const chParam=new URLSearchParams(location.search).get('challenge');
+    const qs=new URLSearchParams(location.search);
+    const chParam=qs.get('challenge');
     if(chParam){
       const ch=decodeChallenge(chParam);
-      if(ch){PENDING_CHALLENGE=ch;SOLO_PICK=ch.heroes.slice();SOLO_CONTRACTS=ch.contracts.slice();$('challengeInput').value=chParam;}
+      if(ch){PENDING_CHALLENGE=ch;SOLO_PICK=ch.heroes.slice();SOLO_CONTRACTS=ch.contracts.slice();if(ch.mode)SOLO_RUN_MODE=ch.mode;$('challengeInput').value=chParam;}
+    }
+    const rmParam=qs.get('room');
+    if(rmParam){
+      const rm=decodeRoomPacket(rmParam);
+      if(rm){upsertRoom(rm,rm.rawCode);openRoomModal(rm.roomCode);setTxt('roomStatus','已从分享链接载入联机房 #'+rm.roomCode+'！');}
+    }
+    const repParam=qs.get('report');
+    if(repParam){
+      const rep=decodeRoomReport(repParam);
+      if(rep){recordRoomEntry(rep.roomCode,rep);openRoomModal(rep.roomCode);setTxt('roomStatus','已自动导入好友战报（'+rep.score+' 分）！');}
     }
   }catch(e){}
 
