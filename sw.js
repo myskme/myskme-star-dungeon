@@ -1,4 +1,4 @@
-const CACHE='star-dungeon-shell-20261230-slingshot-v8';
+const CACHE='star-dungeon-shell-20261230-slingshot-v9';
 const SHELL=['./','./index.html','./manifest.webmanifest','./app-icon.svg',
   './icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png',
   './icons/visual-20261005/favicon-32.png','./icons/visual-20261005/favicon-64.png'];

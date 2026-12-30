@@ -121,7 +121,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 #menu{max-width:980px;margin:0 auto}
 .heroBanner{
   position:relative;border-radius:18px;overflow:hidden;border:1.5px solid var(--gold3);
-  min-height:224px;display:flex;align-items:flex-end;padding:24px 28px;
+  min-height:202px;display:flex;align-items:flex-end;padding:18px 24px;
   background:#0a1122 url('assets/realms-20261228/court.webp') center/cover no-repeat;
   box-shadow:inset 0 1px 0 rgba(241,215,146,.22),0 20px 50px rgba(0,0,0,.6);margin-bottom:10px;
 }
@@ -129,7 +129,11 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
   content:"";position:absolute;inset:0;z-index:0;
   background:linear-gradient(92deg,rgba(7,10,18,.97) 0%,rgba(8,12,22,.88) 46%,rgba(8,12,22,.34) 76%,rgba(7,10,18,.24) 100%);
 }
-.heroBanner .hbCopy{position:relative;z-index:2;max-width:468px}
+.heroBanner .hbCopy{position:relative;z-index:2;max-width:520px}
+.hbTitleRow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:2px}
+.hbVerPill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#1a1004;background:linear-gradient(90deg,#f5cb62,#ffe89e);box-shadow:0 0 12px rgba(241,215,146,.32);white-space:nowrap}
+.hbTags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.hbTags span{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;color:#d6e4ff;background:rgba(12,20,38,.78);border:1px solid rgba(241,215,146,.34);white-space:nowrap}
 .hbBrand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .hbCrest{width:54px;height:54px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(0,0,0,.8)) drop-shadow(0 0 10px rgba(210,173,86,.26))}
 .heroBanner h1{
@@ -170,13 +174,18 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .telCell strong{display:block;font-family:var(--serif);font-size:18px;font-weight:900;color:var(--gold2);letter-spacing:.04em;line-height:1.15}
 .telCell span{display:block;font-size:10px;color:var(--ink2);letter-spacing:.1em;margin-top:2px}
 
-.modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .modeCard{
-  position:relative;text-align:left;padding:18px 20px;border-radius:14px;
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:13px 16px;border-radius:14px;
   border:1.5px solid var(--gold3);background:#101728;
   box-shadow:inset 0 1px 0 var(--gold4),0 10px 24px rgba(0,0,0,.42);
-  transition:transform .16s var(--ease),border-color .16s,box-shadow .16s;overflow:hidden;min-height:142px;
+  transition:transform .16s var(--ease),border-color .16s,box-shadow .16s;overflow:hidden;min-height:128px;
 }
+.mcTop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.modeCard .pill{display:inline-flex;align-items:center;line-height:1.25;text-shadow:none;white-space:nowrap;flex-shrink:0}
+.modeCard.roomCard{border-color:rgba(128,206,245,.52)}
+.modeCard.roomCard::before{background-image:url('assets/realms-20261228/clock.webp');background-position:center 45%}
+.modeCard.roomCard:hover{border-color:#9fe2ff}
 .modeCard::before{
   content:"";position:absolute;inset:0;z-index:0;opacity:.62;background-position:right center;background-size:cover;
   transition:transform .35s var(--ease),opacity .25s;
@@ -190,13 +199,13 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .modeCard>*{position:relative;z-index:2}
 .modeCard:hover,.modeCard.active{border-color:var(--gold2);box-shadow:0 0 0 1px rgba(241,215,146,.42),0 14px 30px rgba(0,0,0,.5);transform:translateY(-2px)}
 .modeCard:hover::before{transform:scale(1.04);opacity:.78}
-.modeCard b{display:block;font-family:var(--serif);font-size:21px;color:var(--gold2);letter-spacing:.08em;margin:4px 0}
+.modeCard b{display:block;font-family:var(--serif);font-size:20px;color:var(--gold2);letter-spacing:.06em;margin:3px 0}
 .modeCard span{display:block;font-size:12px;color:var(--ink);line-height:1.58;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .modeCard em{display:inline-block;margin-top:9px;font-style:normal;font-size:11px;color:var(--amber);font-weight:700;letter-spacing:.04em}
 @media(max-width:560px){.modeGrid{grid-template-columns:1fr}.modeCard{min-height:126px;padding:15px 16px}}
 
 /* ── 无尽星渊 · 赛季词缀横幅与三模式切换 ── */
-.modeCard.endlessCard{width:100%;min-height:110px;margin-bottom:12px;padding:15px 20px;border-color:rgba(128,206,245,.46)}
+.modeCard.endlessCard{width:100%;min-height:128px;margin-bottom:0;padding:13px 16px;border-color:rgba(128,206,245,.46)}
 .modeCard.endlessCard::before{background-image:url('assets/realms-20261228/snow.webp');background-position:center 40%}
 .modeCard.endlessCard::after{background:linear-gradient(92deg,rgba(8,13,26,.95) 0%,rgba(10,18,34,.84) 55%,rgba(12,24,42,.42) 100%)}
 .modeCard.endlessCard:hover{border-color:#9fe2ff}
@@ -286,14 +295,20 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .continueCard b{display:block;color:var(--gold2);font-size:14px}
 .continueCard span{font-size:11px;color:var(--ink2);line-height:1.5}
 
-.quickRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.quickRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:720px){.quickRow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .quickBtn{
-  padding:11px 14px;border-radius:12px;border:1px solid var(--line);
-  background:linear-gradient(180deg,#141d33,#0e1424);text-align:left;font-size:12px;color:var(--ink2);line-height:1.45;
+  padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#141d33,#0e1424);text-align:left;font-size:11px;color:var(--ink2);line-height:1.42;
   box-shadow:inset 0 1px 0 var(--gold4);transition:border-color .14s,transform .14s;
 }
-.quickBtn b{display:block;color:var(--gold2);font-size:13px;margin-bottom:2px}
+.quickBtn b{display:block;color:var(--gold2);font-size:12.5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quickBtn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.quickBtn.hot{border-color:var(--gold3);background:linear-gradient(145deg,rgba(48,36,16,.94),rgba(14,20,34,.95))}
+.quickBtn.hot:hover{border-color:var(--gold2)}
+.quickBtn.cyanHot{border-color:rgba(114,208,255,.5);background:linear-gradient(145deg,rgba(14,34,54,.94),rgba(14,20,34,.95))}
+.quickBtn.cyanHot b{color:#a8e6ff}
+.quickBtn.cyanHot:hover{border-color:#9fe2ff}
 
 .challengeBar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(13,19,34,.92);border:1px solid var(--line2);margin-bottom:12px;flex-wrap:wrap}
 .challengeBar input{flex:1;min-width:160px;background:#070b14;border:1px solid #2b3554;border-radius:8px;padding:7px 10px;font-size:12px}
@@ -885,10 +900,16 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
         <img class="hbCrest" src="assets/relics-20261228/crest-academy.webp" alt="" onerror="this.style.display='none'">
         <div>
           <div class="eyebrow">MYSKME · 拖拽弹射 × 友情连携肉鸽</div>
-          <h1>星徒地牢</h1>
+          <div class="hbTitleRow"><h1>星徒地牢</h1><span class="hbVerPill">v2.6 凤凰涅槃 · 旗舰重制</span></div>
         </div>
       </div>
-      <p>凤凰涅槃重制版：指尖一拉一松，撞击破防、引爆星火、触碰同伴触发友情连携与二十二组双人羁绊奥义。</p>
+      <p>指尖一拉一松，撞击破防、引爆星火、触碰同伴触发友情连携与全员合击齐鸣。</p>
+      <div class="hbTags">
+        <span>12 星徒 · 22 羁绊</span>
+        <span>自由接力 · 全员合击</span>
+        <span>10 首曲库 · 加色光效</span>
+        <span>无尽星渊 · SD3 联机房</span>
+      </div>
     </div>
     <div class="hbCast" id="hbCast" aria-hidden="true">
       <img src="assets/q-20261228/xi.webp" alt="" onerror="this.style.display='none'">
@@ -908,28 +929,41 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
 
   <div class="modeGrid">
     <button class="modeCard soloCard" id="btnSingle">
-      <div class="eyebrow">SOLO · 3-HERO SQUAD</div>
-      <b>一个人闯</b>
-      <span>十二位正典星徒自组三人小队，贯穿三章九战、迎战七大特性头目，现场推理十宗谜卷、集齐二十二组双人羁绊并挑战无月二周目。</span>
+      <div>
+        <div class="mcTop"><div class="eyebrow">SOLO · 3-HERO SQUAD</div><span class="pill gold">12 星徒 · 7 头目</span></div>
+        <b>一个人闯</b>
+        <span class="mcDesc">自组三人小队贯穿三章九战，现场推理十宗谜卷、集齐二十二组羁绊并挑战无月二周目。</span>
+      </div>
       <em>反射与贯穿 · 星柱弹台 · 头目异能 · 二周目轮回</em>
     </button>
     <button class="modeCard classCard" id="btnClass">
-      <div class="eyebrow">CLASSROOM · TABLETOP CO-OP</div>
-      <b>课堂模式</b>
-      <span>全班答完 5–6 题一屏倍率判分，告别百步走格子——每人上台爽拉一发蓄力满贯弹！</span>
-      <em>1–6 人 · 满贯奥义直开 · 零淘汰</em>
+      <div>
+        <div class="mcTop"><div class="eyebrow">CLASSROOM · TABLETOP CO-OP</div><span class="pill cyan">NEW · 自由接力</span></div>
+        <b>课堂模式</b>
+        <span class="mcDesc">支持「课堂策问」与「围桌接力」双模式——全员接力传火、满槽触发「全员合击 · 凤凰齐鸣」与赛后荣誉颁奖台！</span>
+      </div>
+      <em>1–6 人 · 自由接力 / 课堂策问 · 全员合击 · MVP 颁奖台</em>
+    </button>
+    <button class="modeCard endlessCard" id="btnEndless">
+      <div>
+        <div class="endlessTop">
+          <div class="eyebrow">ENDLESS ABYSS · SEASON</div>
+          <span class="pill amber" id="menuSeasonBadge">赛季加载中</span>
+        </div>
+        <b>无尽星渊 · 赛季词缀榜</b>
+        <div class="affixChips" id="menuSeasonAffixes"></div>
+      </div>
+      <div class="endlessFoot" id="menuSeasonMeta">无尽冲层 · 每 3 层正典头目 · 每周一轮换新词缀</div>
+    </button>
+    <button class="modeCard roomCard" id="btnRoomCard">
+      <div>
+        <div class="mcTop"><div class="eyebrow">CO-OP ROOM · SD3 SYNC</div><span class="pill cyan">NEW · 零服务器</span></div>
+        <b>联机同图房 · 异地共斗</b>
+        <span class="mcDesc">生成 6 位房码发给好友异地同图比拼，导入 SD3R- 战报码争夺本房冠军！</span>
+      </div>
+      <em>6 位房码 · 同图种子 · 本房英雄榜 · 微信直达</em>
     </button>
   </div>
-
-  <button class="modeCard endlessCard" id="btnEndless">
-    <div class="endlessTop">
-      <div class="eyebrow">ENDLESS ABYSS · WEEKLY SEASON AFFIXES</div>
-      <span class="pill amber" id="menuSeasonBadge">赛季加载中</span>
-    </div>
-    <b>无尽星渊 · 赛季词缀榜</b>
-    <div class="affixChips" id="menuSeasonAffixes"></div>
-    <div class="endlessFoot" id="menuSeasonMeta">无尽冲层 · 每 3 层正典头目 · 每周一轮换新词缀</div>
-  </button>
 
   <div id="singlePicker" class="squadSetup hidden">
     <div class="secthead" style="margin-top:0">组 建 三 位 星 徒 小 队（12 选 3）</div>
@@ -957,8 +991,10 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
   </div>
 
   <div class="quickRow">
-    <button class="quickBtn" id="btnTeacherGuide"><b>30 秒开课指南 · 一键试演</b>零备课投屏带班，直接体验 3 人满贯弹射局</button>
-    <button class="quickBtn" id="btnChronicleTop"><b>远征编年史</b>查看历次个人与小队通关战绩与荣誉</button>
+    <button class="quickBtn hot" id="btnShowcaseAudio"><b>声音与光效工坊</b><span id="showcaseAudioState">10 首原创曲库 · 4 种声景 · 高光特效</span></button>
+    <button class="quickBtn cyanHot" id="btnQuickParty"><b>一键围桌接力试玩</b>4 人黄金配队（6 羁绊）+ 接力合击直开</button>
+    <button class="quickBtn" id="btnTeacherGuide"><b>30 秒开课指南</b>零备课投屏带班 · 3 人满贯试演</button>
+    <button class="quickBtn" id="btnChronicleTop"><b>远征编年史</b>查看历次通关战绩与荣誉</button>
   </div>
 
   <div class="challengeBar">
@@ -2334,6 +2370,8 @@ function updateAudioLabels(){
   if(a)a.textContent='音效 '+(AUDIO_ON?'开':'关');
   if(m)m.textContent='音乐 '+(MUSIC_ON?'开':'关');
   if(ma)ma.textContent=(AUDIO_ON?'音效开':'音效关')+' · '+(MUSIC_ON?'音乐开':'音乐关')+(AMB_ON?' · 声景':'');
+  const sa=document.getElementById('showcaseAudioState');
+  if(sa)sa.textContent='10 首曲库 · 4 种声景 · '+(AUDIO_PREFS.fxQuality==='eco'?'省电光效':'高光特效');
   applyAudioMix();
 }
 if(typeof document!=='undefined'&&document.addEventListener){
@@ -5255,7 +5293,7 @@ let ROOM_LAUNCH_MODE='coop';
 function applyLex(){
   const btnC=$('btnClass');
   if(btnC){
-    const b=btnC.querySelector('b'),s=btnC.querySelector('span');
+    const b=btnC.querySelector('b'),s=btnC.querySelector('.mcDesc')||btnC.querySelector('span');
     if(b)b.textContent=L('modeBtn');
     if(s)s.textContent=L('modeDesc');
   }
@@ -6660,6 +6698,15 @@ function startGameLoop(){
 }
 
 /* ── 启动 3 人课堂试演（一键 30 秒开课） ── */
+function launchQuickPartyDemo(){
+  closeAllModals();
+  const rec=buildRecommendedClassSquad(4);
+  const se=getCurrentSeason();
+  const players=rec.map((hid,i)=>({name:['星徒一','星徒二','星徒三','星徒四'][i],heroId:hid}));
+  newRun({affixes:se.affixIds,classroom:{teamName:'围桌接力队',playMode:'party',qCount:5,maxStages:3,sceneDensity:'normal',players}});
+  showScreen('game');updateHUD();
+  if(typeof showHandoffBanner==='function')showHandoffBanner(G.allies[0]);
+}
 function launchTeacherDemo(){
   closeAllModals();
   newRun({
@@ -7011,7 +7058,12 @@ function runSelftest(){
     const ceW6=cloudEntry('classroom',{teamName:'同图云榜队',score:5200,roomCode:rDec.roomCode,roomReport:LAST_RESULT.roomReport});
     ok('CLOUD_PRIVACY_WAVE6',ceW6.score===10005200&&!('roomReport' in ceW6)&&!('players' in ceW6)&&!('students' in ceW6));
 
-    // 19. 《自鸣棋 2.0》正典名录校验
+    // 19. 首页旗舰直达与一键接力试玩校验
+    ok('HOME_SHOWCASE_CARDS',!!($('btnRoomCard')&&$('btnShowcaseAudio')&&$('btnQuickParty')&&$('btnEndless')&&typeof launchQuickPartyDemo==='function'));
+    const qRec=buildRecommendedClassSquad(4);
+    ok('QUICK_PARTY_LAUNCH',qRec.length===4&&new Set(qRec).size===4&&qRec[0]==='jin');
+
+    // 20. 《自鸣棋 2.0》正典名录校验
     ok('CANON_ZIMINGQI_NAMES',
       ENEMIES.xuan.name==='璇'&&ENEMIES.hui.name==='慧'&&ENEMIES.wan.name==='菀'&&
       ENEMIES.parrot.name==='鹦鹉教授'&&ENEMIES.ye.name==='叶王'&&
@@ -7073,6 +7125,9 @@ function wireEvents(){
   };
   $('btnChallengeGo').onclick=()=>handleUniversalCodeInput($('challengeInput').value);
   const rh=$('btnRoomHub');if(rh)rh.onclick=()=>openRoomModal(ACTIVE_ROOM_CODE);
+  const rc=$('btnRoomCard');if(rc)rc.onclick=()=>openRoomModal(ACTIVE_ROOM_CODE);
+  const sa=$('btnShowcaseAudio');if(sa)sa.onclick=openAudioModal;
+  const qp=$('btnQuickParty');if(qp)qp.onclick=launchQuickPartyDemo;
   const mr=$('btnClassMakeRoom');if(mr)mr.onclick=()=>{
     CLASS_PREFS.teamName=cleanDisplayName($('classTeamName').value,'星徒小队',16);saveClassPrefs();
     const rec=createNewRoomFromPrefs();
@@ -7283,7 +7338,20 @@ function boot(){
   }catch(e){}
 
   if(!NETWORK_DISABLED&&'serviceWorker' in navigator&&location.protocol!=='file:'){
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    const hadCtrl=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+      if(reg&&typeof reg.update==='function')reg.update().catch(()=>{});
+    }).catch(()=>{});
+    if(hadCtrl){
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        try{
+          if(!sessionStorage.getItem('sd_sw_reloaded_v9')){
+            sessionStorage.setItem('sd_sw_reloaded_v9','1');
+            location.reload();
+          }
+        }catch(e){}
+      });
+    }
   }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
