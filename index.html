@@ -343,6 +343,83 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .bossHpTrail{position:absolute;left:0;top:0;bottom:0;background:rgba(241,215,146,.72);transition:width .55s ease}
 .bossHpFill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c93434,#f4894d);transition:width .18s ease}
 .bossHpNum{font-size:10px;font-weight:800;color:#ffe6b8;white-space:nowrap;flex-shrink:0}
+.bossCounter{font-size:10px;color:#f2dcb4;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.threatRow{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px;
+  font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;
+  background:rgba(168,42,52,.24);border:1px solid rgba(240,104,96,.5);color:#ffc0b8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.threatRow.safe{background:rgba(46,158,96,.18);border-color:rgba(90,224,152,.45);color:#a6f2c6}
+
+/* ── 对角线星徒奥义特写（#ultCutIn） ── */
+.ultCutIn{
+  position:absolute;inset:0;z-index:24;pointer-events:none;opacity:0;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.ultCutIn.go{animation:ultSweep 1.08s var(--ease) forwards}
+@keyframes ultSweep{
+  0%{opacity:0;transform:scale(1.06)}
+  14%{opacity:1;transform:scale(1)}
+  74%{opacity:1;transform:translateX(0)}
+  100%{opacity:0;transform:translateX(14px)}
+}
+.ultRibbon{
+  position:relative;width:112%;padding:18px 28px;display:flex;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(100deg,rgba(24,10,12,.94),rgba(110,36,18,.95) 48%,rgba(28,16,14,.94));
+  border-top:2.5px solid #ffe49c;border-bottom:2.5px solid #ffe49c;
+  box-shadow:0 0 42px rgba(255,176,72,.42),0 18px 40px rgba(0,0,0,.78);
+  clip-path:polygon(0 16%,100% 0,100% 84%,0 100%);transform:rotate(-4deg);
+}
+.ultRibbon.pierce{
+  background:linear-gradient(100deg,rgba(10,18,34,.95),rgba(20,66,98,.95) 48%,rgba(12,18,32,.95));
+  border-top-color:#9ee6ff;border-bottom-color:#9ee6ff;
+  box-shadow:0 0 42px rgba(108,201,245,.42),0 18px 40px rgba(0,0,0,.78);
+}
+.ultRibbon img{width:116px;height:116px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.82))}
+.ultCopy{min-width:0;max-width:250px}
+.ultKicker{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
+.ultTitle{font-family:var(--serif);font-size:25px;font-weight:900;color:#fff1bf;letter-spacing:.08em;text-shadow:0 3px 12px rgba(0,0,0,.85);margin:2px 0 4px}
+.ultQuote{font-size:11px;color:var(--ink);line-height:1.45;opacity:.92}
+
+/* ── 单发高光简报条（#shotRecap） ── */
+.shotRecap{
+  position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:19;pointer-events:none;opacity:0;
+  display:flex;align-items:center;gap:6px;flex-wrap:nowrap;padding:5px 12px;border-radius:999px;
+  background:rgba(10,15,28,.92);border:1.5px solid var(--gold2);color:var(--ink);
+  font-size:11px;font-weight:700;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 8px 22px rgba(0,0,0,.62);
+}
+.shotRecap.go{animation:recapPop 2.35s var(--ease) forwards}
+@keyframes recapPop{0%{opacity:0;transform:translate(-50%,10px) scale(.96)}12%{opacity:1;transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
+.recapTag{padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;background:rgba(241,215,146,.2);color:var(--gold2);border:1px solid var(--gold3)}
+.recapTag.brk{background:rgba(168,120,255,.22);color:#e4d0ff;border-color:rgba(202,162,255,.55)}
+.recapTag.duo{background:rgba(66,200,122,.2);color:#9bf2be;border-color:rgba(90,224,152,.5)}
+.recapTag.ult{background:rgba(244,137,77,.24);color:#ffd6a6;border-color:rgba(255,196,102,.55)}
+
+/* ── 谜卷三枚星灯与共鸣栏 ── */
+.clueBtnInner{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.cluePips{display:inline-flex;align-items:center;gap:3px}
+.cluePips i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(241,215,146,.32);display:inline-block}
+.cluePips i.on{background:#ffe07d;border-color:#fff5cc;box-shadow:0 0 6px rgba(255,216,102,.78)}
+.gbtn.clueReady{border-color:#ffe07d;background:linear-gradient(180deg,#3a2d13,#1f180b);color:#ffe89e;animation:ultPulse 1.4s ease-in-out infinite}
+.synergyRow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.synergyPill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(210,173,86,.15);border:1px solid var(--gold3);color:var(--gold2)}
+.relicChip.boonChip{--dot-col:#d2ad56;padding-left:6px}
+.relicChip.boonChip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot-col);box-shadow:0 0 6px var(--dot-col);flex-shrink:0}
+.dockCard{cursor:pointer;transition:border-color .14s,transform .14s}
+.dockCard:hover{border-color:var(--gold)}
+.dockCard.previewing{border-color:var(--cyan);box-shadow:0 0 12px rgba(108,201,245,.34)}
+.orderChip{font-size:9px;font-weight:800;color:var(--gold2);opacity:.85;margin-left:3px}
+.pickHead{display:flex;align-items:center;gap:7px}
+.pickSvg{width:19px;height:19px;color:var(--gold2);flex-shrink:0}
+.caseHeader{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:4px}
+.caseCrest{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.78));flex-shrink:0}
+.sceneEggBadge{
+  position:absolute;top:10px;right:10px;z-index:3;pointer-events:none;
+  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(10,15,28,.86);border:1px solid var(--gold3);color:var(--gold2);
+}
 
 .stageTip{
   position:absolute;left:50%;bottom:10px;transform:translateX(-50%);pointer-events:none;z-index:12;
@@ -360,7 +437,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 @keyframes bannerFly{0%{opacity:0;transform:scale(.92)}14%{opacity:1;transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 
 #duoBanner{
-  position:absolute;left:4%;right:4%;top:74px;z-index:22;pointer-events:none;opacity:0;
+  position:absolute;left:4%;right:4%;top:96px;z-index:22;pointer-events:none;opacity:0;
   display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;
   background:linear-gradient(100deg,rgba(12,18,34,.96),rgba(54,34,16,.95),rgba(12,18,34,.96));
   border:1.5px solid var(--gold2);box-shadow:0 12px 32px rgba(0,0,0,.64),0 0 22px rgba(241,215,146,.28);
@@ -411,7 +488,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .tacticChip{padding:7px 10px;border-radius:10px;background:rgba(36,28,15,.9);border:1px solid var(--gold3);font-size:11px;color:var(--gold2);line-height:1.4}
 
 @media(max-width:959px){
-  #metaSidePanel.mobileEmptyHidden{display:none}
+  #metaSidePanel,.orderChip{display:none}
 }
 
 /* ── 16:9 希沃智慧大屏 / 桌面三栏零滚动剧场 ── */
@@ -693,6 +770,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
           <div class="hpBar" id="hpBar"><i id="hpFill" style="width:100%"></i></div>
           <span class="hpVal"><b id="hudHp">120/120</b><span class="shieldBadge hidden" id="hudShield">盾 0</span></span>
         </div>
+        <div class="threatRow hidden" id="hudThreat"></div>
       </div>
     </div>
 
@@ -705,7 +783,8 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
     </div>
 
     <div class="panel mobileEmptyHidden" id="metaSidePanel">
-      <div class="eyebrow" style="margin-bottom:6px">携带遗物与当前计谋</div>
+      <div class="eyebrow" style="margin-bottom:6px">羁绊共鸣 · 遗物强化</div>
+      <div class="synergyRow hidden" id="hudSynergies"></div>
       <div class="tacticChip hidden" id="hudTactic"></div>
       <div class="relicStrip" id="hudRelics" style="margin-top:6px"></div>
     </div>
@@ -729,9 +808,12 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
             </div>
             <span class="bossHpNum" id="bossHpText">0/0</span>
           </div>
+          <div class="bossCounter" id="bossCounter"></div>
         </div>
       </div>
       <div id="duoBanner" role="status" aria-live="polite"></div>
+      <div id="ultCutIn" class="ultCutIn" aria-hidden="true"></div>
+      <div id="shotRecap" class="shotRecap" role="status" aria-live="polite"></div>
       <div class="stageBanner" id="stageBanner"><span></span></div>
       <div class="stageTip" id="stageTip">按住屏幕任意处向后拖拽瞄准，松手弹射！</div>
     </div>
@@ -739,7 +821,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
 
   <aside class="gRight">
     <div class="panel activeInfo" id="activePanel">
-      <div class="eyebrow">当前出手星徒</div>
+      <div class="eyebrow" id="actEyebrow">当前出手星徒</div>
       <div class="activePortrait">
         <img id="actImg" src="" alt="" onerror="this.style.visibility='hidden'">
         <div style="min-width:0">
@@ -759,7 +841,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
 
     <div class="ctrlRow">
       <button class="gbtn" id="btnShop">星币商店</button>
-      <button class="gbtn" id="btnResearch2">谜卷 0/3</button>
+      <button class="gbtn" id="btnResearch2"><span class="clueBtnInner"><span id="clueCountTxt">谜卷 0/3</span><span class="cluePips" id="cluePips"><i></i><i></i><i></i></span></span></button>
       <button class="gbtn" id="btnSound">音效 开</button>
       <button class="gbtn" id="btnMusic">音乐 开</button>
       <button class="gbtn" id="btnHow2">秘籍</button>
@@ -805,7 +887,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
     <h2 id="thinkTitle">第 1 轮 · 共 5 题</h2>
     <div class="judgeSplit">
       <div>
-        <div class="realmFrame"><canvas id="thinkCv" width="960" height="540"></canvas></div>
+        <div class="realmFrame"><span class="sceneEggBadge" id="sceneEggBadge">异闻 0/2</span><canvas id="thinkCv" width="960" height="540"></canvas></div>
         <div class="realmMeta">
           <b id="thinkSceneName">谷地庭院</b>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -904,11 +986,13 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
 <div id="codexModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="正典图鉴">
   <div class="mbox">
     <h2>正 典 图 鉴</h2>
+    <div class="msub" id="codexSummary" style="margin-bottom:8px"></div>
     <div class="tabs" id="codexTabs">
       <button class="tabBtn active" data-ctab="heroes">星徒名册</button>
       <button class="tabBtn" data-ctab="enemies">强敌与首领</button>
       <button class="tabBtn" data-ctab="bonds">双人羁绊</button>
     </div>
+    <div class="tabs hidden" id="codexFilterRow" style="margin-top:0"></div>
     <div class="listBox" id="codexList"></div>
     <button class="gbtn" id="btnCodexClose" style="width:100%;margin-top:12px">合上图鉴</button>
   </div>
@@ -931,8 +1015,13 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
 <!-- ══════════════ 弹层：黑域谜卷 · 现场三选一推理破案 ══════════════ -->
 <div id="caseModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="黑域谜卷现场推理">
   <div class="mbox">
-    <div class="eyebrow" style="text-align:center">黑 域 谜 卷 · 三 条 线 索 齐 备</div>
-    <h2 id="caseTitle">现场推理破案</h2>
+    <div class="caseHeader">
+      <img src="assets/relics-20261228/crest-blackdomain.webp" alt="" class="caseCrest" onerror="this.style.display='none'">
+      <div>
+        <div class="eyebrow">黑 域 谜 卷 · 三 条 线 索 齐 备</div>
+        <h2 id="caseTitle" style="text-align:left;margin-bottom:0">现场推理破案</h2>
+      </div>
+    </div>
     <div class="msub" id="caseSummary"></div>
     <div class="listBox" id="caseClueList" style="max-height:none;margin-bottom:10px"></div>
     <div class="secthead" style="margin-top:8px">请 推 断 背 后 的 真 相</div>
@@ -1324,19 +1413,19 @@ const ENEMIES={
   wupo:{id:'wupo',name:'雾婆婆',title:'雾灯织梦',kind:'mob',r:36,hp:114,atk:16,cd:3,shieldMax:2,color:'#a889e6',trait:'浓雾护阵展开护盾，破盾打断。'},
   biaozhun:{id:'biaozhun',name:'标准官',title:'天衡校星',kind:'mob',r:38,hp:136,atk:17,cd:3,shieldMax:3,color:'#d8b566',trait:'紧盯越界动作，击破弱点翻倍。'},
   xuan:{id:'xuan',name:'璇',title:'盛装诱导者',kind:'boss',isBoss:true,r:54,hp:330,atk:19,cd:3,shieldMax:4,color:'#a37eff',
-    sig:'瞬步紫雾',quote:'吉他我留在原位了——有些调子，换个地方才弹得响。',trait:'展开护盾时瞬步换位并布下紫雾诱导涡，破防或净潮可消解。'},
+    sig:'瞬步紫雾',counter:'破局：破防或子鱼净潮可消解紫雾诱导涡',quote:'吉他我留在原位了——有些调子，换个地方才弹得响。',trait:'展开护盾时瞬步换位并布下紫雾诱导涡，破防或净潮可消解。'},
   hui:{id:'hui',name:'慧',title:'烬火不熄',kind:'boss',isBoss:true,r:56,hp:430,atk:22,cd:3,shieldMax:5,color:'#7fa8d4',
-    sig:'烬火狂澜',quote:'我跟的是人，不是道理。',trait:'生命降至六成燃起烬火增伤环，将她狠狠壁咚撞墙可震灭烬火！'},
+    sig:'烬火狂澜',counter:'破局：将她击退撞墙（壁咚）可震灭烬火狂澜',quote:'我跟的是人，不是道理。',trait:'生命降至六成燃起烬火增伤环，将她狠狠壁咚撞墙可震灭烬火！'},
   hang:{id:'hang',name:'航',title:'狂鳞裂锁',kind:'boss',isBoss:true,r:52,hp:370,atk:23,cd:2,shieldMax:4,color:'#ff8e5c',
-    sig:'狂鳞锁链',quote:'这双眼睛的颜色，是我自己挑的。',trait:'以紫光锁链束缚最近星徒减速，同伴触碰救援或破防立即斩断锁链。'},
+    sig:'狂鳞锁链',counter:'破局：撞击被锁同伴或破防可立刻斩断狂鳞锁链',quote:'这双眼睛的颜色，是我自己挑的。',trait:'以紫光锁链束缚最近星徒减速，同伴触碰救援或破防立即斩断锁链。'},
   yin:{id:'yin',name:'音',title:'余音不散',kind:'boss',isBoss:true,r:55,hp:410,atk:21,cd:3,shieldMax:5,color:'#63c88e',
-    sig:'余音音障',quote:'琳不敢说出口的，由我来说。',trait:'正面张开余音障壁减伤，绕后折射直击弱点星印可打出双倍共鸣暴击。'},
+    sig:'余音音障',counter:'破局：绕开正面音障，直击弱点星印触发双倍共鸣',quote:'琳不敢说出口的，由我来说。',trait:'正面张开余音障壁减伤，绕后折射直击弱点星印可打出双倍共鸣暴击。'},
   wan:{id:'wan',name:'菀',title:'透明理性尺',kind:'boss',isBoss:true,r:53,hp:390,atk:21,cd:3,shieldMax:4,color:'#9ec5ff',
-    sig:'理性裁决线',quote:'一旦你尝过飞翔的滋味，便会永远仰望天空行走。',trait:'在场上划出理性尺裁决线，避开停在线上或破防使刻度失效。'},
+    sig:'理性裁决线',counter:'破局：避免停在理性刻度线上，破防可使裁决失效',quote:'一旦你尝过飞翔的滋味，便会永远仰望天空行走。',trait:'在场上划出理性尺裁决线，避开停在线上或破防使刻度失效。'},
   parrot:{id:'parrot',name:'鹦鹉教授',title:'真理回声',kind:'boss',isBoss:true,r:48,hp:330,atk:20,cd:2,shieldMax:3,color:'#66d9f2',
-    sig:'标准复诵',quote:'重复一百遍，直到真理肯点头。',trait:'复诵单打独斗的套路蓄力反击；触发任意友情技或双人羁绊即可破除复诵！'},
+    sig:'标准复诵',counter:'破局：撞击队友触发任意友情技或双人羁绊破除复诵',quote:'重复一百遍，直到真理肯点头。',trait:'复诵单打独斗的套路蓄力反击；触发任意友情技或双人羁绊即可破除复诵！'},
   ye:{id:'ye',name:'叶王',title:'赤金蛇冠',kind:'boss',isBoss:true,r:62,hp:590,atk:26,cd:3,shieldMax:6,color:'#f2c15a',
-    sig:'赤金蛇冠',quote:'最好的囚笼，让人心甘情愿地走进去。',trait:'高墙石柱护阵；濒危时蛇冠觉醒重燃战局，引爆星火桶与满贯奥义一举破晓！'}
+    sig:'赤金蛇冠',counter:'破局：跌破四成血触发蛇冠觉醒，引爆星火桶与满贯奥义破晓',quote:'最好的囚笼，让人心甘情愿地走进去。',trait:'高墙石柱护阵；濒危时蛇冠觉醒重燃战局，引爆星火桶与满贯奥义一举破晓！'}
 };
 
 /* ── 三章九关关卡配置（含回响星柱弹台布局） ── */
@@ -1662,7 +1751,10 @@ const SFX={
   stageClear:()=>{[392,523.3,659.3,784].forEach((f,i)=>tone(f,0.25,'triangle',0.08,0,i*0.09));},
   victory:()=>{[392,493.9,587.3,784,987.8].forEach((f,i)=>tone(f,0.38,'triangle',0.09,0,i*0.12));},
   defeat:()=>{[293.7,261.6,233.1,196].forEach((f,i)=>tone(f,0.36,'sine',0.08,0,i*0.16));},
-  egg:()=>{[587.3,784,1046.5].forEach((f,i)=>tone(f,0.22,'sine',0.07,0,i*0.08));}
+  egg:()=>{[587.3,784,1046.5].forEach((f,i)=>tone(f,0.22,'sine',0.07,0,i*0.08));},
+  pillarHit:n=>{const f=523.3*Math.pow(1.12,Math.min(6,n||0));tone(f,0.14,'triangle',0.085,f*1.18);tone(f*1.5,0.1,'sine',0.045,0,0.02);},
+  bossIntro:()=>{tone(146.8,0.42,'sawtooth',0.09,110);tone(220,0.36,'triangle',0.075,196,0.05);tone(440,0.3,'sine',0.06,523.3,0.12);},
+  ultCut:()=>{tone(293.7,0.22,'sawtooth',0.085,587.3);tone(587.3,0.32,'triangle',0.095,1174.7,0.06);tone(880,0.38,'sine',0.075,1318.5,0.12);}
 };
 const BGM_SCALES={
   menu:[261.6,293.7,329.6,392,440,523.3],
@@ -2183,10 +2275,10 @@ function computeLaunchVector(sx,sy,cx,cy,maxPull){
   return {ok:true,dx:Math.cos(angle)*clamped,dy:Math.sin(angle)*clamped,mag,power,angle};
 }
 function predictTrajectory(ally,angle,maxBounces){
-  if(!ally)return {pts:[],hitEnemy:null,hitPt:null,hitAng:null,hitAllies:[]};
+  if(!ally)return {pts:[],hitEnemy:null,hitPt:null,hitAng:null,hitAllies:[],hitPillars:[]};
   const pts=[{x:ally.x,y:ally.y}];
   let x=ally.x,y=ally.y,vx=Math.cos(angle),vy=Math.sin(angle);
-  let bounces=0,hitEnemy=null,hitPt=null,hitAng=null,hitAllies=[];
+  let bounces=0,hitEnemy=null,hitPt=null,hitAng=null,hitAllies=[],hitPillars=[];
   const limit=maxBounces!=null?maxBounces:((ally.hero.id==='zi'||hasBoon('prism'))?2:1);
   const seenA=new Set();
   for(let step=0;step<270;step++){
@@ -2197,7 +2289,7 @@ function predictTrajectory(ally,angle,maxBounces){
         hitEnemy=e;
         hitPt={x,y};
         hitAng=Math.atan2(y-e.y,x-e.x);
-        if(!ally.pierceNow){pts.push({x,y});return {pts,hitEnemy,hitPt,hitAng,hitAllies};}
+        if(!ally.pierceNow){pts.push({x,y});return {pts,hitEnemy,hitPt,hitAng,hitAllies,hitPillars};}
       }
     }
     for(const o of G.allies){
@@ -2212,7 +2304,7 @@ function predictTrajectory(ally,angle,maxBounces){
           const nx=(x-pl.x)/d,ny=(y-pl.y)/d;
           x=pl.x+nx*(minD+1);y=pl.y+ny*(minD+1);
           const dot=vx*nx+vy*ny;
-          if(dot<0){vx-=2*dot*nx;vy-=2*dot*ny;bouncedNow=true;}
+          if(dot<0){vx-=2*dot*nx;vy-=2*dot*ny;bouncedNow=true;hitPillars.push({x,y,pl});}
         }
       }
     }
@@ -2222,11 +2314,11 @@ function predictTrajectory(ally,angle,maxBounces){
     else if(y+ally.r>=AB){y=AB-ally.r;vy=-Math.abs(vy);bouncedNow=true;}
     if(bouncedNow){
       pts.push({x,y});bounces++;
-      if(bounces>=limit)return {pts,hitEnemy,hitPt,hitAng,hitAllies};
+      if(bounces>=limit)return {pts,hitEnemy,hitPt,hitAng,hitAllies,hitPillars};
     }
   }
   pts.push({x,y});
-  return {pts,hitEnemy,hitPt,hitAng,hitAllies};
+  return {pts,hitEnemy,hitPt,hitAng,hitAllies,hitPillars};
 }
 function findSmartAimTarget(ally){
   if(!ally||!G.enemies.length)return -Math.PI/2;
@@ -2344,7 +2436,7 @@ function damageEnemy(e,rawDmg,opts){
         G.allies.forEach(a=>{if(a.chainedBy===e.uid)a.chainedBy=null;});
         const brkBonus=Math.round((e.maxhp*0.14+24)*(hasCombo('rc2')?1.35:1));
         dmg+=brkBonus;
-        G.breaks++;G.score+=160;
+        G.breaks++;G.activeShotBreaks=(G.activeShotBreaks||0)+1;G.score+=160;
         addText(e.x,e.y-e.r-26,'破防 BREAK!','#c9a0ff',32);
         addRing(e.x,e.y,e.r*3.1,'#c28cff',9);
         addSparks(e.x,e.y,'#d8b4ff',22);
@@ -2580,7 +2672,8 @@ function applyUltOnLaunch(ally){
   ally.sp=0;ally.dmgBuff=(ally.dmgBuff||1)*1.45;
   ally.chainedBy=null;
   G.score+=150;
-  SFX.ult();
+  if(!G.sim&&!G.headless&&typeof showUltCutIn==='function')showUltCutIn(ally);
+  else SFX.ult();
   addRing(ally.x,ally.y,150,'#ffc65c',10);
   addText(ally.x,ally.y-50,ally.hero.ultName+'!','#ffe07d',32);
   if(ally.hero.ultType==='full_heal_nova'){
@@ -2664,6 +2757,8 @@ function launchShot(angle,power){
   ally.pierceNow=ally.hero.arch==='pierce';
   ally.hitIds=new Set();ally.enemyCooldown={};ally.pillarCooldown={};ally.allyHitIds=new Set();
   G.flightFrames=0;G.activeShotDuoFired=false;G.activeShotEnemyHits=0;G.activeShotFriendHits=0;
+  G.activeShotBreaks=0;G.activeShotUsedUlt=!!ally.ultArmed;G.activeShotPillarHits=0;
+  if(typeof PREVIEW_ALLY_IDX!=='undefined')PREVIEW_ALLY_IDX=null;
   G.activeShotAllyIds=new Set();
   FX.trail=[];
   if(ally.ultArmed)applyUltOnLaunch(ally);
@@ -2808,8 +2903,10 @@ function stepPhysics(dt){
             ally.vy=(ally.vy-2*dot*ny)*1.08;
             const spCap=1420;const curSp=Math.hypot(ally.vx,ally.vy);
             if(curSp>spCap){ally.vx*=spCap/curSp;ally.vy*=spCap/curSp;}
-            pl.pulse=1;ally.bounced++;
-            SFX.hitWall();addRing(pl.x,pl.y,pl.r*2.1,'#ffe07d',4);
+            pl.pulse=1;ally.bounced++;G.activeShotPillarHits=(G.activeShotPillarHits||0)+1;
+            if(SFX.pillarHit)SFX.pillarHit(G.activeShotPillarHits);else SFX.hitWall();
+            addText(pl.x,pl.y-pl.r-8,'弹柱!','#ffe07d',18);
+            addRing(pl.x,pl.y,pl.r*2.1,'#ffe07d',4);
             triggerLinPassiveSlash(ally);
           }
         }
@@ -3003,6 +3100,10 @@ function finishShot(){
     applyStopHazards(ally);
     if(!ally.ultArmed)ally.sp=Math.min(ally.maxSp,ally.sp+1);
     ally.actedThisRound=true;
+    if(!G.sim&&!G.headless&&typeof showShotRecap==='function'&&
+      (G.classroom||ally.shotDmg>=45||ally.combo>=3||G.activeShotDuoFired||(G.activeShotBreaks||0)>0||G.activeShotUsedUlt)){
+      showShotRecap(ally);
+    }
   }
   // 鹦鹉教授特性：若本发命中敌人但未触发任何友情连携，累计 1 层标准复诵
   if(G.activeShotEnemyHits>0&&G.activeShotFriendHits===0&&!G.activeShotDuoFired){
@@ -3058,6 +3159,16 @@ function finishShot(){
   proceedTurn();
 }
 
+function calcIncomingThreat(){
+  if(!G||!G.enemies)return {total:0,count:0};
+  let total=0,count=0;
+  for(const e of G.enemies){
+    if(e.hp<=0||e.stunned||e.cd>1)continue;
+    total+=Math.round(e.atk*(e.atkDebuff||1)*(e.emberAura?1.25:1)+(e.echoStack||0)*5);
+    count++;
+  }
+  return {total,count};
+}
 function resolveEnemyTurn(){
   G.phase='enemy';
   if(G.hazards&&G.hazards.length){
@@ -3616,16 +3727,35 @@ function renderArena(now){
           drawPillLabel(ctx,'弱点锁定',he.x,he.y-he.r-26,'#1a1204','#ffd25e','#fff4c4','900 11px sans-serif');
         }
       }
-      aimPred.hitAllies.forEach(o=>{
-        ctx.strokeStyle='#6cc9f5';ctx.lineWidth=3;
-        ctx.beginPath();ctx.arc(o.x,o.y,o.r+12,0,Math.PI*2);ctx.stroke();
+      (aimPred.hitPillars||[]).forEach(hp=>{
+        drawStar4(ctx,hp.x,hp.y,9,3.2,'#ffe496',t*3.2);
+        drawPillLabel(ctx,'弹柱加速',hp.pl.x,hp.pl.y-hp.pl.r-14,'#1a1204','#f6d475','#fff3cc','800 10px sans-serif');
       });
-      // 金色拉弓弦
-      const bx=act.x-Math.cos(aimAngle)*pullDist*0.55,by=act.y-Math.sin(aimAngle)*pullDist*0.55;
-      ctx.strokeStyle='rgba(255,222,130,0.88)';ctx.lineWidth=4;
-      ctx.beginPath();ctx.moveTo(act.x,act.y);ctx.lineTo(bx,by);ctx.stroke();
-      ctx.beginPath();ctx.arc(bx,by,11,0,Math.PI*2);ctx.fillStyle='#ffe07d';ctx.fill();
-      ctx.strokeStyle='#3a260a';ctx.lineWidth=2;ctx.stroke();
+      aimPred.hitAllies.forEach(o=>{
+        const bond=findDuoBond(act.heroId,o.heroId);
+        const col=bond?'#ffd25e':'#6cc9f5';
+        ctx.strokeStyle=col;ctx.lineWidth=3.4;
+        ctx.beginPath();ctx.arc(o.x,o.y,o.r+13+Math.sin(t*9)*2,0,Math.PI*2);ctx.stroke();
+        const tagTxt=bond?('羁绊：'+bond.name):('友情：'+o.hero.friendName);
+        drawPillLabel(ctx,tagTxt,o.x,o.y-o.r-20,bond?'#ffeaa8':'#a6e6ff',bond?'rgba(42,28,10,0.92)':'rgba(10,24,42,0.92)',col,'800 10px sans-serif');
+      });
+      // 双股弹性弓弦与蓄力弧环
+      const pullPower=clamp(pullDist/MAX_PULL,0,1);
+      const bowCol=pullPower>0.85?'rgba(255,134,76,0.96)':pullPower>0.55?'rgba(255,204,92,0.92)':'rgba(244,226,173,0.88)';
+      const perpX=-Math.sin(aimAngle),perpY=Math.cos(aimAngle);
+      const bx=act.x-Math.cos(aimAngle)*pullDist*0.56,by=act.y-Math.sin(aimAngle)*pullDist*0.56;
+      const lx=act.x+perpX*act.r*0.72,ly=act.y+perpY*act.r*0.72;
+      const rx=act.x-perpX*act.r*0.72,ry=act.y-perpY*act.r*0.72;
+      ctx.save();
+      ctx.strokeStyle='rgba(255,244,200,0.28)';ctx.lineWidth=6;ctx.beginPath();
+      ctx.moveTo(lx,ly);ctx.lineTo(bx,by);ctx.lineTo(rx,ry);ctx.stroke();
+      ctx.strokeStyle=bowCol;ctx.lineWidth=3.2;ctx.lineJoin='round';ctx.beginPath();
+      ctx.moveTo(lx,ly);ctx.lineTo(bx,by);ctx.lineTo(rx,ry);ctx.stroke();
+      ctx.strokeStyle=bowCol;ctx.lineWidth=3.6;ctx.lineCap='round';
+      ctx.beginPath();ctx.arc(act.x,act.y,act.r+16,-Math.PI/2,-Math.PI/2+pullPower*Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(bx,by,10.5,0,Math.PI*2);ctx.fillStyle=pullPower>0.85?'#ffae68':'#ffe28a';ctx.fill();
+      ctx.strokeStyle='#3a240a';ctx.lineWidth=2;ctx.stroke();
+      ctx.restore();
       ctx.restore();
     }
   }
@@ -3663,6 +3793,10 @@ function renderArena(now){
     ctx.strokeStyle=e.stunned?'#9aa8c4':e.cd<=1?'rgba(255,95,85,'+(0.7+0.3*Math.sin(t*12))+')':'rgba(241,215,146,0.48)';
     ctx.stroke();
 
+    if(!e.stunned&&e.cd<=1){
+      ctx.save();ctx.beginPath();ctx.arc(0,0,e.r+16+Math.sin(t*10)*4,0,Math.PI*2);
+      ctx.lineWidth=2.4;ctx.strokeStyle='rgba(255,96,86,'+(0.42+0.34*Math.abs(Math.sin(t*7))).toFixed(3)+')';ctx.stroke();ctx.restore();
+    }
     if(e.emberAura){
       ctx.beginPath();ctx.arc(0,0,e.r+14+Math.sin(t*9)*3,0,Math.PI*2);
       ctx.lineWidth=3.5;ctx.strokeStyle='rgba(255,112,56,0.88)';ctx.stroke();
@@ -3862,32 +3996,37 @@ function renderScorePoster(res){
   gr.addColorStop(0,'rgba(7,10,18,0.62)');gr.addColorStop(0.5,'rgba(11,16,30,0.85)');gr.addColorStop(1,'rgba(6,8,14,0.98)');
   ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
 
-  // 学院徽记典藏水印
-  const crest=getReadyImg(relicUrl('crest-academy'));
-  if(crest){
-    ctx.save();ctx.globalAlpha=0.14;
-    ctx.drawImage(crest,W/2-110,300,220,220);
-    ctx.restore();
-  }
+  // 晨光与学院徽记顶部典藏徽章
+  const dawn=ctx.createRadialGradient(W/2,380,40,W/2,380,460);
+  dawn.addColorStop(0,'rgba(241,215,146,0.16)');dawn.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=dawn;ctx.fillRect(0,0,W,820);
 
   ctx.strokeStyle='#d2ad56';ctx.lineWidth=4;ctx.strokeRect(36,36,W-72,H-72);
   ctx.strokeStyle='rgba(241,215,146,0.32)';ctx.lineWidth=2;ctx.strokeRect(52,52,W-104,H-104);
   drawCornerFiligree(ctx,36,36,W-72,H-72,38,'#f1d792',5);
 
+  const crest=getReadyImg(relicUrl('crest-academy'));
+  ctx.strokeStyle='rgba(210,173,86,0.52)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(140,104);ctx.lineTo(W/2-64,104);ctx.moveTo(W/2+64,104);ctx.lineTo(W-140,104);ctx.stroke();
+  if(crest){
+    ctx.save();ctx.globalAlpha=0.95;ctx.drawImage(crest,W/2-40,64,80,80);ctx.restore();
+    ctx.save();ctx.globalAlpha=0.09;ctx.drawImage(crest,W/2-120,310,240,240);ctx.restore();
+  }
+
   ctx.textAlign='center';
-  ctx.fillStyle='#d2ad56';ctx.font='700 22px sans-serif';ctx.fillText('MYSKME · 星徒地牢 · 凤凰涅槃',W/2,126);
+  ctx.fillStyle='#d2ad56';ctx.font='700 22px sans-serif';ctx.fillText('MYSKME · 星徒地牢 · 凤凰涅槃',W/2,172);
   ctx.fillStyle='#f1d792';ctx.font='900 72px serif';
-  ctx.fillText(res.won?(res.loop>0?'无 月 破 晓':'破 晓 通 关'):(res.endedEarly?'远 征 收 官':'再 燃 星 火'),W/2,226);
+  ctx.fillText(res.won?(res.loop>0?'无 月 破 晓':'破 晓 通 关'):(res.endedEarly?'远 征 收 官':'再 燃 星 火'),W/2,248);
 
   const label=res.classroom?res.classroom.teamName:(res.playerName||'星徒旅人');
   const loopTxt=res.loop>0?(' · 第 '+(res.loop+1)+' 周目'):'';
-  ctx.fillStyle='#f4ecdc';ctx.font='700 32px sans-serif';ctx.fillText(label+' · 第 '+res.stage+' 关'+loopTxt,W/2,292);
+  ctx.fillStyle='#f4ecdc';ctx.font='700 32px sans-serif';ctx.fillText(label+' · 第 '+res.stage+' 关'+loopTxt,W/2,302);
 
-  drawRoundRectPath(ctx,140,334,W-280,150,16);
-  ctx.fillStyle='rgba(24,20,14,0.82)';ctx.fill();
+  drawRoundRectPath(ctx,140,340,W-280,150,16);
+  ctx.fillStyle='rgba(24,20,14,0.84)';ctx.fill();
   ctx.strokeStyle='#d2ad56';ctx.lineWidth=2.4;ctx.stroke();
-  ctx.fillStyle='#ffd26a';ctx.font='900 84px sans-serif';ctx.fillText(String(res.score),W/2,424);
-  ctx.fillStyle='#b4bed4';ctx.font='700 22px sans-serif';ctx.fillText('远 征 总 积 分',W/2,464);
+  ctx.fillStyle='#ffd26a';ctx.font='900 84px sans-serif';ctx.fillText(String(res.score),W/2,428);
+  ctx.fillStyle='#b4bed4';ctx.font='700 22px sans-serif';ctx.fillText('远 征 总 积 分',W/2,468);
 
   const hids=(res.heroes&&res.heroes.length?res.heroes:res.classroom?res.classroom.players.map(p=>p.heroId):['jin','xi','hai']).slice(0,3);
   hids.forEach((hid,i)=>{
@@ -3912,8 +4051,12 @@ function renderScorePoster(res){
     ctx.fillStyle='#b4bed4';ctx.font='700 20px sans-serif';ctx.fillText(st[0],x+96,y+96);
   });
 
+  const mSnap=typeof loadMeta==='function'?loadMeta():{solvedCases:{},unlockedRelics:{}};
+  const scCnt=Object.keys(mSnap.solvedCases||{}).length,rlCnt=Object.keys(mSnap.unlockedRelics||{}).length;
+  ctx.fillStyle='#c4b48a';ctx.font='700 20px sans-serif';
+  ctx.fillText('谜卷档案 '+scCnt+'/10  ·  正典遗物 '+rlCnt+'/14'+(res.caseSolved?'  ·  本局已破案':''),W/2,990);
   ctx.fillStyle='#e8dfc8';ctx.font='italic 700 26px serif';
-  ctx.fillText('「'+POSTER_QUOTES[hashStr(res.seed)%POSTER_QUOTES.length]+'」',W/2,1026);
+  ctx.fillText('「'+POSTER_QUOTES[hashStr(res.seed)%POSTER_QUOTES.length]+'」',W/2,1040);
 
   drawRoundRectPath(ctx,84,1090,912,250,14);
   ctx.fillStyle='rgba(12,17,30,0.96)';ctx.fill();
@@ -3935,12 +4078,12 @@ function renderWxCard(res){
   const bg=getReadyImg(realmUrl(res.loop>0?'snow':'court'));
   if(bg){ctx.save();ctx.globalAlpha=0.36;ctx.drawImage(bg,0,0,W,H);ctx.restore();}
   const crest=getReadyImg(relicUrl('crest-academy'));
-  if(crest){ctx.save();ctx.globalAlpha=0.14;ctx.drawImage(crest,W/2-110,160,220,220);ctx.restore();}
   ctx.strokeStyle='#d2ad56';ctx.lineWidth=5;ctx.strokeRect(24,24,W-48,H-48);
   drawCornerFiligree(ctx,24,24,W-48,H-48,30,'#f1d792',4);
+  if(crest){ctx.save();ctx.globalAlpha=0.94;ctx.drawImage(crest,W/2-30,42,60,60);ctx.restore();}
   ctx.textAlign='center';
-  ctx.fillStyle='#d2ad56';ctx.font='700 24px sans-serif';ctx.fillText('MYSKME · 拖拽弹射 × 友情连携',W/2,92);
-  ctx.fillStyle='#f1d792';ctx.font='900 64px serif';ctx.fillText('星徒地牢 · 凤凰涅槃',W/2,174);
+  ctx.fillStyle='#d2ad56';ctx.font='700 22px sans-serif';ctx.fillText('MYSKME · 拖拽弹射 × 友情连携',W/2,126);
+  ctx.fillStyle='#f1d792';ctx.font='900 60px serif';ctx.fillText('星徒地牢 · 凤凰涅槃',W/2,196);
   ctx.fillStyle='#ffd26a';ctx.font='900 96px sans-serif';ctx.fillText(String(res.score),W/2,300);
   ctx.fillStyle='#b4bed4';ctx.font='700 26px sans-serif';ctx.fillText('第 '+res.stage+' 关 · 破防 '+res.breaks+' · 羁绊 '+res.duos,W/2,356);
   const hids=(res.heroes&&res.heroes.length?res.heroes:['jin','xi','hai']).slice(0,3);
@@ -3971,6 +4114,8 @@ let CLASS_PREFS={teamName:'星徒小队',count:3,qCount:5,maxStages:6,sceneDensi
   ]};
 let THINK_STATE={sceneId:'court',raf:null,hint:false,flies:[],grades:[],onDone:null};
 let DEFERRED_INSTALL=null;
+let PREVIEW_ALLY_IDX=null;
+let CODEX_HERO_FILTER='all';
 
 function applyLex(){
   const btnC=$('btnClass');
@@ -4224,8 +4369,62 @@ function showBossCutIn(bossDef,partnerHeroId,title,line,effect){
     +'<img src="'+pSrc+'" alt="'+htmlSafe(pAlt)+'" onerror="this.style.display=\'none\'"></div>'
     +'<div class="dt"><b>'+htmlSafe(title||bossDef.name)+'</b><span>'+htmlSafe(line||bossDef.quote||'')+'</span><em>'+htmlSafe(effect||bossDef.sig||'')+'</em></div>';
   el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
-  SFX.shieldBreak();
+  if(SFX.bossIntro)SFX.bossIntro();else SFX.shieldBreak();
 }
+function showUltCutIn(ally){
+  if(!G||G.sim||G.headless||!ally||!ally.hero)return;
+  const el=$('ultCutIn');if(!el)return;
+  const pierceCls=ally.hero.arch==='pierce'?' pierce':'';
+  el.innerHTML='<div class="ultRibbon'+pierceCls+'">'
+    +'<img src="'+spriteUrl(ally.heroId)+'" alt="'+htmlSafe(ally.hero.name)+'" onerror="this.style.display=\'none\'">'
+    +'<div class="ultCopy"><div class="ultKicker">星徒奥义 · '+htmlSafe(ally.hero.name)+'</div>'
+    +'<div class="ultTitle">'+htmlSafe(ally.hero.ultName)+'</div>'
+    +'<div class="ultQuote">「'+htmlSafe(ally.hero.quote)+'」</div></div></div>';
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+  if(SFX.ultCut)SFX.ultCut();else SFX.ult();
+}
+function showShotRecap(ally){
+  if(!G||G.sim||G.headless||!ally)return;
+  const el=$('shotRecap');if(!el)return;
+  const who=G.classroom&&!ally.isPhantom?ally.name:ally.hero.name;
+  const tags=[];
+  if(G.activeShotUsedUlt)tags.push('<span class="recapTag ult">奥义爆发</span>');
+  if((G.activeShotBreaks||0)>0)tags.push('<span class="recapTag brk">破防 ×'+G.activeShotBreaks+'</span>');
+  if(G.activeShotDuoFired)tags.push('<span class="recapTag duo">双人羁绊</span>');
+  el.innerHTML='<span>'+htmlSafe(who)+' · 连击 ×'+Math.max(1,ally.combo)+' · 总伤 '+Math.round(ally.shotDmg||0)+'</span>'+tags.join('');
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+}
+function pickIconSvg(kind){
+  const map={
+    '预测':'<circle cx="12" cy="12" r="8"/><path d="M12 4v4m0 8v4M4 12h4m8 0h4"/>',
+    '撞击':'<path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z"/>',
+    '破防':'<path d="M12 3 4 7v5c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-4Z"/><path d="m9 10 6 4m0-4-6 4"/>',
+    '暴击':'<path d="m12 2 2.5 7L22 12l-7.5 3L12 22l-2.5-7L2 12l7.5-3L12 2Z"/>',
+    '友情':'<circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/>',
+    '速度':'<path d="M3 12h12m-4-5 5 5-5 5M4 7h6M4 17h6"/>',
+    '保命':'<path d="M12 3s4 4 4 8a4 4 0 0 1-8 0c0-4 4-8 4-8Z"/>',
+    '续航':'<path d="M5 10h11v4a5 5 0 0 1-10 0v-4Zm11 1h2a2 2 0 0 1 0 4h-2"/>',
+    '经济':'<circle cx="12" cy="12" r="8"/><path d="M12 7v10m-3-7h6m-6 4h6"/>',
+    '奥义':'<path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8L12 3Z"/>',
+    '击退':'<path d="M4 12h16M13 5l7 7-7 7"/>',
+    '道具':'<circle cx="12" cy="13" r="6"/><path d="M12 7V4m0 0 3-1"/>',
+    normal:'<path d="M12 3 4 7v5c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-4Z"/>',
+    relic:'<path d="M12 2 4 8l8 14 8-14-8-6Z"/>',
+    clue:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h6"/>',
+    fate:'<path d="M5 19h14M12 3v3m-6 8a6 6 0 0 1 12 0v5H6v-5Z"/>',
+    boom:'<circle cx="12" cy="14" r="6"/><path d="M12 8V4m0 0 3 1"/>',
+    rich:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10m-3-6h6"/>',
+    s_tea:'<path d="M5 9h11v5a5 5 0 0 1-10 0V9Zm11 1h2a2 2 0 0 1 0 4h-2"/>',
+    s_shield:'<path d="M12 3 4 7v5c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-4Z"/>',
+    s_ult:'<path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8L12 3Z"/>',
+    s_atk:'<path d="M4 20 20 4m0 0h-6m6 0v6"/>',
+    s_maxhp:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/>',
+    s_relic:'<path d="M12 2 4 8l8 14 8-14-8-6Z"/>'
+  };
+  const body=map[kind]||'<circle cx="12" cy="12" r="6"/>';
+  return '<svg class="pickSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
+}
+const BOON_DOTS={'预测':'#6cc9f5','撞击':'#f4894d','破防':'#c9a0ff','暴击':'#ffd25e','友情':'#6ee8a2','速度':'#7ce2ff','保命':'#ff9c82','续航':'#62e496','经济':'#f1d792','奥义':'#ffbe5c','击退':'#f4a460','道具':'#ff8a65'};
 function updateHUD(){
   if(!G||G.sim||G.headless)return;
   const st=STAGES[G.stageIdx]||STAGES[0];
@@ -4244,6 +4443,22 @@ function updateHUD(){
   setTxt('hudCoin','星币 '+G.coin);
   setTxt('dockHeading',(G.classroom?G.classroom.teamName:'星徒小队')+' · '+(G.classroom?'第 '+G.classroom.round+' 轮':'回合 '+G.turn));
   setTxt('hudTurnMode',G.phase==='flying'?'弹射连携中':(G.classroom?'一发蓄力':'自由弹射'));
+
+  // 下回合敌袭威胁预警
+  const thEl=$('hudThreat');
+  if(thEl&&typeof calcIncomingThreat==='function'){
+    const th=calcIncomingThreat();
+    if(th.total>0){
+      thEl.classList.remove('hidden');
+      const safe=G.shield>=th.total;
+      thEl.classList.toggle('safe',safe);
+      thEl.textContent=safe
+        ?('下回合敌袭预估 '+th.total+'（当前护盾可全额吸收）')
+        :('预警：'+th.count+' 名强敌下回合来袭，预估 -'+th.total+'（净伤 -'+(th.total-G.shield)+'）');
+    }else{
+      thEl.classList.add('hidden');
+    }
+  }
 
   // 首领状态横条
   const bBar=$('bossBar');
@@ -4264,56 +4479,84 @@ function updateHUD(){
       const bp=clamp((boss.hp/Math.max(1,boss.maxhp))*100,0,100);
       const bFill=$('bossHpFill');if(bFill)bFill.style.width=bp+'%';
       const bTr=$('bossHpTrail');if(bTr)bTr.style.width=clamp(((boss.hpTrail==null?boss.hp:boss.hpTrail)/Math.max(1,boss.maxhp))*100,bp,100)+'%';
+      setTxt('bossCounter',boss.def.counter||boss.def.trait||'');
     }else{
       bBar.classList.add('hidden');
     }
   }
 
-  // 席位栏
+  // 席位栏（支持点击预览队友特性/友情/奥义）
   const dock=$('squadDock');
   if(dock){
+    const nextIdx=(G.activeIdx+1)%Math.max(1,G.allies.length);
     dock.innerHTML=G.allies.map((a,i)=>{
-      const act=i===G.activeIdx&&G.phase!=='over';
+      const isAct=i===G.activeIdx&&G.phase!=='over';
+      const isPrev=PREVIEW_ALLY_IDX===i&&i!==G.activeIdx;
       const ready=a.sp>=a.maxSp;
       const bCls=G.classroom&&!a.isPhantom&&a.band===3?' band3':'';
       const tag=G.classroom&&!a.isPhantom?('×'+(a.band||1)):(a.hero.arch==='pierce'?'贯穿':'反射');
       const chainTag=a.chainedBy?'<span class="chainChip">锁链</span>':'';
-      return '<div class="dockCard'+(act?' active':'')+(ready?' ultReady':'')+(a.chainedBy?' chained':'')+bCls+'">'
+      const ord=!G.classroom?(isAct?'<span class="orderChip">当前</span>':i===nextIdx?'<span class="orderChip">下位</span>':''):'';
+      return '<button type="button" data-dock-idx="'+i+'" class="dockCard'+(isAct?' active':'')+(isPrev?' previewing':'')+(ready?' ultReady':'')+(a.chainedBy?' chained':'')+bCls+'">'
         +'<span class="dockTag">'+tag+'</span>'
         +'<img src="'+spriteUrl(a.heroId)+'" alt="'+a.hero.name+'" onerror="this.style.visibility=\'hidden\'">'
-        +'<div style="min-width:0;flex:1"><b>'+htmlSafe(G.classroom&&!a.isPhantom?a.name:a.hero.name)+chainTag+'</b>'
+        +'<div style="min-width:0;flex:1"><b>'+htmlSafe(G.classroom&&!a.isPhantom?a.name:a.hero.name)+ord+chainTag+'</b>'
         +'<small>'+a.hero.friendName+'</small>'
-        +'<div class="dockSp"><i style="width:'+Math.round((a.sp/Math.max(1,a.maxSp))*100)+'%"></i></div></div></div>';
+        +'<div class="dockSp"><i style="width:'+Math.round((a.sp/Math.max(1,a.maxSp))*100)+'%"></i></div></div></button>';
     }).join('');
+    dock.querySelectorAll('[data-dock-idx]').forEach(btn=>{
+      btn.onclick=()=>{
+        const i=Number(btn.dataset.dockIdx);
+        PREVIEW_ALLY_IDX=(i===G.activeIdx||PREVIEW_ALLY_IDX===i)?null:i;
+        updateHUD();
+      };
+    });
   }
   const tac=$('hudTactic');
   if(tac){
     if(G.tactic){tac.textContent='本轮计谋：'+G.tactic.name+' — '+G.tactic.desc;tac.classList.remove('hidden');}
     else tac.classList.add('hidden');
   }
+  // 激活的双人羁绊与遗物共鸣徽章
+  const synEl=$('hudSynergies');
+  const synPills=[];
+  for(let i=0;i<G.allies.length;i++){
+    for(let j=i+1;j<G.allies.length;j++){
+      const b=findDuoBond(G.allies[i].heroId,G.allies[j].heroId);
+      if(b)synPills.push('<span class="synergyPill" title="'+htmlSafe(b.effect)+'">羁绊 · '+htmlSafe(b.name)+'</span>');
+    }
+  }
+  activeRelicCombos().forEach(rc=>synPills.push('<span class="synergyPill" title="'+htmlSafe(rc.desc)+'">共鸣 · '+htmlSafe(rc.name)+'</span>'));
+  if(synEl){synEl.innerHTML=synPills.join('');synEl.classList.toggle('hidden',!synPills.length);}
+
   const rel=$('hudRelics');
-  const hasMeta=!!(G.tactic||G.relics.length||G.boons.length);
+  const hasMeta=!!(G.tactic||G.relics.length||G.boons.length||synPills.length);
   const mp=$('metaSidePanel');if(mp)mp.classList.toggle('mobileEmptyHidden',!hasMeta);
   if(rel){
     const chips=[];
     G.relics.forEach(rid=>{
       const r=RESEARCH_RELICS.find(x=>x.id===rid);
-      if(r)chips.push('<span class="relicChip"><img src="'+relicUrl(r.icon)+'" alt="" onerror="this.style.display=\'none\'">'+r.name+'</span>');
+      if(r)chips.push('<span class="relicChip" title="'+htmlSafe(r.desc)+'"><img src="'+relicUrl(r.icon)+'" alt="" onerror="this.style.display=\'none\'">'+r.name+'</span>');
     });
     G.boons.forEach(bid=>{
       const b=SLING_BOONS.find(x=>x.id===bid);
-      if(b)chips.push('<span class="relicChip">'+b.name+'</span>');
+      if(b)chips.push('<span class="relicChip boonChip" style="--dot-col:'+(BOON_DOTS[b.tag]||'#d2ad56')+'" title="'+htmlSafe(b.desc)+'">'+b.name+'</span>');
     });
     rel.innerHTML=chips.length?chips.join(''):'<span style="font-size:11px;color:var(--ink3)">通关或拾取谜卷后展示遗物与强化</span>';
   }
+  const showIdx=(PREVIEW_ALLY_IDX!=null&&G.allies[PREVIEW_ALLY_IDX])?PREVIEW_ALLY_IDX:G.activeIdx;
+  const shown=G.allies[showIdx]||activeAlly();
   const act=activeAlly();
+  if(shown){
+    setTxt('actEyebrow',showIdx===G.activeIdx?'当前出手星徒':'星徒详情预览（点当前席位返回）');
+    const ai=$('actImg');if(ai){ai.src=spriteUrl(shown.heroId);ai.style.visibility='visible';}
+    setTxt('actName',(G.classroom&&!shown.isPhantom?shown.name+' · ':'')+shown.hero.name);
+    setTxt('actType',(shown.hero.arch==='pierce'?'贯穿型':'反射型')+' · '+shown.hero.alias+(G.classroom?' · ×'+(shown.band||1):''));
+    setTxt('actFriend','友情技：'+shown.hero.friendName);
+    setTxt('actPassive','特性：'+(shown.hero.passiveDesc||'协同出击'));
+    setTxt('actQuote','「'+shown.hero.quote+'」');
+  }
   if(act){
-    const ai=$('actImg');if(ai){ai.src=spriteUrl(act.heroId);ai.style.visibility='visible';}
-    setTxt('actName',(G.classroom&&!act.isPhantom?act.name+' · ':'')+act.hero.name);
-    setTxt('actType',(act.hero.arch==='pierce'?'贯穿型':'反射型')+' · '+act.hero.alias+(G.classroom?' · ×'+(act.band||1):''));
-    setTxt('actFriend','友情技：'+act.hero.friendName);
-    setTxt('actPassive','特性：'+(act.hero.passiveDesc||'协同出击'));
-    setTxt('actQuote','「'+act.hero.quote+'」');
     const ub=$('btnUlt');
     if(ub){
       const ready=act.sp>=act.maxSp;
@@ -4330,7 +4573,11 @@ function updateHUD(){
         :(act.ultArmed?'奥义已点燃！拉弓发射释放「'+act.hero.ultName+'」！':st.tip);
     }
   }
-  setTxt('btnResearch2','谜卷 '+G.caseClues.length+'/3');
+  const clueReady=G.caseClues.length>=3&&!G.caseSolvedThisRun;
+  setTxt('clueCountTxt',clueReady?'可破案!':('谜卷 '+G.caseClues.length+'/3'));
+  const rb=$('btnResearch2');if(rb)rb.classList.toggle('clueReady',clueReady);
+  const cp=$('cluePips');
+  if(cp){cp.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<G.caseClues.length));}
   const aa=$('btnAutoAim');if(aa)aa.disabled=G.phase!=='aim';
   setTxt('btnBack',CLASS_END_ARMED?'再点确认撤离':(G.classroom?L('leaveBtn'):'撤离'));
   updateAudioLabels();
@@ -4382,6 +4629,8 @@ function openClassJudge(onDone){
   setTxt('thinkTitle','第 '+G.classroom.round+' 轮 · 共 '+G.classroom.qCount+' 题');
   setTxt('thinkSceneName',sc.name);
   setTxt('thinkLore',sc.desc);
+  const foundN=sc.spots.filter(sp=>G.classroom.discovered&&G.classroom.discovered[sp.id]).length;
+  setTxt('sceneEggBadge','异闻 '+foundN+'/'+sc.spots.length);
   $('classJudge').classList.remove('fullscene');
   setTxt('btnSceneFull','全屏看景');
   renderGradeList();
@@ -4504,7 +4753,7 @@ function openBoonModal(next){
   const avail=shuffle(G.rng,SLING_BOONS.filter(b=>!hasBoon(b.id))).slice(0,3);
   if(!avail.length){if(next)next();return;}
   $('boonCards').innerHTML=avail.map(b=>'<button class="pickCard" data-bn="'+b.id+'">'
-    +'<span class="pill gold" style="align-self:flex-start">'+b.tag+'</span><b>'+b.name+'</b><span>'+b.desc+'</span></button>').join('');
+    +'<span class="pill gold" style="align-self:flex-start">'+b.tag+'</span><div class="pickHead">'+pickIconSvg(b.tag)+'<b>'+b.name+'</b></div><span>'+b.desc+'</span></button>').join('');
   $('boonCards').querySelectorAll('[data-bn]').forEach(btn=>{
     btn.onclick=()=>{
       const id=btn.dataset.bn;G.boons.push(id);
@@ -4535,7 +4784,7 @@ function openRelicModal(next){
 function openRouteModal(){
   const pool=shuffle(G.rng,RESEARCH_ROUTES).slice(0,3);
   $('routeCards').innerHTML=pool.map(r=>'<button class="pickCard" data-rt="'+r.id+'">'
-    +'<span class="pill cyan" style="align-self:flex-start">'+r.tag+' · 风险'+r.risk+'</span><b>'+r.name+'</b><span>'+r.desc+'</span></button>').join('');
+    +'<span class="pill cyan" style="align-self:flex-start">'+r.tag+' · 风险'+r.risk+'</span><div class="pickHead">'+pickIconSvg(r.kind)+'<b>'+r.name+'</b></div><span>'+r.desc+'</span></button>').join('');
   $('routeCards').querySelectorAll('[data-rt]').forEach(btn=>{
     btn.onclick=()=>{
       const r=RESEARCH_ROUTES.find(x=>x.id===btn.dataset.rt);
@@ -4608,7 +4857,7 @@ function openShop(){
   $('shopCards').innerHTML=SHOP_ITEMS.map(it=>{
     const bought=!!G.shopBought[it.id],poor=G.coin<it.price;
     return '<button class="pickCard" data-si="'+it.id+'"'+(bought||poor?' disabled style="opacity:.45"':'')+'>'
-      +'<b>'+it.name+' · '+it.price+' 星币</b><span>'+it.desc+'</span><em>'+(bought?'本关已购':poor?'星币不足':'点击购买')+'</em></button>';
+      +'<div class="pickHead">'+pickIconSvg(it.id)+'<b>'+it.name+' · '+it.price+' 星币</b></div><span>'+it.desc+'</span><em>'+(bought?'本关已购':poor?'星币不足':'点击购买')+'</em></button>';
   }).join('');
   $('shopCards').querySelectorAll('[data-si]').forEach(btn=>{
     btn.onclick=()=>{
@@ -4636,19 +4885,30 @@ function openShop(){
 /* ── 图鉴、黑域研究、存档、榜单与编年史 ── */
 function renderCodex(tab){
   document.querySelectorAll('#codexTabs .tabBtn').forEach(b=>b.classList.toggle('active',b.dataset.ctab===tab));
+  setTxt('codexSummary',HEROES.length+' 位正典星徒 · '+Object.keys(ENEMIES).length+' 位强敌与首领 · '+DUO_BONDS.length+' 组双人羁绊');
+  const fRow=$('codexFilterRow');
   const box=$('codexList');
   if(tab==='heroes'){
-    box.innerHTML=HEROES.map(h=>'<div class="itemRow"><img src="'+spriteUrl(h.id)+'" alt="" onerror="this.style.display=\'none\'">'
+    if(fRow){
+      fRow.classList.remove('hidden');
+      const opts=[{k:'all',t:'全部 ('+HEROES.length+')'},{k:'bounce',t:'反射型'},{k:'pierce',t:'贯穿型'}];
+      fRow.innerHTML=opts.map(o=>'<button class="tabBtn'+(CODEX_HERO_FILTER===o.k?' active':'')+'" data-hf="'+o.k+'">'+o.t+'</button>').join('');
+      fRow.querySelectorAll('[data-hf]').forEach(btn=>{btn.onclick=()=>{CODEX_HERO_FILTER=btn.dataset.hf;renderCodex('heroes');};});
+    }
+    const list=CODEX_HERO_FILTER==='all'?HEROES:HEROES.filter(h=>h.arch===CODEX_HERO_FILTER);
+    box.innerHTML=list.map(h=>'<div class="itemRow"><img src="'+spriteUrl(h.id)+'" alt="" onerror="this.style.display=\'none\'">'
       +'<div><b>'+h.name+' · '+h.species+'（'+h.gender+'）</b>'
       +'<span>'+(h.arch==='pierce'?'贯穿型':'反射型')+' · '+h.team+' · 特性：'+h.passiveDesc+'</span>'
       +'<span>友情技「'+h.friendName+'」：'+h.friendDesc+'</span>'
       +'<span>奥义「'+h.ultName+'」：'+h.ultDesc+'</span></div></div>').join('');
   }else if(tab==='enemies'){
+    if(fRow)fRow.classList.add('hidden');
     box.innerHTML=Object.values(ENEMIES).map(e=>'<div class="itemRow"><img src="'+spriteUrl(e.id)+'" alt="" onerror="this.style.display=\'none\'">'
       +'<div><b>'+e.name+' · '+e.title+(e.isBoss?'<span class="bossSigTag">头目异能：'+htmlSafe(e.sig||'首领')+'</span>':'')+'</b>'
       +'<span>血量基准 '+e.hp+' · 攻击 '+e.atk+' · 护盾层数 '+e.shieldMax+' · '+e.trait+'</span>'
       +(e.quote?'<span style="color:#d6c49a">「'+htmlSafe(e.quote)+'」</span>':'')+'</div></div>').join('');
   }else{
+    if(fRow)fRow.classList.add('hidden');
     box.innerHTML=DUO_BONDS.map(b=>'<div class="itemRow"><div class="bondAvatars">'
       +'<img src="'+faceUrl(b.pair[0])+'" alt="" onerror="this.style.display=\'none\'">'
       +'<img src="'+faceUrl(b.pair[1])+'" alt="" onerror="this.style.display=\'none\'"></div>'
@@ -5045,7 +5305,28 @@ function runSelftest(){
     G.sim=oldSim;G.headless=oldHead;
     ok('SAVE_SERIALIZE',ser&&ser.v===3&&ser.allies.length>=3);
 
-    // 15. 《自鸣棋 2.0》正典名录校验
+    // 15. Wave 3 剧场演出、战术预测与威胁预警校验
+    const bosses7=Object.values(ENEMIES).filter(e=>e.isBoss);
+    ok('BOSS_COUNTER_TIPS',bosses7.length===7&&bosses7.every(e=>e.sig&&e.quote&&e.trait&&e.counter));
+    ok('SFX_WAVE3_COMPLETE',typeof SFX.pillarHit==='function'&&typeof SFX.bossIntro==='function'&&typeof SFX.ultCut==='function');
+    newRun({heroes:['jin','xi','rui'],seed:'TEST-W3',sim:true,headless:true});
+    spawnStage(3);
+    const bHero=G.allies[0];bHero.x=360;bHero.y=640;bHero.pierceNow=false;
+    const prW3=predictTrajectory(bHero,-Math.PI/2,1);
+    ok('PREDICT_PILLAR_HIT',Array.isArray(prW3.hitPillars)&&prW3.hitPillars.length>=1);
+    G.enemies=[
+      {uid:'t1',def:ENEMIES.hui,hp:200,maxhp:200,atk:20,atkDebuff:1,emberAura:true,echoStack:0,cd:1,stunned:false},
+      {uid:'t2',def:ENEMIES.parrot,hp:200,maxhp:200,atk:15,atkDebuff:1,emberAura:false,echoStack:2,cd:1,stunned:false},
+      {uid:'t3',def:ENEMIES.laoya,hp:100,maxhp:100,atk:99,atkDebuff:1,emberAura:false,echoStack:0,cd:1,stunned:true},
+      {uid:'t4',def:ENEMIES.laoya,hp:100,maxhp:100,atk:99,atkDebuff:1,emberAura:false,echoStack:0,cd:2,stunned:false}
+    ];
+    const th=calcIncomingThreat();
+    ok('THREAT_CALC_ACCURATE',th.count===2&&th.total===50,'got='+JSON.stringify(th));
+    showUltCutIn(bHero);showShotRecap(bHero);
+    ok('ULT_CUTIN_RECAP_HOOKS',typeof showUltCutIn==='function'&&typeof showShotRecap==='function');
+    ok('CASE_MODAL_READY',typeof openCaseModal==='function'&&MYSTERY_CASES.every(c=>c.answer&&c.hint));
+
+    // 16. 《自鸣棋 2.0》正典名录校验
     ok('CANON_ZIMINGQI_NAMES',
       ENEMIES.xuan.name==='璇'&&ENEMIES.hui.name==='慧'&&ENEMIES.wan.name==='菀'&&
       ENEMIES.parrot.name==='鹦鹉教授'&&ENEMIES.ye.name==='叶王'&&
@@ -5107,7 +5388,7 @@ function wireEvents(){
   $('btnAutoAim').onclick=()=>{ensureAudio();if(G&&G.phase==='aim'){launchShot(findSmartAimTarget(activeAlly()),1);updateHUD();}};
   $('btnShop').onclick=()=>openShop();
   $('btnShopClose').onclick=()=>closeModal('shopModal');
-  $('btnResearch2').onclick=()=>{renderResearch('cases');openModal('researchModal');};
+  $('btnResearch2').onclick=()=>{if(G&&G.caseClues.length>=3&&!G.caseSolvedThisRun){openCaseModal();return;}renderResearch('cases');openModal('researchModal');};
   $('btnSound').onclick=()=>{AUDIO_ON=!AUDIO_ON;updateAudioLabels();};
   $('btnMusic').onclick=()=>{MUSIC_ON=!MUSIC_ON;if(MUSIC_ON)startMusic(MUSIC_SCENE);else stopMusic();updateAudioLabels();};
   $('btnMenuAudio').onclick=()=>{if(AUDIO_ON&&MUSIC_ON){MUSIC_ON=false;stopMusic();}else if(AUDIO_ON){AUDIO_ON=false;}else{AUDIO_ON=true;MUSIC_ON=true;startMusic('menu');}updateAudioLabels();};
@@ -5154,6 +5435,8 @@ function wireEvents(){
           G.classroom.discovered[sp.id]=true;G.score+=110;SFX.egg();
         }
         $('thinkLore').innerHTML='<b>发现异闻 · '+htmlSafe(sp.title)+'</b>：'+htmlSafe(sp.text);
+        const foundN=sc.spots.filter(s2=>G.classroom.discovered&&G.classroom.discovered[s2.id]).length;
+        setTxt('sceneEggBadge','异闻 '+foundN+'/'+sc.spots.length);
         return;
       }
     }
