@@ -195,6 +195,86 @@ button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--gold2
 .modeCard em{display:inline-block;margin-top:9px;font-style:normal;font-size:11px;color:var(--amber);font-weight:700;letter-spacing:.04em}
 @media(max-width:560px){.modeGrid{grid-template-columns:1fr}.modeCard{min-height:126px;padding:15px 16px}}
 
+/* ── 无尽星渊 · 赛季词缀横幅与三模式切换 ── */
+.modeCard.endlessCard{width:100%;min-height:110px;margin-bottom:12px;padding:15px 20px;border-color:rgba(128,206,245,.46)}
+.modeCard.endlessCard::before{background-image:url('assets/realms-20261228/snow.webp');background-position:center 40%}
+.modeCard.endlessCard::after{background:linear-gradient(92deg,rgba(8,13,26,.95) 0%,rgba(10,18,34,.84) 55%,rgba(12,24,42,.42) 100%)}
+.modeCard.endlessCard:hover{border-color:#9fe2ff}
+.endlessTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.affixChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.affixChip{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
+  background:rgba(12,20,38,.88);border:1px solid var(--af-col,var(--gold3));color:var(--af-col,var(--gold2));
+}
+.affixChip small{color:var(--ink2);font-weight:500;font-size:10px}
+.modeCard.endlessCard .pill{display:inline-flex;align-items:center;line-height:1.25;text-shadow:none}
+.modeCard.endlessCard .affixChip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.25;text-shadow:none;white-space:nowrap}
+.modeCard.endlessCard .affixChip b{display:inline;font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--af-col,var(--gold2));letter-spacing:.02em;margin:0}
+.modeCard.endlessCard .affixChip small{display:inline;color:var(--ink2);font-weight:500;font-size:10.5px}
+.endlessFoot{margin-top:7px;font-size:11px;color:#9cd8f5;font-weight:700}
+
+.runModeTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
+@media(max-width:560px){.runModeTabs{grid-template-columns:1fr}}
+.runModeBtn{
+  padding:8px 10px;border-radius:10px;border:1.5px solid #2b3656;background:#101728;
+  font-size:12px;font-weight:700;color:var(--ink2);text-align:center;transition:all .14s;
+}
+.runModeBtn:hover{border-color:var(--gold);color:var(--ink)}
+.runModeBtn.active{border-color:var(--gold2);background:linear-gradient(180deg,#2c2313,#171b2b);color:var(--gold2)}
+.runModeBtn.active[data-runmode="endless"],.runModeBtn.active[data-runmode="seasonal"]{
+  border-color:#84d6ff;background:linear-gradient(180deg,#122940,#0f182a);color:#b8eaff;
+}
+.seasonBrief{
+  padding:10px 12px;border-radius:12px;margin-bottom:10px;
+  background:linear-gradient(100deg,rgba(14,26,44,.94),rgba(24,20,32,.92));
+  border:1px solid rgba(128,206,245,.42);font-size:12px;color:var(--ink);line-height:1.55;
+}
+.seasonBriefHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.seasonBriefHead b{font-family:var(--serif);font-size:15px;color:#b8eaff;letter-spacing:.06em}
+.affixBar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+
+/* ── 声音工坊 · 谷地留声机 ── */
+.audTopRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.audTog{padding:9px 8px;border-radius:10px;border:1.5px solid #2b3656;background:#101728;font-size:12px;font-weight:700;color:var(--ink2);text-align:center}
+.audTog.on{border-color:var(--gold2);background:#251e12;color:var(--gold2)}
+.sliderGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:600px){.sliderGrid{grid-template-columns:1fr}}
+.slBox{padding:9px 11px;border-radius:10px;background:#0c1322;border:1px solid var(--line2)}
+.slBox label{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-bottom:5px;font-weight:700}
+.slBox input[type="range"]{width:100%;accent-color:#d8b45c;cursor:pointer}
+.trackGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+@media(max-width:560px){.trackGrid{grid-template-columns:1fr}}
+.trackCard{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;
+  border:1px solid #283452;background:#101728;text-align:left;transition:border-color .14s,background .14s;
+}
+.trackCard:hover{border-color:var(--gold)}
+.trackCard.playing{border-color:var(--gold2);background:linear-gradient(90deg,rgba(46,36,18,.94),rgba(18,24,42,.95))}
+.trackCard b{display:block;font-size:13px;color:var(--ink)}
+.trackCard.playing b{color:var(--gold2)}
+.trackCard small{display:block;font-size:10px;color:var(--ink2);margin-top:1px}
+.eqBars{display:inline-flex;align-items:flex-end;gap:2px;height:14px;width:14px;flex-shrink:0}
+.eqBars i{width:3px;height:5px;border-radius:2px;background:var(--ink3);display:block}
+.trackCard.playing .eqBars i{background:var(--gold2);animation:eqBounce .75s ease-in-out infinite alternate}
+.trackCard.playing .eqBars i:nth-child(2){animation-delay:.22s}
+.trackCard.playing .eqBars i:nth-child(3){animation-delay:.44s}
+@keyframes eqBounce{from{height:4px}to{height:14px}}
+.ambGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}
+@media(max-width:600px){.ambGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ambBtn{padding:8px 8px;border-radius:10px;border:1px solid #283452;background:#0f1628;font-size:11px;color:var(--ink2);text-align:center}
+.ambBtn b{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}
+.ambBtn.active{border-color:#72d0ff;background:#12253a;color:#a8e2ff}
+.ambBtn.active b{color:#a8e2ff}
+.sfxRow{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ── 排行榜段位徽章与小队头像 ── */
+.tierPill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;margin-left:6px;border:1px solid var(--gold3);color:var(--gold2);background:rgba(210,173,86,.14)}
+.tierPill.master{border-color:#ffe07d;color:#1b1204;background:linear-gradient(90deg,#f5cb62,#ffe89e)}
+.tierPill.van{border-color:#72d0ff;color:#b8ebff;background:rgba(108,201,245,.18)}
+.rankFaces{display:flex;flex-shrink:0;align-items:center}
+.rankFaces img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold3);background:#090d18}
+.rankFaces img+img{margin-left:-8px}
+
 .continueHub{display:grid;gap:8px;margin-bottom:12px}
 .continueCard{
   display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;border-radius:12px;
@@ -622,6 +702,11 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
 .itemRow b{display:block;font-size:14px;color:var(--gold2)}
 .itemRow span{display:block;font-size:11px;color:var(--ink2);line-height:1.5;margin-top:2px}
 .itemRow strong{margin-left:auto;font-size:18px;color:var(--amber);white-space:nowrap}
+.itemRow .rankFaces img{width:34px;height:34px;object-fit:cover;border-radius:50%;border:1.5px solid var(--gold3);background:#090d18}
+.itemRow .rankFaces img+img{margin-left:-9px}
+.itemRow .tierPill{display:inline-flex;align-items:center;vertical-align:middle;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.3;margin:0 0 0 7px;white-space:nowrap;border:1px solid var(--gold3);color:var(--gold2);background:rgba(210,173,86,.14)}
+.itemRow .tierPill.master{border-color:#ffe07d;color:#1b1204;background:linear-gradient(90deg,#f5cb62,#ffe89e)}
+.itemRow .tierPill.van{border-color:#72d0ff;color:#b8ebff;background:rgba(108,201,245,.18)}
 .bondAvatars{display:flex;flex-shrink:0;align-items:center}
 .bondAvatars img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold3);background:#090d18}
 .bondAvatars img+img{margin-left:-12px}
@@ -680,8 +765,24 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
     </button>
   </div>
 
+  <button class="modeCard endlessCard" id="btnEndless">
+    <div class="endlessTop">
+      <div class="eyebrow">ENDLESS ABYSS · WEEKLY SEASON AFFIXES</div>
+      <span class="pill amber" id="menuSeasonBadge">赛季加载中</span>
+    </div>
+    <b>无尽星渊 · 赛季词缀榜</b>
+    <div class="affixChips" id="menuSeasonAffixes"></div>
+    <div class="endlessFoot" id="menuSeasonMeta">无尽冲层 · 每 3 层正典头目 · 每周一轮换新词缀</div>
+  </button>
+
   <div id="singlePicker" class="squadSetup hidden">
     <div class="secthead" style="margin-top:0">组 建 三 位 星 徒 小 队（12 选 3）</div>
+    <div class="runModeTabs" id="soloModeTabs">
+      <button type="button" class="runModeBtn active" data-runmode="solo">标准三章九战</button>
+      <button type="button" class="runModeBtn" data-runmode="endless">无尽星渊冲层</button>
+      <button type="button" class="runModeBtn" data-runmode="seasonal">本周赛季词缀</button>
+    </div>
+    <div class="seasonBrief hidden" id="pickerSeasonBrief"></div>
     <div class="presetRow" id="presetRow"></div>
     <div class="selectedTray" id="selectedTray"></div>
     <div class="bondPreview" id="bondPreview"></div>
@@ -784,6 +885,7 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
 
     <div class="panel mobileEmptyHidden" id="metaSidePanel">
       <div class="eyebrow" style="margin-bottom:6px">羁绊共鸣 · 遗物强化</div>
+      <div class="affixBar hidden" id="hudAffixes"></div>
       <div class="synergyRow hidden" id="hudSynergies"></div>
       <div class="tacticChip hidden" id="hudTactic"></div>
       <div class="relicStrip" id="hudRelics" style="margin-top:6px"></div>
@@ -1061,11 +1163,16 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
     <div class="tabs">
       <button class="tabBtn active" data-rt="personal">个人小队</button>
       <button class="tabBtn" data-rt="classroom" id="rankClassTab">课堂小队</button>
-      <button class="tabBtn active" data-rs="local">本机榜</button>
-      <button class="tabBtn" data-rs="cloud">云端榜</button>
+      <button class="tabBtn" data-rt="endless">无尽星渊</button>
+      <button class="tabBtn" data-rt="seasonal">赛季词缀榜</button>
     </div>
+    <div class="tabs" id="rankSourceTabs" style="margin-top:-4px">
+      <button class="tabBtn active" data-rs="local">本机榜</button>
+      <button class="tabBtn" data-rs="cloud" id="btnRankCloudSrc">云端榜</button>
+    </div>
+    <div id="seasonRankBanner" class="seasonBrief hidden"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:#0b1120;border:1px solid var(--line2);margin-bottom:8px;flex-wrap:wrap">
-      <span style="font-size:11px;color:var(--ink2)">云端榜仅公开化名或队名，永不上传学生个人姓名。</span>
+      <span style="font-size:11px;color:var(--ink2)" id="rankPrivacyNote">云端榜仅公开化名或队名，永不上传学生个人姓名。</span>
       <button class="chipBtn" id="btnCloudShare">公开上传：未开启</button>
     </div>
     <div id="cloudStatus" style="font-size:11px;color:var(--cyan);margin-bottom:8px;text-align:center"></div>
@@ -1133,6 +1240,32 @@ body.peeking #routeModal .cardGrid3,body.peeking #routeModal .msub{display:none!
   </div>
 </div>
 
+<!-- ══════════════ 弹层：声音工坊 · 谷地留声机 ══════════════ -->
+<div id="audioModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="声音工坊与原声曲库">
+  <div class="mbox">
+    <div class="eyebrow" style="text-align:center">WEB AUDIO · MULTI-BUS SYNTHESIZER</div>
+    <h2>声 音 工 坊 · 谷 地 留 声 机</h2>
+    <div class="msub">10 首原创多轨合成曲库 × 4 种谷地环境声景 × 五声音阶连击音效（自动记忆音量偏好）</div>
+    <div class="audTopRow">
+      <button type="button" class="audTog on" id="audTogSfx">战斗音效：开</button>
+      <button type="button" class="audTog on" id="audTogMusic">背景原声：开</button>
+      <button type="button" class="audTog on" id="audTogAmb">环境声景：开</button>
+    </div>
+    <div class="sliderGrid">
+      <div class="slBox"><label for="volMaster"><span>主音量</span><b id="volMasterVal">85%</b></label><input id="volMaster" type="range" min="0" max="100" value="85"></div>
+      <div class="slBox"><label for="volMusic"><span>原声音乐</span><b id="volMusicVal">72%</b></label><input id="volMusic" type="range" min="0" max="100" value="72"></div>
+      <div class="slBox"><label for="volSfx"><span>打击音效</span><b id="volSfxVal">90%</b></label><input id="volSfx" type="range" min="0" max="100" value="90"></div>
+    </div>
+    <div class="secthead" style="margin-top:6px">十 首 原 声 曲 库（点 击 即 播）</div>
+    <div class="trackGrid" id="trackList"></div>
+    <div class="secthead" style="margin-top:6px">四 种 谷 地 环 境 声 景</div>
+    <div class="ambGrid" id="ambList"></div>
+    <div class="secthead" style="margin-top:6px">精 选 音 效 试 音</div>
+    <div class="sfxRow" id="sfxPreviewRow"></div>
+    <button class="gbtn primary" id="btnAudioClose" style="width:100%;margin-top:14px">收起留声机</button>
+  </div>
+</div>
+
 <script>
 'use strict';
 /* ══════════════ 星徒地牢 · 凤凰涅槃（弹射重制版）— 数据、常量、资源与音频 ══════════════ */
@@ -1149,6 +1282,8 @@ const CHRONICLE_KEY='starDungeon_chronicle_v1';
 const LEX_KEY='starDungeon_lex_v1';
 const RUN_KEY='starDungeon_v3_run';
 const CLASS_RUN_KEY='starDungeon_v3_class_run';
+const ENDLESS_RUN_KEY='starDungeon_v3_endless_run';
+const AUDIO_PREF_KEY='starDungeon_audio_v1';
 const NETWORK_DISABLED=location.hash==='#selftest'||location.hash.startsWith('#qa')||location.hash.startsWith('#sim');
 const QA_RANKS=location.hash.startsWith('#qa');
 const REDUCED_MOTION=(()=>{try{return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
@@ -1706,79 +1841,267 @@ function preloadAssets(){
   urls.forEach(loadImg);
 }
 
-/* ── 音频合成工坊（五声音阶连击 + 9 曲场景氛围音乐） ── */
-let AUDIO_ON=true,MUSIC_ON=true,ACTX=null,MUSIC_TIMER=null,MUSIC_SCENE='menu',MUSIC_STEP=0;
+/* ── 十项每周赛季词缀、四项无尽星渊无限祝福与 ISO 周赛季生成器 ── */
+const SEASON_AFFIXES=[
+  {id:'af_ricochet',name:'星柱回响',tag:'弹台',mult:0.15,tone:'#f1d792',desc:'每关必刷双回响星柱，弹柱加速伤害 +35%。'},
+  {id:'af_fragile_shield',name:'碎晶共鸣',tag:'破防',mult:0.20,tone:'#c9a0ff',desc:'全敌护盾 +1，但破防 BREAK 触发双倍眩晕爆发伤。'},
+  {id:'af_powder_fest',name:'星火盛宴',tag:'爆裂',mult:0.18,tone:'#ff945e',desc:'每关额外刷新 2 只星火桶且爆炸范围 +25%，敌方攻击 +12%。'},
+  {id:'af_bond_surge',name:'双星交响',tag:'羁绊',mult:0.16,tone:'#6ee8a2',desc:'双人羁绊触发伤害 +45%，未触发友情技的单打直击伤害 -15%。'},
+  {id:'af_swift_gale',name:'疾风试炼',tag:'速攻',mult:0.22,tone:'#72d6ff',desc:'全员初速度 +18% 且低阻滞空，敌方行动倒计时 -1。'},
+  {id:'af_weak_hunt',name:'弱点狩猎',tag:'精准',mult:0.18,tone:'#ffd25e',desc:'弱点星印暴击倍率 +0.5，非弱点正面撞击伤害 -20%。'},
+  {id:'af_glass_cannon',name:'薄刃破晓',tag:'高危',mult:0.24,tone:'#ff8888',desc:'全员攻击 +28%，小队最大生命 -20%。'},
+  {id:'af_cat_blessing',name:'提灯守夜',tag:'奇遇',mult:0.15,tone:'#ffe28a',desc:'每关必刷答答小黑猫提灯，敌方生命 +22%。'},
+  {id:'af_ult_overdrive',name:'奥义狂潮',tag:'绝技',mult:0.20,tone:'#ffae66',desc:'全员奥义蓄力上限 -1（最低 2），全敌护盾 +1。'},
+  {id:'af_boss_gauntlet',name:'首领车轮战',tag:'头目',mult:0.25,tone:'#f07b6e',desc:'无尽每 2 层即遭遇正典头目，击败头目双倍星币与积分。'}
+];
+const ENDLESS_BLESSINGS=[
+  {id:'eb_atk',name:'星渊淬锋',tag:'无限',desc:'全体星徒攻击永久 +5，星币 +20。'},
+  {id:'eb_vital',name:'不熄灯芯',tag:'无限',desc:'最大生命 +24 并回复 45% 生命，护盾 +14。'},
+  {id:'eb_duo',name:'双星共鸣',tag:'无限',desc:'友情技与双人羁绊伤害永久 +22%。'},
+  {id:'eb_phoenix',name:'余烬重燃',tag:'无限',desc:'额外获得 1 次涅槃复燃机会且全员奥义充满。'}
+];
+function getCurrentSeason(dateObj){
+  const now=dateObj instanceof Date?new Date(dateObj.getTime()):new Date();
+  const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+  const dayNum=d.getUTCDay()||7;
+  d.setUTCDate(d.getUTCDate()+4-dayNum);
+  const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  const weekNo=Math.ceil((((d-yearStart)/86400000)+1)/7);
+  const id='S'+d.getUTCFullYear()+'-W'+String(weekNo).padStart(2,'0');
+  const rng=mulberry32(hashStr('MYSKME-SEASON-'+id));
+  const pool=shuffle(rng,SEASON_AFFIXES);
+  const a1=pool[0],a2=pool[1];
+  const daysLeft=Math.max(1,8-dayNum);
+  const feat=shuffle(rng,HEROES.map(h=>h.id)).slice(0,3);
+  return {
+    id,
+    seed:'SEASON-'+id,
+    title:a1.name.slice(0,2)+a2.name.slice(0,2)+'赛季',
+    affixes:[a1,a2],
+    affixIds:[a1.id,a2.id],
+    scoreMul:+(1+a1.mult+a2.mult).toFixed(2),
+    daysLeft,
+    featuredHeroes:feat
+  };
+}
+
+/* ── 多总线氛围声音工坊（10 首原声曲库 + 4 种谷地声景 + 动态战斗强化） ── */
+let AUDIO_ON=true,MUSIC_ON=true,AMB_ON=true;
+let AUDIO_PREFS={sfxOn:true,musicOn:true,ambOn:true,masterVol:0.85,musicVol:0.72,sfxVol:0.9,ambVol:0.55};
+let ACTX=null,MASTER_GAIN=null,SFX_BUS=null,MUSIC_BUS=null,AMB_BUS=null,NOISE_BUF=null;
+let MUSIC_TIMER=null,MUSIC_SCENE='menu',MUSIC_STEP=0;
+let AMB_NODE=null,AMB_SCENE='court',AMB_TIMER=null;
+
+function loadAudioPrefs(){
+  const d=safeRead(AUDIO_PREF_KEY,null);
+  if(d&&typeof d==='object'){
+    AUDIO_PREFS={
+      sfxOn:d.sfxOn!==false,
+      musicOn:d.musicOn!==false,
+      ambOn:d.ambOn!==false,
+      masterVol:clamp(Number(d.masterVol!=null?d.masterVol:0.85),0,1),
+      musicVol:clamp(Number(d.musicVol!=null?d.musicVol:0.72),0,1),
+      sfxVol:clamp(Number(d.sfxVol!=null?d.sfxVol:0.9),0,1),
+      ambVol:clamp(Number(d.ambVol!=null?d.ambVol:0.55),0,1)
+    };
+  }
+  AUDIO_ON=AUDIO_PREFS.sfxOn;
+  MUSIC_ON=AUDIO_PREFS.musicOn;
+  AMB_ON=AUDIO_PREFS.ambOn;
+  return AUDIO_PREFS;
+}
+function saveAudioPrefs(){
+  AUDIO_PREFS.sfxOn=!!AUDIO_ON;
+  AUDIO_PREFS.musicOn=!!MUSIC_ON;
+  AUDIO_PREFS.ambOn=!!AMB_ON;
+  if(!NETWORK_DISABLED)safeWrite(AUDIO_PREF_KEY,AUDIO_PREFS);
+}
+function applyAudioMix(){
+  if(!ACTX||!MASTER_GAIN)return;
+  const now=ACTX.currentTime;
+  try{
+    MASTER_GAIN.gain.setTargetAtTime(AUDIO_PREFS.masterVol,now,0.03);
+    SFX_BUS.gain.setTargetAtTime(AUDIO_ON?AUDIO_PREFS.sfxVol:0,now,0.02);
+    MUSIC_BUS.gain.setTargetAtTime(MUSIC_ON?AUDIO_PREFS.musicVol:0,now,0.04);
+    AMB_BUS.gain.setTargetAtTime(AMB_ON?AUDIO_PREFS.ambVol:0,now,0.06);
+  }catch(e){}
+}
 function ensureAudio(){
   if(NETWORK_DISABLED)return null;
   if(!ACTX){
     const C=window.AudioContext||window.webkitAudioContext;
     if(!C)return null;
-    try{ACTX=new C();}catch(e){return null;}
+    try{
+      ACTX=new C();
+      MASTER_GAIN=ACTX.createGain();
+      const lp=ACTX.createBiquadFilter();
+      lp.type='lowpass';lp.frequency.value=5800;lp.Q.value=0.7;
+      const comp=ACTX.createDynamicsCompressor();
+      comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=4;comp.attack.value=0.01;comp.release.value=0.18;
+      SFX_BUS=ACTX.createGain();MUSIC_BUS=ACTX.createGain();AMB_BUS=ACTX.createGain();
+      SFX_BUS.connect(MASTER_GAIN);MUSIC_BUS.connect(MASTER_GAIN);AMB_BUS.connect(MASTER_GAIN);
+      MASTER_GAIN.connect(lp);lp.connect(comp);comp.connect(ACTX.destination);
+      const len=ACTX.sampleRate*2;
+      NOISE_BUF=ACTX.createBuffer(1,len,ACTX.sampleRate);
+      const ch=NOISE_BUF.getChannelData(0);
+      for(let i=0;i<len;i++)ch[i]=Math.random()*2-1;
+      applyAudioMix();
+    }catch(e){return null;}
   }
   if(ACTX&&ACTX.state==='suspended'){try{ACTX.resume();}catch(e){}}
   return ACTX;
 }
-function tone(freq,dur,type,vol,endFreq,delay){
-  if(!AUDIO_ON||NETWORK_DISABLED)return;
+function toneBus(busName,freq,dur,type,vol,endFreq,delay){
+  if(NETWORK_DISABLED)return;
+  if(busName==='sfx'&&!AUDIO_ON)return;
+  if(busName==='music'&&!MUSIC_ON)return;
+  if(busName==='amb'&&!AMB_ON)return;
   const ctx=ensureAudio();if(!ctx)return;
-  const t0=ctx.currentTime+(delay||0);
-  const o=ctx.createOscillator(),g=ctx.createGain();
-  o.type=type||'triangle';o.frequency.setValueAtTime(freq,t0);
-  if(endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(40,endFreq),t0+dur);
-  g.gain.setValueAtTime(0.0001,t0);
-  g.gain.linearRampToValueAtTime(vol||0.08,t0+0.015);
-  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
-  o.connect(g);g.connect(ctx.destination);
-  o.start(t0);o.stop(t0+dur+0.02);
+  const dest=busName==='music'?MUSIC_BUS:busName==='amb'?AMB_BUS:SFX_BUS;
+  if(!dest)return;
+  try{
+    const t0=ctx.currentTime+(delay||0);
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type||'triangle';o.frequency.setValueAtTime(Math.max(30,freq),t0);
+    if(endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(30,endFreq),t0+dur);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.linearRampToValueAtTime(vol||0.08,t0+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g);g.connect(dest);
+    o.start(t0);o.stop(t0+dur+0.03);
+  }catch(e){}
+}
+function tone(freq,dur,type,vol,endFreq,delay){toneBus('sfx',freq,dur,type,vol,endFreq,delay);}
+function noiseHit(dur,freq,q,vol,delay){
+  if(!AUDIO_ON||NETWORK_DISABLED)return;
+  const ctx=ensureAudio();if(!ctx||!NOISE_BUF||!SFX_BUS)return;
+  try{
+    const t0=ctx.currentTime+(delay||0);
+    const src=ctx.createBufferSource();src.buffer=NOISE_BUF;
+    const flt=ctx.createBiquadFilter();flt.type='bandpass';flt.frequency.setValueAtTime(freq||800,t0);flt.Q.value=q||1.6;
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol||0.06,t0+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    src.connect(flt);flt.connect(g);g.connect(SFX_BUS);
+    src.start(t0,Math.random()*0.8,dur+0.03);
+  }catch(e){}
 }
 const PENTA=[261.6,293.7,329.6,392.0,440.0,523.3,587.3,659.3,784.0,880.0,1046.5,1174.7];
 const SFX={
-  drawTick:p=>tone(280+p*220,0.04,'sine',0.025,310+p*220),
-  launch:p=>tone(180+p*120,0.22,'triangle',0.11,540+p*180),
-  hitWall:()=>tone(190,0.06,'square',0.035,120),
-  hitEnemy:c=>tone(PENTA[Math.min(PENTA.length-1,Math.max(0,c||0))],0.11,'triangle',0.075),
-  weakCrit:()=>{tone(659.3,0.14,'triangle',0.1,987.8);tone(987.8,0.18,'sine',0.07,1318.5,0.04);},
-  shieldCrack:()=>tone(340,0.1,'sawtooth',0.06,210),
-  shieldBreak:()=>{tone(220,0.26,'sawtooth',0.12,95);tone(523.3,0.25,'triangle',0.1,1046.5,0.05);tone(784,0.32,'sine',0.09,1174.7,0.1);},
-  friend:()=>{tone(440,0.14,'sine',0.08,659.3);tone(659.3,0.2,'triangle',0.07,880,0.05);},
-  laser:()=>tone(980,0.24,'sawtooth',0.06,260),
-  heal:()=>{tone(523.3,0.18,'sine',0.07);tone(659.3,0.24,'sine',0.07,784,0.08);},
-  duo:()=>{tone(392,0.18,'triangle',0.09);tone(523.3,0.2,'triangle',0.09,0,0.09);tone(659.3,0.24,'triangle',0.09,0,0.18);tone(784,0.36,'sine',0.11,0,0.27);},
-  ult:()=>{tone(261.6,0.3,'sawtooth',0.08,523.3);tone(523.3,0.35,'triangle',0.1,1046.5,0.08);},
-  coin:()=>tone(880,0.09,'sine',0.06,1318.5),
-  boom:()=>{tone(140,0.28,'sawtooth',0.14,42);tone(90,0.32,'triangle',0.12,35,0.04);},
+  drawTick:p=>tone(280+p*220,0.04,'sine',0.028,310+p*220),
+  launch:p=>{tone(180+p*120,0.22,'triangle',0.11,540+p*180);noiseHit(0.09,1200,1.2,0.04);},
+  hitWall:()=>{tone(185,0.065,'square',0.032,110);noiseHit(0.045,520,2.2,0.038);},
+  hitEnemy:c=>tone(PENTA[Math.min(PENTA.length-1,Math.max(0,c||0))],0.11,'triangle',0.08),
+  weakCrit:()=>{tone(659.3,0.14,'triangle',0.1,987.8);tone(987.8,0.18,'sine',0.075,1318.5,0.04);noiseHit(0.06,2400,3.2,0.035);},
+  shieldCrack:()=>{tone(340,0.1,'sawtooth',0.06,210);noiseHit(0.08,1600,2.5,0.045);},
+  shieldBreak:()=>{tone(220,0.26,'sawtooth',0.12,95);tone(523.3,0.25,'triangle',0.1,1046.5,0.05);tone(784,0.32,'sine',0.095,1174.7,0.1);noiseHit(0.22,950,0.9,0.09);},
+  friend:()=>{tone(440,0.14,'sine',0.085,659.3);tone(659.3,0.2,'triangle',0.075,880,0.05);},
+  laser:()=>{tone(980,0.24,'sawtooth',0.06,260);noiseHit(0.14,2200,1.8,0.04);},
+  heal:()=>{tone(523.3,0.18,'sine',0.075);tone(659.3,0.24,'sine',0.075,784,0.08);},
+  duo:()=>{tone(392,0.18,'triangle',0.095);tone(523.3,0.2,'triangle',0.095,0,0.09);tone(659.3,0.24,'triangle',0.095,0,0.18);tone(784,0.36,'sine',0.11,0,0.27);},
+  ult:()=>{tone(261.6,0.3,'sawtooth',0.085,523.3);tone(523.3,0.35,'triangle',0.1,1046.5,0.08);},
+  coin:()=>tone(880,0.09,'sine',0.065,1318.5),
+  boom:()=>{tone(140,0.28,'sawtooth',0.14,42);tone(90,0.32,'triangle',0.12,35,0.04);noiseHit(0.32,280,0.6,0.15);},
   drumroll:()=>{for(let i=0;i<6;i++)tone(160+i*25,0.07,'triangle',0.055,0,i*0.055);},
-  stageClear:()=>{[392,523.3,659.3,784].forEach((f,i)=>tone(f,0.25,'triangle',0.08,0,i*0.09));},
-  victory:()=>{[392,493.9,587.3,784,987.8].forEach((f,i)=>tone(f,0.38,'triangle',0.09,0,i*0.12));},
+  stageClear:()=>{[392,523.3,659.3,784].forEach((f,i)=>tone(f,0.25,'triangle',0.085,0,i*0.09));},
+  victory:()=>{[392,493.9,587.3,784,987.8].forEach((f,i)=>tone(f,0.38,'triangle',0.095,0,i*0.12));},
   defeat:()=>{[293.7,261.6,233.1,196].forEach((f,i)=>tone(f,0.36,'sine',0.08,0,i*0.16));},
-  egg:()=>{[587.3,784,1046.5].forEach((f,i)=>tone(f,0.22,'sine',0.07,0,i*0.08));},
-  pillarHit:n=>{const f=523.3*Math.pow(1.12,Math.min(6,n||0));tone(f,0.14,'triangle',0.085,f*1.18);tone(f*1.5,0.1,'sine',0.045,0,0.02);},
-  bossIntro:()=>{tone(146.8,0.42,'sawtooth',0.09,110);tone(220,0.36,'triangle',0.075,196,0.05);tone(440,0.3,'sine',0.06,523.3,0.12);},
-  ultCut:()=>{tone(293.7,0.22,'sawtooth',0.085,587.3);tone(587.3,0.32,'triangle',0.095,1174.7,0.06);tone(880,0.38,'sine',0.075,1318.5,0.12);}
+  egg:()=>{[587.3,784,1046.5].forEach((f,i)=>tone(f,0.22,'sine',0.075,0,i*0.08));},
+  pillarHit:n=>{const f=523.3*Math.pow(1.12,Math.min(6,n||0));tone(f,0.14,'triangle',0.085,f*1.18);tone(f*1.5,0.1,'sine',0.045,0,0.02);noiseHit(0.05,1900,3.8,0.032);},
+  bossIntro:()=>{tone(146.8,0.42,'sawtooth',0.09,110);tone(220,0.36,'triangle',0.075,196,0.05);tone(440,0.3,'sine',0.06,523.3,0.12);noiseHit(0.28,360,0.8,0.08);},
+  ultCut:()=>{tone(293.7,0.22,'sawtooth',0.085,587.3);tone(587.3,0.32,'triangle',0.095,1174.7,0.06);tone(880,0.38,'sine',0.075,1318.5,0.12);noiseHit(0.18,1600,1.4,0.065);},
+  abyssWave:()=>{[220,329.6,440,659.3].forEach((f,i)=>tone(f,0.34,'triangle',0.08,f*1.04,i*0.08));noiseHit(0.22,1100,1.8,0.045);},
+  affixPulse:()=>{tone(392,0.14,'sine',0.065,587.3);tone(587.3,0.22,'triangle',0.06,784,0.06);}
 };
-const BGM_SCALES={
-  menu:[261.6,293.7,329.6,392,440,523.3],
-  court:[293.7,329.6,392,440,523.3,587.3],
-  tide:[220,261.6,293.7,329.6,392,440],
-  clock:[233.1,261.6,311.1,349.2,392,466.2],
-  snow:[329.6,392,440,493.9,587.3,659.3],
-  boss:[196,233.1,261.6,293.7,349.2,392],
-  think:[261.6,329.6,392,493.9,523.3],
-  victory:[392,440,493.9,587.3,784],
-  over:[196,220,261.6,293.7]
+
+/* ── 十首多轨原创合成曲库 ── */
+const SOUNDTRACKS=[
+  {id:'menu',title:'学院暮灯',subtitle:'温暖暮色 · 主菜单序曲',tempo:460,leadWave:'sine',bassWave:'sine',
+   notes:[261.6,329.6,392,329.6,440,392,329.6,293.7,261.6,392,440,523.3,440,392,329.6,293.7],
+   bass:[130.8,110,146.8,196],chords:[[261.6,329.6,392],[220,261.6,329.6],[293.7,349.2,440],[196,246.9,293.7]]},
+  {id:'court',title:'谷地风铃',subtitle:'庭院萤火 · 第一章',tempo:430,leadWave:'triangle',bassWave:'sine',
+   notes:[293.7,392,440,523.3,587.3,523.3,440,392,329.6,440,523.3,440,392,329.6,293.7,329.6],
+   bass:[146.8,110,130.8,196],chords:[[293.7,369.9,440],[220,261.6,329.6],[261.6,329.6,392],[196,246.9,293.7]]},
+  {id:'tide',title:'暗潮星港',subtitle:'潮声月光 · 第二章',tempo:470,leadWave:'sine',bassWave:'triangle',
+   notes:[220,261.6,329.6,392,440,392,329.6,261.6,246.9,293.7,392,440,392,329.6,293.7,220],
+   bass:[110,130.8,123.5,146.8],chords:[[220,261.6,329.6],[196,246.9,293.7],[174.6,220,261.6],[164.8,196,246.9]]},
+  {id:'clock',title:'灰塔发条',subtitle:'齿轮钟鸣 · 第三章',tempo:360,leadWave:'triangle',bassWave:'triangle',
+   notes:[233.1,311.1,349.2,466.2,392,349.2,311.1,261.6,233.1,293.7,349.2,392,466.2,392,349.2,311.1],
+   bass:[116.5,130.8,155.6,174.6],chords:[[233.1,293.7,349.2],[261.6,311.1,392],[311.1,392,466.2],[174.6,220,261.6]]},
+  {id:'snow',title:'无月雪廊',subtitle:'极光寒夜 · 轮回雪域',tempo:520,leadWave:'sine',bassWave:'sine',
+   notes:[329.6,493.9,587.3,659.3,587.3,493.9,440,392,329.6,440,587.3,523.3,493.9,440,392,329.6],
+   bass:[164.8,146.8,130.8,123.5],chords:[[329.6,392,493.9],[293.7,369.9,440],[261.6,329.6,392],[246.9,293.7,369.9]]},
+  {id:'boss',title:'破阵鼓雷',subtitle:'炽燃决战 · 头目交锋',tempo:255,leadWave:'triangle',bassWave:'sawtooth',
+   notes:[196,233.1,293.7,392,349.2,293.7,261.6,233.1,196,293.7,349.2,466.2,392,349.2,293.7,233.1],
+   bass:[98,116.5,130.8,146.8],chords:[[196,233.1,293.7],[233.1,293.7,349.2],[174.6,220,261.6],[146.8,196,233.1]]},
+  {id:'abyss',title:'无尽星渊',subtitle:'星盘轮转 · 深渊冲层',tempo:310,leadWave:'triangle',bassWave:'triangle',
+   notes:[246.9,293.7,369.9,493.9,440,369.9,329.6,293.7,246.9,369.9,440,587.3,523.3,440,369.9,293.7],
+   bass:[123.5,110,146.8,164.8],chords:[[246.9,293.7,369.9],[220,261.6,329.6],[293.7,369.9,440],[164.8,246.9,329.6]]},
+  {id:'think',title:'窗台温茶',subtitle:'静景攒题 · 思考时光',tempo:720,leadWave:'sine',bassWave:'sine',
+   notes:[261.6,329.6,392,493.9,440,392,329.6,293.7],
+   bass:[130.8,146.8,164.8,196],chords:[[261.6,329.6,493.9],[220,293.7,392]]},
+  {id:'victory',title:'破晓凯歌',subtitle:'通关加冕 · 荣耀回响',tempo:360,leadWave:'triangle',bassWave:'sine',
+   notes:[392,493.9,587.3,784,659.3,587.3,493.9,587.3,784,880,987.8,784],
+   bass:[196,164.8,146.8,196],chords:[[392,493.9,587.3],[329.6,392,493.9],[293.7,369.9,440],[392,493.9,784]]},
+  {id:'over',title:'余烬未熄',subtitle:'收官余韵 · 再启征程',tempo:600,leadWave:'sine',bassWave:'sine',
+   notes:[293.7,261.6,220,196,220,261.6,293.7,329.6],
+   bass:[146.8,110,98,130.8],chords:[[293.7,349.2,440],[220,261.6,329.6]]}
+];
+const AMBIENCE_BEDS={
+  court:{id:'court',name:'暮风庭院',desc:'柔和竹林微风与偶发铜铃',freq:680,q:1.1,lfo:0.14,vol:0.022,chime:587.3},
+  tide:{id:'tide',name:'暗潮拍岸',desc:'缓慢潮汐低涌与星港水汽',freq:340,q:0.75,lfo:0.11,vol:0.032,chime:440},
+  clock:{id:'clock',name:'灰塔深鸣',desc:'远方齿轮低频共振与空气流',freq:220,q:1.6,lfo:0.22,vol:0.026,chime:349.2},
+  snow:{id:'snow',name:'星渊寒风',desc:'清透高空风声与冰晶泛音',freq:1280,q:1.8,lfo:0.17,vol:0.018,chime:880}
 };
+function stopAmbience(){
+  if(AMB_TIMER){clearInterval(AMB_TIMER);AMB_TIMER=null;}
+  if(AMB_NODE){
+    try{AMB_NODE.src.stop();AMB_NODE.lfo.stop();AMB_NODE.src.disconnect();AMB_NODE.lfo.disconnect();}catch(e){}
+    AMB_NODE=null;
+  }
+}
+function startAmbience(bedId){
+  AMB_SCENE=AMBIENCE_BEDS[bedId]?bedId:'court';
+  stopAmbience();
+  if(NETWORK_DISABLED||!AMB_ON)return;
+  const ctx=ensureAudio();if(!ctx||!NOISE_BUF||!AMB_BUS)return;
+  const bed=AMBIENCE_BEDS[AMB_SCENE];
+  try{
+    const src=ctx.createBufferSource();src.buffer=NOISE_BUF;src.loop=true;
+    const flt=ctx.createBiquadFilter();flt.type='bandpass';flt.frequency.value=bed.freq;flt.Q.value=bed.q;
+    const lfo=ctx.createOscillator();lfo.type='sine';lfo.frequency.value=bed.lfo;
+    const lfoG=ctx.createGain();lfoG.gain.value=bed.freq*0.32;
+    lfo.connect(lfoG);lfoG.connect(flt.frequency);
+    const g=ctx.createGain();g.gain.value=bed.vol;
+    src.connect(flt);flt.connect(g);g.connect(AMB_BUS);
+    src.start();lfo.start();
+    AMB_NODE={src,lfo,flt,g};
+    AMB_TIMER=setInterval(()=>{
+      if(!AMB_ON||document.hidden||!ACTX||ACTX.state!=='running')return;
+      if(Math.random()<0.42)toneBus('amb',bed.chime*(Math.random()<0.5?1:1.5),1.2,'sine',0.012);
+    },5200);
+  }catch(e){}
+}
 function startMusic(scene){
-  MUSIC_SCENE=scene||'menu';
-  if(MUSIC_TIMER)clearInterval(MUSIC_TIMER);
+  const tr=SOUNDTRACKS.find(t=>t.id===scene)||SOUNDTRACKS[0];
+  MUSIC_SCENE=tr.id;
+  if(MUSIC_TIMER){clearInterval(MUSIC_TIMER);MUSIC_TIMER=null;}
   if(NETWORK_DISABLED||!MUSIC_ON)return;
-  const tempo=MUSIC_SCENE==='boss'?260:MUSIC_SCENE==='think'?760:460;
+  const tempo=tr.tempo||440;
   MUSIC_TIMER=setInterval(()=>{
     if(!MUSIC_ON||document.hidden||!ACTX||ACTX.state!=='running')return;
-    const sc=BGM_SCALES[MUSIC_SCENE]||BGM_SCALES.menu;
-    const idx=(MUSIC_STEP*3+(MUSIC_STEP%4===0?0:1))%sc.length;
-    const f=sc[idx];
-    tone(f,0.42,MUSIC_SCENE==='boss'?'triangle':'sine',MUSIC_SCENE==='think'?0.016:0.022);
-    if(MUSIC_STEP%4===0)tone(sc[0]*0.5,0.68,'sine',0.025);
+    const intense=!!(G&&(G.phase==='flying'||(G.endless&&G.stageIdx>=5)||G.enemies.some(e=>e.emberAura||e.crownAwakened)));
+    const note=tr.notes[MUSIC_STEP%tr.notes.length];
+    toneBus('music',note,tr.id==='think'?0.65:0.38,tr.leadWave,tr.id==='think'?0.016:0.024);
+    if(MUSIC_STEP%4===0){
+      const b=tr.bass[Math.floor(MUSIC_STEP/4)%tr.bass.length];
+      toneBus('music',b,0.72,tr.bassWave,0.026);
+      const ch=tr.chords[Math.floor(MUSIC_STEP/4)%tr.chords.length];
+      if(ch)ch.forEach(cf=>toneBus('music',cf,0.85,'sine',0.009));
+    }
+    if(intense&&MUSIC_STEP%2===1){
+      toneBus('music',note*2,0.16,'sine',0.011);
+    }
     MUSIC_STEP++;
   },tempo);
 }
@@ -1787,7 +2110,14 @@ function updateAudioLabels(){
   const a=document.getElementById('btnSound'),m=document.getElementById('btnMusic'),ma=document.getElementById('menuAudioState');
   if(a)a.textContent='音效 '+(AUDIO_ON?'开':'关');
   if(m)m.textContent='音乐 '+(MUSIC_ON?'开':'关');
-  if(ma)ma.textContent=(AUDIO_ON?'音效开':'音效关')+' · '+(MUSIC_ON?'音乐开':'音乐关');
+  if(ma)ma.textContent=(AUDIO_ON?'音效开':'音效关')+' · '+(MUSIC_ON?'音乐开':'音乐关')+(AMB_ON?' · 声景':'');
+  applyAudioMix();
+}
+if(typeof document!=='undefined'&&document.addEventListener){
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){stopAmbience();}
+    else if(AMB_ON&&ACTX&&ACTX.state==='running'){startAmbience(AMB_SCENE);}
+  });
 }
 /* ══════════════ 星徒地牢 · 凤凰涅槃（弹射重制版）— 物理引擎、战斗、渲染、存档与海报 ══════════════ */
 
@@ -1809,14 +2139,22 @@ function identityLoad(){
   identitySave();
 }
 function identitySave(){if(!NETWORK_DISABLED)safeWrite(IDENTITY_KEY,IDENTITY);}
-let RANKS={v:1,personal:[],classroom:[]};
+let RANKS={v:1,personal:[],classroom:[],endless:[],seasonal:{}};
 function rankPersonalCompare(a,b){return (b.score||0)-(a.score||0)||(b.ts||0)-(a.ts||0);}
 function rankClassCompare(a,b){return (b.score||0)-(a.score||0)||(b.ts||0)-(a.ts||0);}
+function rankEndlessCompare(a,b){return (b.stage||0)-(a.stage||0)||(b.score||0)-(a.score||0)||(b.ts||0)-(a.ts||0);}
 function rankLoad(){
   const d=safeRead(RANK_KEY,null);
-  if(d&&Array.isArray(d.personal)&&Array.isArray(d.classroom)){
-    RANKS={v:1,personal:d.personal.slice(0,30).sort(rankPersonalCompare),
-      classroom:d.classroom.slice(0,30).sort(rankClassCompare)};
+  if(d&&typeof d==='object'){
+    const seas={};
+    if(d.seasonal&&typeof d.seasonal==='object'){
+      Object.keys(d.seasonal).forEach(k=>{if(Array.isArray(d.seasonal[k]))seas[k]=d.seasonal[k].slice(0,30).sort(rankEndlessCompare);});
+    }
+    RANKS={v:1,
+      personal:Array.isArray(d.personal)?d.personal.slice(0,30).sort(rankPersonalCompare):[],
+      classroom:Array.isArray(d.classroom)?d.classroom.slice(0,30).sort(rankClassCompare):[],
+      endless:Array.isArray(d.endless)?d.endless.slice(0,30).sort(rankEndlessCompare):[],
+      seasonal:seas};
   }
 }
 function rankSave(){if(!NETWORK_DISABLED&&!(G&&(G.sim||G.headless)))safeWrite(RANK_KEY,RANKS);}
@@ -1919,8 +2257,13 @@ function decodeBackup(code){
     return obj;
   }catch(e){return null;}
 }
-function encodeChallenge(seed,heroes,contracts,score){
-  const payload=JSON.stringify({v:2,s:String(seed||''),h:(heroes||[]).slice(0,3),c:(contracts||[]).slice(0,4),p:Math.max(0,Math.floor(score||0))});
+function encodeChallenge(seed,heroes,contracts,score,extra){
+  const ex=extra&&typeof extra==='object'?extra:{};
+  const base={v:2,s:String(seed||''),h:(heroes||[]).slice(0,3),c:(contracts||[]).slice(0,4),p:Math.max(0,Math.floor(score||0))};
+  if(ex.mode==='endless'||ex.mode==='seasonal')base.m=ex.mode;
+  if(Array.isArray(ex.affixes)&&ex.affixes.length)base.af=ex.affixes.slice(0,3);
+  if(ex.seasonId)base.sid=String(ex.seasonId).slice(0,16);
+  const payload=JSON.stringify(base);
   return 'SD2-'+toB64(payload)+'.'+fnvHex(payload);
 }
 function decodeChallenge(code){
@@ -1933,12 +2276,15 @@ function decodeChallenge(code){
     if(!obj||obj.v!==2||!obj.s)return null;
     const validH=(Array.isArray(obj.h)?obj.h:[]).filter(id=>HERO_MAP[id]).slice(0,3);
     const validC=(Array.isArray(obj.c)?obj.c:[]).filter(id=>CHALLENGE_CONTRACTS.some(x=>x.id===id));
-    return {seed:String(obj.s).slice(0,24),heroes:validH.length===3?validH:['jin','xi','hai'],contracts:validC,targetScore:Math.max(0,Number(obj.p)||0)};
+    const validAf=(Array.isArray(obj.af)?obj.af:[]).filter(id=>SEASON_AFFIXES.some(x=>x.id===id)).slice(0,3);
+    const mode=obj.m==='endless'||obj.m==='seasonal'?obj.m:'solo';
+    return {seed:String(obj.s).slice(0,24),heroes:validH.length===3?validH:['jin','xi','hai'],contracts:validC,
+      targetScore:Math.max(0,Number(obj.p)||0),mode,affixes:validAf,seasonId:String(obj.sid||'').slice(0,16)};
   }catch(e){return null;}
 }
 
 /* ── 存档与断点续玩 ── */
-function saveKeyFor(g){return g&&g.classroom?CLASS_RUN_KEY:RUN_KEY;}
+function saveKeyFor(g){return g&&g.classroom?CLASS_RUN_KEY:(g&&g.endless?ENDLESS_RUN_KEY:RUN_KEY);}
 function serializeRun(g){
   if(!g||g.sim||g.headless||g.phase==='over')return null;
   return {v:3,ts:Date.now(),seed:g.seed,daily:!!g.daily,contracts:g.contracts||[],loop:g.loop||0,
@@ -1949,6 +2295,7 @@ function serializeRun(g){
     caseId:g.caseId,caseClues:g.caseClues,caseSolvedThisRun:g.caseSolvedThisRun,casePrompted:!!g.casePrompted,
     routeHistory:g.routeHistory,activeIdx:g.activeIdx,shopBought:g.shopBought||{},
     playerName:g.playerName||'星徒旅人',
+    endless:!!g.endless,seasonal:!!g.seasonal,seasonId:g.seasonId||'',affixes:Array.isArray(g.affixes)?g.affixes.slice():[],
     allies:g.allies.map(a=>({heroId:a.heroId,name:a.name,seat:a.seat,isPhantom:!!a.isPhantom,
       x:Math.round(a.x),y:Math.round(a.y),sp:a.sp,maxSp:a.maxSp,band:a.band||1,
       actedThisRound:!!a.actedThisRound,chainedBy:a.chainedBy||null})),
@@ -1966,9 +2313,14 @@ function serializeRun(g){
   };
 }
 function persistRun(){if(G&&!G.sim&&!G.headless&&G.phase!=='over'&&!NETWORK_DISABLED){const s=serializeRun(G);if(s)safeWrite(saveKeyFor(G),s);}}
-function clearRunSave(isClass){safeRemove(isClass?CLASS_RUN_KEY:RUN_KEY);}
-function loadRunSave(isClass){
-  const d=safeRead(isClass?CLASS_RUN_KEY:RUN_KEY,null);
+function keyForSlot(slot){
+  if(slot==='classroom'||slot===true)return CLASS_RUN_KEY;
+  if(slot==='endless')return ENDLESS_RUN_KEY;
+  return RUN_KEY;
+}
+function clearRunSave(slot){safeRemove(keyForSlot(slot));}
+function loadRunSave(slot){
+  const d=safeRead(keyForSlot(slot),null);
   return d&&d.v===3&&Array.isArray(d.allies)&&Array.isArray(d.enemies)?d:null;
 }
 
@@ -1981,6 +2333,7 @@ function activeRelicCombos(){
 }
 function hasCombo(id){return activeRelicCombos().some(c=>c.id===id);}
 function hasContract(id){return !!(G&&G.contracts&&G.contracts.includes(id));}
+function hasAffix(id){return !!(G&&G.affixes&&G.affixes.includes(id));}
 function currentTacticId(){return G&&G.tactic?G.tactic.id:null;}
 function cleanseArena(silent){
   if(!G)return 0;
@@ -2002,7 +2355,7 @@ function makeAllyObj(heroId,x,y,opts){
   return {
     id:o.id||('a_'+heroId+'_'+(o.seat!=null?o.seat:0)),
     heroId:h.id,hero:h,name:o.name||h.name,seat:o.seat||0,isPhantom:!!o.isPhantom,
-    x,y,vx:0,vy:0,r:h.r,sp:o.sp||0,maxSp:Math.max(2,h.maxSp-(hasBoon('quick_ult')?1:0)),
+    x,y,vx:0,vy:0,r:h.r,sp:o.sp||0,maxSp:Math.max(2,h.maxSp-(hasBoon('quick_ult')?1:0)-(hasAffix('af_ult_overdrive')?1:0)),
     band:o.band||1,ultArmed:false,actedThisRound:!!o.actedThisRound,chainedBy:o.chainedBy||null,
     hitIds:new Set(),enemyCooldown:{},pillarCooldown:{},allyHitIds:new Set(),
     combo:0,bounced:0,arcCount:0,featherCount:0,shotDmg:0,
@@ -2020,12 +2373,17 @@ function newRun(opts){
     :(Array.isArray(o.heroes)&&o.heroes.length===3?o.heroes:['jin','xi','hai']);
   let maxhp=classroom?(96+classroom.players.length*18):115;
   heroIds.forEach(id=>{maxhp+=(HERO_MAP[id]&&HERO_MAP[id].hpBonus)||0;});
+  const affixes=Array.isArray(o.affixes)?o.affixes.filter(id=>SEASON_AFFIXES.some(x=>x.id===id)):[];
+  const endless=!!o.endless||!!o.seasonal;
+  const seasonal=!!o.seasonal;
   if(contracts.includes('c_thin'))maxhp=Math.max(60,maxhp-25);
+  if(affixes.includes('af_glass_cannon'))maxhp=Math.max(55,Math.round(maxhp*0.80));
   const startShield=10+(heroIds.includes('xin')?10:0);
 
   G={
-    mode:classroom?'classroom':'personal',sim:!!o.sim,headless:!!o.headless,
+    mode:classroom?'classroom':(seasonal?'seasonal':(endless?'endless':'personal')),sim:!!o.sim,headless:!!o.headless,
     seed,rng,daily:!!o.daily,contracts,loop:o.loop||0,
+    endless,seasonal,seasonId:seasonal?(o.seasonId||getCurrentSeason().id):'',affixes,
     playerName:cleanDisplayName(o.playerName||IDENTITY.playerName,'星徒旅人',12),
     stageIdx:0,turn:1,phase:'aim',
     score:0,coin:15,hp:maxhp,maxhp,shield:startShield,phoenixLeft:1,
@@ -2093,7 +2451,7 @@ function restoreRun(saved){
     mode:saved.classroom?'classroom':'personal',sim:false,headless:false,rng,
     tactic:null,routeMod:null,flightFrames:0,activeShotDuoFired:false,
     activeShotEnemyHits:0,activeShotFriendHits:0,activeShotAllyIds:new Set(),
-    shotSummary:null,pendingCaseModal:false,phase:'aim'
+    shotSummary:null,pendingCaseModal:false,endless:!!saved.endless,seasonal:!!saved.seasonal,seasonId:saved.seasonId||'',affixes:Array.isArray(saved.affixes)?saved.affixes.slice():[],phase:'aim'
   },saved);
   G.allies=saved.allies.map((a,i)=>makeAllyObj(a.heroId,a.x,a.y,{
     id:'r_'+i,name:a.name,seat:a.seat,isPhantom:a.isPhantom,sp:a.sp,band:a.band,
@@ -2146,15 +2504,37 @@ function applyBossIntro(boss){
     }
   }
 }
+function makeEndlessStage(floorIdx){
+  const realms=['court-tall','tide-tall','clock-tall','snow-tall'];
+  const scenes=['court','tide','clock','snow'];
+  const chNames=['星渊庭廊','暗潮星港','灰塔天轮','无月雪渊'];
+  const bosses=['xuan','hui','hang','yin','wan','parrot','ye'];
+  const mobPool=Object.keys(ENEMIES).filter(k=>!ENEMIES[k].isBoss);
+  const bi=floorIdx%4;
+  const every=hasAffix('af_boss_gauntlet')?2:3;
+  const isBoss=(floorIdx+1)%every===0;
+  const bossId=isBoss?bosses[Math.floor((floorIdx+1)/every-1)%bosses.length]:null;
+  const rng=mulberry32(hashStr(G.seed+'_END_'+floorIdx));
+  const mobs=shuffle(rng,mobPool).slice(0,isBoss?2:Math.min(4,3+(floorIdx>=6?1:0)));
+  let pillars=[];
+  if(floorIdx>=9)pillars=[[360,460,26],[215,575,24],[505,575,24]];
+  else if(floorIdx>=3||hasAffix('af_ricochet'))pillars=[[225,515,25],[495,515,25]];
+  else if(floorIdx>=1)pillars=[[360,520,25]];
+  return {n:floorIdx+1,ch:'无尽星渊 · '+chNames[bi],realm:realms[bi],scene:scenes[bi],amb:scenes[bi],
+    bgm:isBoss?'boss':'abyss',mobs,boss:bossId,pillars,
+    tip:isBoss?('星渊第 '+(floorIdx+1)+' 层头目「'+ENEMIES[bossId].name+'」降临！'):('无尽星渊第 '+(floorIdx+1)+' 层 · 破防与连携越深越强！')};
+}
 function spawnStage(stageIdx){
-  G.stageIdx=clamp(stageIdx,0,STAGES.length-1);
-  const st=STAGES[G.stageIdx];
+  G.stageIdx=G.endless?Math.max(0,stageIdx):clamp(stageIdx,0,STAGES.length-1);
+  const st=G.endless?makeEndlessStage(G.stageIdx):(STAGES[G.stageIdx]||STAGES[0]);
   const rMod=G.routeMod||{};G.routeMod=null;
   G.enemies=[];G.props=[];G.pillars=[];G.hazards=[];G.shopBought={};G.tactic=null;
   arrangeAllies();
 
-  // 生成回响星柱弹台
-  (st.pillars||[]).forEach((pl,i)=>{
+  // 生成回响星柱弹台（星柱回响词缀保证双星柱）
+  const pList=(st.pillars||[]).slice();
+  if(hasAffix('af_ricochet')&&pList.length<2){pList.length=0;pList.push([220,515,25],[500,515,25]);}
+  pList.forEach((pl,i)=>{
     G.pillars.push({uid:'pl_'+i,x:pl[0],y:pl[1],r:pl[2]||25,pulse:0});
   });
 
@@ -2167,21 +2547,21 @@ function spawnStage(stageIdx){
   if(G.stageIdx>0&&G.allies.some(a=>a.heroId==='xin'))G.shield+=6;
 
   const loopMul=1+(G.loop||0)*0.26;
-  const hpMul=loopMul*(rMod.hpMul||1)*(G.classroom?(1.45+Math.min(6,G.classroom.players.length)*0.34):1.18);
-  const atkMul=loopMul*(hasContract('c_atk')?1.2:1);
-  const bonusShield=(hasContract('c_shield')?1:0)+(rMod.bonusShield||0);
-  const cdShrink=hasContract('c_fast')?1:0;
+  const hpMul=loopMul*(rMod.hpMul||1)*(hasAffix('af_cat_blessing')?1.22:1)*(G.classroom?(1.45+Math.min(6,G.classroom.players.length)*0.34):1.18);
+  const atkMul=loopMul*(hasContract('c_atk')?1.2:1)*(hasAffix('af_powder_fest')?1.12:1);
+  const bonusShield=(hasContract('c_shield')?1:0)+(rMod.bonusShield||0)+(hasAffix('af_fragile_shield')?1:0)+(hasAffix('af_ult_overdrive')?1:0)+(G.endless?Math.floor(G.stageIdx/6):0);
+  const cdShrink=(hasContract('c_fast')?1:0)+(hasAffix('af_swift_gale')?1:0);
 
   let uid=1;
   const placeEnemy=(eid,x,y)=>{
     const def=ENEMIES[eid]||ENEMIES.laoya;
-    const maxhp=Math.round(def.hp*hpMul*(1.0+G.stageIdx*0.20)*(def.isBoss?1.15:1));
+    const maxhp=Math.round(def.hp*hpMul*(1.0+G.stageIdx*(G.endless?0.16:0.20))*(def.isBoss?1.15:1));
     const shieldMax=def.shieldMax+(def.isBoss||def.shieldMax>0?bonusShield:0);
     const maxCd=Math.max(2,def.cd-cdShrink);
     const obj={
       uid:'e_'+(uid++),def,x:clamp(x,AL+def.r+18,AR-def.r-18),y:clamp(y,AT+def.r+38,560),
       vx:0,vy:0,r:def.r,hp:maxhp,maxhp,hpTrail:maxhp,
-      atk:Math.round(def.atk*atkMul+(rMod.atkAdd||0)+Math.floor(G.stageIdx*1.5)),
+      atk:Math.round(def.atk*atkMul+(rMod.atkAdd||0)+Math.floor(G.stageIdx*(G.endless?1.2:1.5))),
       cd:Math.max(1,maxCd),maxCd,
       shield:def.isBoss?shieldMax:Math.min(shieldMax,def.shieldMax>0?shieldMax:0),
       shieldMax,stunned:false,marked:false,
@@ -2193,7 +2573,7 @@ function spawnStage(stageIdx){
     return obj;
   };
 
-  const bossId=stageBossId(G.stageIdx,G.loop||0);
+  const bossId=G.endless?(st.boss||null):stageBossId(G.stageIdx,G.loop||0);
   let bossObj=null;
   if(bossId){
     bossObj=placeEnemy(bossId,AW/2,255);
@@ -2224,7 +2604,7 @@ function spawnStage(stageIdx){
     }
     G.props.push({uid:'pr_'+(uid++),kind,x:px,y:py,r,val:val||1,bob:G.rng()*6.28});
   };
-  const barrelN=1+(hasBoon('barrel_boom')?1:0)+(rMod.barrels||0);
+  const barrelN=1+(hasBoon('barrel_boom')?1:0)+(rMod.barrels||0)+(hasAffix('af_powder_fest')?2:0);
   for(let i=0;i<barrelN;i++){
     const ref=G.enemies[i%G.enemies.length];
     spawnProp('barrel',ref?clamp(ref.x+(i%2===0?115:-115),AL+48,AR-48):360,ref?clamp(ref.y+78,AT+140,620):480,1);
@@ -2236,13 +2616,13 @@ function spawnStage(stageIdx){
     const clueN=rMod.clues||1;
     for(let i=0;i<clueN;i++)spawnProp('clue',rnd(G.rng,140,580),rnd(G.rng,210,560),1);
   }
-  // 答答小黑猫提灯奇遇助战
-  if(G.stageIdx>=1&&G.rng()<0.42){
+  // 答答小黑猫提灯奇遇助战（提灯守夜词缀每关必刷）
+  if(hasAffix('af_cat_blessing')||(G.stageIdx>=1&&G.rng()<0.42)){
     spawnProp('catlamp',rnd(G.rng,140,580),rnd(G.rng,520,660),15);
   }
 
   // 初始化场景氛围粒子（庭院萤火 / 暗潮海雾 / 灰塔余烬 / 凛冬落雪）
-  const ambientRealm=(G.loop>0&&(G.stageIdx%2===1||G.stageIdx>=6))?'snow-tall':st.realm;
+  const ambientRealm=(!G.endless&&G.loop>0&&(G.stageIdx%2===1||G.stageIdx>=6))?'snow-tall':st.realm;
   FX.ambient=Array.from({length:24},(_,i)=>{
     const k=(hashStr(G.seed+'_'+G.stageIdx+'_'+i)%1000)/1000;
     const k2=(hashStr('b_'+i+'_'+G.stageIdx)%1000)/1000;
@@ -2258,9 +2638,11 @@ function spawnStage(stageIdx){
 
   G.activeIdx=0;
   G.phase='aim';
-  const loopPrefix=G.loop>0?('无月'+(G.loop+1)+'周目 · '):'';
-  if(typeof showStageBanner==='function')showStageBanner(loopPrefix+'第 '+(G.stageIdx+1)+' 关 · '+(bossId?'首领 '+ENEMIES[bossId].name:st.ch.split('·')[1].trim()));
+  const loopPrefix=G.endless?(G.seasonal?('赛季 '+(G.seasonId||'')+' · '):'无尽星渊 · '):(G.loop>0?('无月'+(G.loop+1)+'周目 · '):'');
+  const stWord=G.endless?'层':'关';
+  if(typeof showStageBanner==='function')showStageBanner(loopPrefix+'第 '+(G.stageIdx+1)+' '+stWord+' · '+(bossId?'首领 '+ENEMIES[bossId].name:st.ch.split('·')[1].trim()));
   startMusic(st.bgm||'court');
+  if(typeof startAmbience==='function')startAmbience(st.amb||st.scene||'court');
 }
 
 /* ── 瞄准与预测轨迹（支持回响星柱反射预演） ── */
@@ -2390,6 +2772,7 @@ function activeAlly(){return G&&G.allies[G.activeIdx]||null;}
 function baseAtkOf(ally){
   let a=ally.hero.atk+(G.atkBonus||0);
   if(hasRelic('lamp_gold'))a+=3;
+  if(hasAffix('af_glass_cannon'))a=Math.round(a*1.28);
   if(hasRelic('quill_ice')&&(ally.hero.arch==='pierce'||ally.heroId==='lin'))a+=4;
   if(hasCombo('rc6'))a+=3;
   if(ally.heroId==='wen'&&G.hp<=G.maxhp*0.55)a*=1.28;
@@ -2434,7 +2817,7 @@ function damageEnemy(e,rawDmg,opts){
         // 破防同步清除该首领布下的场地陷阱或锁链
         if(G.hazards)G.hazards=G.hazards.filter(h=>h.ownerUid!==e.uid);
         G.allies.forEach(a=>{if(a.chainedBy===e.uid)a.chainedBy=null;});
-        const brkBonus=Math.round((e.maxhp*0.14+24)*(hasCombo('rc2')?1.35:1));
+        const brkBonus=Math.round((e.maxhp*0.14+24)*(hasCombo('rc2')?1.35:1)*(hasAffix('af_fragile_shield')?2.0:1));
         dmg+=brkBonus;
         G.breaks++;G.activeShotBreaks=(G.activeShotBreaks||0)+1;G.score+=160;
         addText(e.x,e.y-e.r-26,'破防 BREAK!','#c9a0ff',32);
@@ -2646,7 +3029,7 @@ function triggerDuoBond(bond,hA,hB,isGeneric){
   G.activeShotDuoFired=true;
   clearParrotEcho();
   G.duos++;G.score+=240;
-  const dMul=(G.duoMul||1)*(hasRelic('letter')?1.3:1);
+  const dMul=(G.duoMul||1)*(hasRelic('letter')?1.3:1)*(hasAffix('af_bond_surge')?1.45:1);
   const dmg=Math.round((bond.power||28)*dMul);
   if(hasCombo('rc4'))G.hp=Math.min(G.maxhp,G.hp+8);
   if(bond.fx==='cleanse_heal')cleanseArena(true);
@@ -2747,7 +3130,7 @@ function launchShot(angle,power){
   if(!G||G.phase!=='aim')return false;
   const ally=activeAlly();if(!ally)return false;
   const p=clamp(power||1,0.35,1);
-  let spd=ally.hero.spd*(G.spdMul||1)*(hasBoon('swift_wind')?1.14:1)
+  let spd=ally.hero.spd*(G.spdMul||1)*(hasBoon('swift_wind')?1.14:1)*(hasAffix('af_swift_gale')?1.18:1)
     *(currentTacticId()==='t_speed'?1.18:1)*(0.58+0.42*p);
   if(ally.chainedBy&&!ally.ultArmed)spd*=0.78;
   if(G.classroom&&ally.band===3)spd*=1.12;
@@ -2774,7 +3157,7 @@ function launchShot(angle,power){
 function handlePropHit(pr,ally){
   G.propsHit++;
   if(pr.kind==='barrel'){
-    const rad=hasBoon('barrel_boom')?200:155;
+    const rad=Math.round((hasBoon('barrel_boom')?200:155)*(hasAffix('af_powder_fest')?1.25:1));
     SFX.boom();triggerHitStop(0.04,13);
     addRing(pr.x,pr.y,rad,'#ff7f40',12);
     addSparks(pr.x,pr.y,'#ffaa44',24);
@@ -2904,6 +3287,7 @@ function stepPhysics(dt){
             const spCap=1420;const curSp=Math.hypot(ally.vx,ally.vy);
             if(curSp>spCap){ally.vx*=spCap/curSp;ally.vy*=spCap/curSp;}
             pl.pulse=1;ally.bounced++;G.activeShotPillarHits=(G.activeShotPillarHits||0)+1;
+            if(hasAffix('af_ricochet'))ally.dmgBuff=Math.min(2.4,(ally.dmgBuff||1)*1.18);
             if(SFX.pillarHit)SFX.pillarHit(G.activeShotPillarHits);else SFX.hitWall();
             addText(pl.x,pl.y-pl.r-8,'弹柱!','#ffe07d',18);
             addRing(pl.x,pl.y,pl.r*2.1,'#ffe07d',4);
@@ -2964,13 +3348,15 @@ function stepPhysics(dt){
           }
 
           if(isWeak){
-            const wMul=(ally.hero.id==='rui'?2.0:1.75)+(G.weakBonus||0)+(hasBoon('weak_eye')?0.25:0)+(hasRelic('quill')?0.25:0)+(currentTacticId()==='t_weak'?0.35:0)+(ally.hero.id==='rui'&&ally.ultArmed?0.4:0);
+            const wMul=(ally.hero.id==='rui'?2.0:1.75)+(G.weakBonus||0)+(hasBoon('weak_eye')?0.25:0)+(hasRelic('quill')?0.25:0)+(currentTacticId()==='t_weak'?0.35:0)+(hasAffix('af_weak_hunt')?0.5:0)+(ally.hero.id==='rui'&&ally.ultArmed?0.4:0);
             dmg*=wMul;G.weakHits++;G.score+=55;SFX.weakCrit();
             addSparks(e.x-nx*e.r,e.y-ny*e.r,'#ffd95e',14);
           }else{
+            if(hasAffix('af_weak_hunt'))dmg*=0.80;
             SFX.hitEnemy(ally.combo-1);
             addSparks(e.x-nx*e.r,e.y-ny*e.r,'#fff0d0',8);
           }
+          if(hasAffix('af_bond_surge')&&G.activeShotFriendHits===0)dmg*=0.85;
           damageEnemy(e,dmg,{direct:true,crit:isWeak||(firstDirect&&ally.heroId==='jin'),shieldDmg:hasRelic('bell')&&firstDirect?1:0,label:lbl});
           triggerLinPassiveSlash(ally);
           if(ally.hero.ultType==='spark_nova'&&ally.ultArmed){
@@ -3070,7 +3456,7 @@ function stepPhysics(dt){
   }
 
   // 阻尼减速（子鱼拥有更丝滑的低阻水流滑行）与 300 帧硬上限
-  const baseDrag=ally.heroId==='ziyu'?0.9912:0.9885;
+  const baseDrag=(ally.heroId==='ziyu'||hasAffix('af_swift_gale'))?0.9918:0.9885;
   const drag=G.flightFrames>240?0.9:G.flightFrames>150?0.968:baseDrag;
   ally.vx*=drag;ally.vy*=drag;
   if(Math.hypot(ally.vx,ally.vy)<52||G.flightFrames>=MAX_FLIGHT_FRAMES){
@@ -3237,8 +3623,27 @@ function resolveEnemyTurn(){
 }
 
 function onStageCleared(){
+  const wasBoss=G.endless?((G.stageIdx+1)%(hasAffix('af_boss_gauntlet')?2:3)===0):!!(STAGES[G.stageIdx]&&STAGES[G.stageIdx].boss);
+  const clrBonus=(300+G.stageIdx*(G.endless?110:90)+(G.loop||0)*120)*(wasBoss&&hasAffix('af_boss_gauntlet')?2:1);
+  G.score+=clrBonus;
+  if(G.endless){
+    if(SFX.abyssWave)SFX.abyssWave();else SFX.stageClear();
+    G.hp=Math.min(G.maxhp,G.hp+16);
+    if(wasBoss&&hasAffix('af_boss_gauntlet'))G.coin+=30;
+    if(G.sim||G.headless){
+      if(G.stageIdx>=11){finishRun(true,false);return;}
+      const availB=SLING_BOONS.filter(b=>!hasBoon(b.id));
+      if(availB.length)G.boons.push(pickOne(G.rng,availB).id);
+      else G.atkBonus+=5;
+      spawnStage(G.stageIdx+1);return;
+    }
+    G.phase='modal';
+    if((G.stageIdx+1)%3===0&&typeof openRelicModal==='function')openRelicModal(()=>spawnStage(G.stageIdx+1));
+    else if(typeof openBoonModal==='function')openBoonModal(()=>spawnStage(G.stageIdx+1));
+    else spawnStage(G.stageIdx+1);
+    return;
+  }
   SFX.stageClear();
-  G.score+=300+G.stageIdx*90+(G.loop||0)*120;
   const maxStage=G.classroom?Math.min(STAGES.length,G.classroom.stageLimit||6):STAGES.length;
   if(G.stageIdx+1>=maxStage){
     finishRun(true,false);return;
@@ -3280,6 +3685,9 @@ function calculateRunScore(won){
   if(hasContract('c_fast'))cMul+=0.22;
   if(hasContract('c_thin'))cMul+=0.20;
   if(hasContract('c_atk'))cMul+=0.16;
+  if(G.affixes&&G.affixes.length){
+    G.affixes.forEach(aid=>{const af=SEASON_AFFIXES.find(x=>x.id===aid);if(af)cMul+=af.mult;});
+  }
   return Math.max(0,Math.round(base*cMul));
 }
 
@@ -3289,9 +3697,11 @@ function finishRun(won,endedEarly){
   G.phase='over';
   const score=calculateRunScore(won);
   const heroes=G.allies.filter(a=>!a.isPhantom).map(a=>a.heroId);
-  const challenge=encodeChallenge(G.seed,heroes.slice(0,3),G.contracts,score);
+  const challenge=encodeChallenge(G.seed,heroes.slice(0,3),G.contracts,score,
+    G.endless?{mode:G.seasonal?'seasonal':'endless',affixes:G.affixes,seasonId:G.seasonId}:null);
   const res={
     won:!!won,endedEarly:!!endedEarly,score,stage:G.stageIdx+1,fl:G.stageIdx+1,loop:G.loop||0,
+    endless:!!G.endless,seasonal:!!G.seasonal,seasonId:G.seasonId||'',affixes:Array.isArray(G.affixes)?G.affixes.slice():[],
     kills:G.kills,breaks:G.breaks,duos:G.duos,maxCombo:G.maxCombo,weakHits:G.weakHits,
     coin:G.coin,seed:G.seed,contracts:G.contracts.slice(),challenge,
     playerName:G.playerName,heroes,
@@ -3303,13 +3713,25 @@ function finishRun(won,endedEarly){
   };
   LAST_RESULT=res;
   if(!G.sim&&!G.headless&&!NETWORK_DISABLED){
-    clearRunSave(!!G.classroom);
+    clearRunSave(G.classroom?'classroom':(G.endless?'endless':'personal'));
     recordChronicle(res);
     const meta=loadMeta();meta.runs=(meta.runs||0)+1;if(won)meta.wins=(meta.wins||0)+1;
-    meta.bestScore=Math.max(meta.bestScore||0,score);saveMeta(meta);
+    meta.bestScore=Math.max(meta.bestScore||0,score);
+    if(G.endless)meta.bestEndlessFloor=Math.max(meta.bestEndlessFloor||0,res.stage);
+    saveMeta(meta);
     if(G.classroom){
       RANKS.classroom.push({teamName:res.classroom.teamName,score,stage:res.stage,won:res.won,ts:res.ts,count:res.classroom.players.length});
       RANKS.classroom=RANKS.classroom.sort(rankClassCompare).slice(0,30);
+    }else if(G.endless){
+      const rec={name:res.playerName,score,stage:res.stage,won:res.won,ts:res.ts,heroes:res.heroes,affixes:res.affixes,seasonId:res.seasonId,seed:res.seed,challenge:res.challenge};
+      RANKS.endless=Array.isArray(RANKS.endless)?RANKS.endless:[];
+      RANKS.endless.push(rec);RANKS.endless=RANKS.endless.sort(rankEndlessCompare).slice(0,30);
+      if(G.seasonal&&res.seasonId){
+        RANKS.seasonal=RANKS.seasonal&&typeof RANKS.seasonal==='object'?RANKS.seasonal:{};
+        RANKS.seasonal[res.seasonId]=Array.isArray(RANKS.seasonal[res.seasonId])?RANKS.seasonal[res.seasonId]:[];
+        RANKS.seasonal[res.seasonId].push(rec);
+        RANKS.seasonal[res.seasonId]=RANKS.seasonal[res.seasonId].sort(rankEndlessCompare).slice(0,30);
+      }
     }else{
       RANKS.personal.push({name:res.playerName,score,stage:res.stage,won:res.won,ts:res.ts,heroes:res.heroes});
       RANKS.personal=RANKS.personal.sort(rankPersonalCompare).slice(0,30);
@@ -3401,7 +3823,7 @@ function renderArena(now){
   }else FX.shake=0;
 
   // 1. 绘本实景底图（二周目解锁凛冬雪廊竖版舞台）
-  const st=STAGES[G.stageIdx]||STAGES[0];
+  const st=G.endless?makeEndlessStage(G.stageIdx):(STAGES[G.stageIdx]||STAGES[0]);
   const realmKey=(G.loop>0&&(G.stageIdx%2===1||G.stageIdx>=6))?'snow-tall':st.realm;
   const bg=getReadyImg(realmUrl(realmKey));
   if(bg){
@@ -3417,6 +3839,41 @@ function renderArena(now){
     const gr=ctx.createLinearGradient(0,0,0,AH);
     gr.addColorStop(0,'#121d36');gr.addColorStop(1,'#090e1a');
     ctx.fillStyle=gr;ctx.fillRect(0,0,AW,AH);
+  }
+
+  // 1.25 章节专属光影氛围层与无尽星渊星盘
+  ctx.save();
+  if(realmKey==='court-tall'){
+    const rg=ctx.createLinearGradient(AL,AT,AW*0.72,AH*0.62);
+    rg.addColorStop(0,'rgba(255,214,132,0.11)');rg.addColorStop(0.55,'rgba(255,204,116,0.03)');rg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=rg;ctx.fillRect(AL,AT,AR-AL,AB-AT);
+  }else if(realmKey==='tide-tall'){
+    ctx.strokeStyle='rgba(148,220,255,0.14)';ctx.lineWidth=1.5;
+    for(let wi=0;wi<6;wi++){
+      const wy=695+wi*36,ox=Math.sin(t*0.9+wi*1.1)*24;
+      ctx.beginPath();ctx.moveTo(AL+60+ox,wy);ctx.lineTo(AR-60-ox,wy);ctx.stroke();
+    }
+  }else if(realmKey==='clock-tall'){
+    ctx.save();ctx.translate(AW/2,315);ctx.rotate(t*0.09);
+    ctx.strokeStyle='rgba(222,182,92,0.12)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(0,0,178,0,Math.PI*2);ctx.stroke();
+    for(let gi=0;gi<12;gi++){const a=gi*Math.PI/6;ctx.beginPath();ctx.moveTo(Math.cos(a)*164,Math.sin(a)*164);ctx.lineTo(Math.cos(a)*190,Math.sin(a)*190);ctx.stroke();}
+    ctx.restore();
+  }else if(realmKey==='snow-tall'){
+    const ag=ctx.createLinearGradient(AL,AT,AR,AT+290);
+    ag.addColorStop(0,'rgba(82,216,196,'+(0.10+0.04*Math.sin(t*0.8)).toFixed(3)+')');
+    ag.addColorStop(0.55,'rgba(128,196,255,0.08)');ag.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=ag;ctx.fillRect(AL,AT,AR-AL,320);
+  }
+  ctx.restore();
+  if(G.endless){
+    ctx.save();ctx.translate(AW/2,415);
+    ctx.strokeStyle='rgba(148,220,255,0.14)';ctx.lineWidth=1.8;
+    ctx.rotate(t*0.08);ctx.beginPath();ctx.arc(0,0,210,0,Math.PI*2);ctx.stroke();
+    for(let k=0;k<8;k++){const a=k*Math.PI/4;drawStar4(ctx,Math.cos(a)*210,Math.sin(a)*210,6.5,2.2,'rgba(168,228,255,0.28)',a);}
+    ctx.rotate(-t*0.17);ctx.strokeStyle='rgba(241,215,146,0.14)';ctx.setLineDash([12,10]);
+    ctx.beginPath();ctx.arc(0,0,152,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    ctx.restore();
   }
 
   // 1.5 场景氛围微粒（萤火 / 海雾 / 余烬 / 落雪）
@@ -4016,11 +4473,12 @@ function renderScorePoster(res){
   ctx.textAlign='center';
   ctx.fillStyle='#d2ad56';ctx.font='700 22px sans-serif';ctx.fillText('MYSKME · 星徒地牢 · 凤凰涅槃',W/2,172);
   ctx.fillStyle='#f1d792';ctx.font='900 72px serif';
-  ctx.fillText(res.won?(res.loop>0?'无 月 破 晓':'破 晓 通 关'):(res.endedEarly?'远 征 收 官':'再 燃 星 火'),W/2,248);
+  ctx.fillText(res.seasonal?'赛 季 战 绩':res.endless?'星 渊 征 途':res.won?(res.loop>0?'无 月 破 晓':'破 晓 通 关'):(res.endedEarly?'远 征 收 官':'再 燃 星 火'),W/2,248);
 
   const label=res.classroom?res.classroom.teamName:(res.playerName||'星徒旅人');
-  const loopTxt=res.loop>0?(' · 第 '+(res.loop+1)+' 周目'):'';
-  ctx.fillStyle='#f4ecdc';ctx.font='700 32px sans-serif';ctx.fillText(label+' · 第 '+res.stage+' 关'+loopTxt,W/2,302);
+  const afTxt=res.seasonal&&res.affixes&&res.affixes.length?(' · '+res.seasonId+' · '+res.affixes.map(id=>{const x=SEASON_AFFIXES.find(a=>a.id===id);return x?x.name:'';}).filter(Boolean).join('+')):(res.endless?' · 无尽星渊':(res.loop>0?(' · 第 '+(res.loop+1)+' 周目'):''));
+  const subUnit=res.endless?'层':'关';
+  ctx.fillStyle='#f4ecdc';ctx.font='700 28px sans-serif';ctx.fillText(label+' · 第 '+res.stage+' '+subUnit+afTxt,W/2,302);
 
   drawRoundRectPath(ctx,140,340,W-280,150,16);
   ctx.fillStyle='rgba(24,20,14,0.84)';ctx.fill();
@@ -4116,6 +4574,7 @@ let THINK_STATE={sceneId:'court',raf:null,hint:false,flies:[],grades:[],onDone:n
 let DEFERRED_INSTALL=null;
 let PREVIEW_ALLY_IDX=null;
 let CODEX_HERO_FILTER='all';
+let SOLO_RUN_MODE='solo';
 
 function applyLex(){
   const btnC=$('btnClass');
@@ -4144,7 +4603,7 @@ function showScreen(id){
     const el=$(s);if(el)el.classList.toggle('hidden',s!==id);
   });
   document.body.classList.remove('peeking');
-  if(id==='menu'){stopThinkLoop();renderMenuTelemetry();renderContinueHub();syncHeroBannerCast();startMusic('menu');}
+  if(id==='menu'){stopThinkLoop();renderMenuTelemetry();renderMenuSeasonCard();renderContinueHub();syncHeroBannerCast();startMusic('menu');}
   if(id==='game'){updateHUD();startGameLoop();}
 }
 function openModal(id){const el=$(id);if(el)el.classList.remove('hidden');}
@@ -4155,7 +4614,7 @@ function closeModal(id){
 }
 function closeAllModals(){
   ['classJudge','classTactic','boonModal','routeModal','relicModal','fateModal','shopModal',
-   'codexModal','researchModal','caseModal','archiveModal','rankModal','chronicleModal','teacherGuide','howtoModal','installModal']
+   'codexModal','researchModal','caseModal','audioModal','archiveModal','rankModal','chronicleModal','teacherGuide','howtoModal','installModal']
    .forEach(closeModal);
 }
 
@@ -4181,9 +4640,20 @@ function syncHeroBannerCast(){
     if(imgs[i].getAttribute('src')!==url){imgs[i].style.display='';imgs[i].src=url;}
   });
 }
+function renderMenuSeasonCard(){
+  const se=getCurrentSeason();
+  setTxt('menuSeasonBadge',se.id+' · ×'+se.scoreMul.toFixed(2));
+  const chips=$('menuSeasonAffixes');
+  if(chips){
+    chips.innerHTML=se.affixes.map(a=>'<span class="affixChip" style="--af-col:'+a.tone+'"><b>'+htmlSafe(a.name)+'</b><small>'+htmlSafe(a.tag)+' +'+Math.round(a.mult*100)+'%</small></span>').join('');
+  }
+  const meta=loadMeta();
+  const bestFl=meta.bestEndlessFloor||0;
+  setTxt('menuSeasonMeta',se.title+' · 无尽冲层 · 距下周轮换 '+se.daysLeft+' 天'+(bestFl>0?' · 历史最深第 '+bestFl+' 层':''));
+}
 function renderContinueHub(){
   const hub=$('continueHub');if(!hub)return;
-  const sRun=loadRunSave(false),cRun=loadRunSave(true);
+  const sRun=loadRunSave('personal'),cRun=loadRunSave('classroom'),eRun=loadRunSave('endless');
   const cards=[];
   if(sRun){
     cards.push('<button class="continueCard" data-resume="personal"><div><b>继续单人小队 · 第 '+(sRun.stageIdx+1)+' 关'+(sRun.loop>0?' · 第'+(sRun.loop+1)+'周目':'')+'</b><span>'
@@ -4195,11 +4665,16 @@ function renderContinueHub(){
       +htmlSafe(cRun.classroom&&cRun.classroom.teamName||'星徒小队')+' · 第 '+((cRun.classroom&&cRun.classroom.round)||1)+' 轮 · 生命 '+cRun.hp+'/'+cRun.maxhp+'</span></div>'
       +'<span class="pill cyan">续玩</span></button>');
   }
+  if(eRun){
+    cards.push('<button class="continueCard" data-resume="endless"><div><b>继续'+(eRun.seasonal?('赛季 '+htmlSafe(eRun.seasonId||'')):'无尽星渊')+' · 第 '+(eRun.stageIdx+1)+' 层</b><span>'
+      +htmlSafe(eRun.playerName||'星徒旅人')+' · 生命 '+eRun.hp+'/'+eRun.maxhp+' · 破防 '+(eRun.breaks||0)+' · 积分 '+eRun.score+'</span></div>'
+      +'<span class="pill amber">冲层</span></button>');
+  }
   hub.innerHTML=cards.join('');
   hub.classList.toggle('hidden',!cards.length);
   hub.querySelectorAll('[data-resume]').forEach(btn=>{
     btn.onclick=()=>{
-      const saved=loadRunSave(btn.dataset.resume==='classroom');
+      const saved=loadRunSave(btn.dataset.resume);
       if(!saved)return;
       restoreRun(saved);showScreen('game');
     };
@@ -4207,6 +4682,29 @@ function renderContinueHub(){
 }
 function renderSoloPicker(){
   syncHeroBannerCast();
+  const mt=$('soloModeTabs');
+  if(mt){
+    mt.querySelectorAll('[data-runmode]').forEach(b=>{
+      b.classList.toggle('active',b.dataset.runmode===SOLO_RUN_MODE);
+      b.onclick=()=>{SOLO_RUN_MODE=b.dataset.runmode;renderSoloPicker();};
+    });
+  }
+  const br=$('pickerSeasonBrief');
+  const se=getCurrentSeason();
+  if(br){
+    if(SOLO_RUN_MODE==='seasonal'){
+      br.classList.remove('hidden');
+      br.innerHTML='<div class="seasonBriefHead"><b>'+htmlSafe(se.id+' · '+se.title)+'</b><span class="pill amber">积分倍率 ×'+se.scoreMul.toFixed(2)+' · 距轮换 '+se.daysLeft+' 天</span></div>'
+        +'<div class="affixChips" style="margin-top:2px">'+se.affixes.map(a=>'<span class="affixChip" style="--af-col:'+a.tone+'"><b>'+htmlSafe(a.name)+'</b><small>'+htmlSafe(a.desc)+'</small></span>').join('')+'</div>'
+        +'<div style="font-size:11px;color:var(--ink2);margin-top:6px">同图固定种子：<code>'+htmlSafe(se.seed)+'</code> · 推荐星徒：'+se.featuredHeroes.map(id=>HERO_MAP[id].name).join(' / ')+'</div>';
+    }else if(SOLO_RUN_MODE==='endless'){
+      br.classList.remove('hidden');
+      br.innerHTML='<div class="seasonBriefHead"><b>无尽星渊冲层模式</b><span class="pill cyan">每 3 层正典头目 · 无限祝福叠加</span></div>'
+        +'<div style="font-size:11px;color:var(--ink2)">突破九关上限，四境轮回叠加星柱弹台；12 项常规强化集齐后解锁四项无限叠加星渊祝福！</div>';
+    }else{
+      br.classList.add('hidden');
+    }
+  }
   const pr=$('presetRow');
   if(pr){
     pr.innerHTML=SQUAD_PRESETS.map(p=>{
@@ -4289,7 +4787,10 @@ function renderSoloPicker(){
   }
   const nameIn=$('personalName');if(nameIn)nameIn.value=IDENTITY.playerName;
   const startBtn=$('btnSoloStart');
-  if(startBtn)startBtn.disabled=SOLO_PICK.length!==3;
+  if(startBtn){
+    startBtn.disabled=SOLO_PICK.length!==3;
+    startBtn.textContent=SOLO_RUN_MODE==='seasonal'?('迎战本周赛季 · '+se.id):(SOLO_RUN_MODE==='endless'?'踏入无尽星渊 · 冲层挑战':'启程 · 踏入学院谷地');
+  }
 }
 
 /* ── 课堂 / 围桌设置页 ── */
@@ -4427,13 +4928,23 @@ function pickIconSvg(kind){
 const BOON_DOTS={'预测':'#6cc9f5','撞击':'#f4894d','破防':'#c9a0ff','暴击':'#ffd25e','友情':'#6ee8a2','速度':'#7ce2ff','保命':'#ff9c82','续航':'#62e496','经济':'#f1d792','奥义':'#ffbe5c','击退':'#f4a460','道具':'#ff8a65'};
 function updateHUD(){
   if(!G||G.sim||G.headless)return;
-  const st=STAGES[G.stageIdx]||STAGES[0];
-  setTxt('hudStage','第 '+(G.stageIdx+1)+' 关'+(G.classroom?'/'+(G.classroom.stageLimit||6):'/9'));
+  const st=G.endless?makeEndlessStage(G.stageIdx):(STAGES[G.stageIdx]||STAGES[0]);
+  setTxt('hudStage',G.endless?('第 '+(G.stageIdx+1)+' 层'):('第 '+(G.stageIdx+1)+' 关'+(G.classroom?'/'+(G.classroom.stageLimit||6):'/9')));
   setTxt('hudChapter',st.ch.split('·')[1].trim());
   const loopEl=$('hudLoop');
   if(loopEl){
-    loopEl.classList.toggle('hidden',!(G.loop>0));
-    if(G.loop>0)loopEl.textContent='第 '+(G.loop+1)+' 周目';
+    const showBadge=!!(G.endless||G.loop>0);
+    loopEl.classList.toggle('hidden',!showBadge);
+    if(G.seasonal)loopEl.textContent=G.seasonId||'赛季';
+    else if(G.endless)loopEl.textContent='无尽星渊';
+    else if(G.loop>0)loopEl.textContent='第 '+(G.loop+1)+' 周目';
+  }
+  const afBar=$('hudAffixes');
+  if(afBar){
+    if(G.affixes&&G.affixes.length){
+      afBar.classList.remove('hidden');
+      afBar.innerHTML=G.affixes.map(aid=>{const af=SEASON_AFFIXES.find(x=>x.id===aid);return af?'<span class="affixChip" style="--af-col:'+af.tone+'" title="'+htmlSafe(af.desc)+'">'+htmlSafe(af.name)+'</span>':'';}).join('');
+    }else{afBar.classList.add('hidden');afBar.innerHTML='';}
   }
   setTxt('hudHp',G.hp+'/'+G.maxhp);
   const sh=$('hudShield');if(sh){sh.textContent='盾 '+G.shield;sh.classList.toggle('hidden',G.shield<=0);}
@@ -4750,15 +5261,25 @@ function openCaseModal(onDone){
 
 /* ── 单人强化、路线、遗物、问答与商店 ── */
 function openBoonModal(next){
-  const avail=shuffle(G.rng,SLING_BOONS.filter(b=>!hasBoon(b.id))).slice(0,3);
+  const std=SLING_BOONS.filter(b=>!hasBoon(b.id));
+  const useEndless=!std.length;
+  const avail=shuffle(G.rng,useEndless?ENDLESS_BLESSINGS:std).slice(0,3);
   if(!avail.length){if(next)next();return;}
   $('boonCards').innerHTML=avail.map(b=>'<button class="pickCard" data-bn="'+b.id+'">'
-    +'<span class="pill gold" style="align-self:flex-start">'+b.tag+'</span><div class="pickHead">'+pickIconSvg(b.tag)+'<b>'+b.name+'</b></div><span>'+b.desc+'</span></button>').join('');
+    +'<span class="pill '+(useEndless?'cyan':'gold')+'" style="align-self:flex-start">'+b.tag+'</span><div class="pickHead">'+pickIconSvg(useEndless?'奥义':b.tag)+'<b>'+b.name+'</b></div><span>'+b.desc+'</span></button>').join('');
   $('boonCards').querySelectorAll('[data-bn]').forEach(btn=>{
     btn.onclick=()=>{
-      const id=btn.dataset.bn;G.boons.push(id);
-      if(id==='phoenix_ash'){G.phoenixLeft++;G.hp=Math.min(G.maxhp,G.hp+20);}
-      if(id==='quick_ult')G.allies.forEach(a=>{a.maxSp=Math.max(2,a.hero.maxSp-1);});
+      const id=btn.dataset.bn;
+      if(useEndless){
+        if(id==='eb_atk'){G.atkBonus+=5;G.coin+=20;}
+        else if(id==='eb_vital'){G.maxhp+=24;G.hp=Math.min(G.maxhp,G.hp+Math.round(G.maxhp*0.45));G.shield+=14;}
+        else if(id==='eb_duo'){G.friendMul*=1.22;G.duoMul*=1.22;}
+        else if(id==='eb_phoenix'){G.phoenixLeft++;G.allies.forEach(a=>{a.sp=a.maxSp;});}
+      }else{
+        G.boons.push(id);
+        if(id==='phoenix_ash'){G.phoenixLeft++;G.hp=Math.min(G.maxhp,G.hp+20);}
+        if(id==='quick_ult')G.allies.forEach(a=>{a.maxSp=Math.max(2,a.hero.maxSp-(hasAffix('af_ult_overdrive')?2:1));});
+      }
       closeModal('boonModal');if(next)next();updateHUD();
     };
   });
@@ -4952,19 +5473,111 @@ function renderResearch(tab){
   }
 }
 function openArchive(){
-  const sRun=loadRunSave(false),cRun=loadRunSave(true);
+  const sRun=loadRunSave('personal'),cRun=loadRunSave('classroom'),eRun=loadRunSave('endless');
   $('saveList').innerHTML='<div class="itemRow"><div><b>单人小队存档</b><span>'+(sRun?'第 '+(sRun.stageIdx+1)+' 关 · 积分 '+sRun.score:'暂无进行中局')+'</span></div></div>'
-    +'<div class="itemRow"><div><b>'+L('modeBtn')+'存档</b><span>'+(cRun?'第 '+(cRun.stageIdx+1)+' 关 · 第 '+((cRun.classroom&&cRun.classroom.round)||1)+' 轮':'暂无进行中局')+'</span></div></div>';
+    +'<div class="itemRow"><div><b>'+L('modeBtn')+'存档</b><span>'+(cRun?'第 '+(cRun.stageIdx+1)+' 关 · 第 '+((cRun.classroom&&cRun.classroom.round)||1)+' 轮':'暂无进行中局')+'</span></div></div>'
+    +'<div class="itemRow"><div><b>无尽星渊 / 赛季存档</b><span>'+(eRun?'第 '+(eRun.stageIdx+1)+' 层 · 积分 '+eRun.score+(eRun.seasonal?' · '+eRun.seasonId:''):'暂无进行中局')+'</span></div></div>';
   setTxt('archiveMsg','');applyLex();openModal('archiveModal');
+}
+function renderAudioModal(){
+  const sfxT=$('audTogSfx'),musT=$('audTogMusic'),ambT=$('audTogAmb');
+  if(sfxT){sfxT.classList.toggle('on',AUDIO_ON);sfxT.textContent='战斗音效：'+(AUDIO_ON?'开':'关');}
+  if(musT){musT.classList.toggle('on',MUSIC_ON);musT.textContent='背景原声：'+(MUSIC_ON?'开':'关');}
+  if(ambT){ambT.classList.toggle('on',AMB_ON);ambT.textContent='环境声景：'+(AMB_ON?'开':'关');}
+  const setSl=(id,vid,v)=>{const el=$(id);if(el)el.value=Math.round(v*100);setTxt(vid,Math.round(v*100)+'%');};
+  setSl('volMaster','volMasterVal',AUDIO_PREFS.masterVol);
+  setSl('volMusic','volMusicVal',AUDIO_PREFS.musicVol);
+  setSl('volSfx','volSfxVal',AUDIO_PREFS.sfxVol);
+
+  const tl=$('trackList');
+  if(tl){
+    tl.innerHTML=SOUNDTRACKS.map(tr=>{
+      const on=MUSIC_ON&&MUSIC_SCENE===tr.id;
+      return '<button type="button" class="trackCard'+(on?' playing':'')+'" data-tr="'+tr.id+'">'
+        +'<div><b>'+htmlSafe(tr.title)+'</b><small>'+htmlSafe(tr.subtitle)+'</small></div>'
+        +'<span class="eqBars" aria-hidden="true"><i></i><i></i><i></i></span></button>';
+    }).join('');
+    tl.querySelectorAll('[data-tr]').forEach(btn=>{
+      btn.onclick=()=>{
+        ensureAudio();MUSIC_ON=true;saveAudioPrefs();
+        startMusic(btn.dataset.tr);updateAudioLabels();renderAudioModal();
+      };
+    });
+  }
+  const al=$('ambList');
+  if(al){
+    al.innerHTML=Object.values(AMBIENCE_BEDS).map(b=>{
+      const on=AMB_ON&&AMB_SCENE===b.id;
+      return '<button type="button" class="ambBtn'+(on?' active':'')+'" data-amb="'+b.id+'" title="'+htmlSafe(b.desc)+'">'
+        +'<b>'+htmlSafe(b.name)+'</b><span>'+htmlSafe(b.desc.slice(0,8))+'</span></button>';
+    }).join('');
+    al.querySelectorAll('[data-amb]').forEach(btn=>{
+      btn.onclick=()=>{
+        ensureAudio();AMB_ON=true;saveAudioPrefs();
+        startAmbience(btn.dataset.amb);updateAudioLabels();renderAudioModal();
+      };
+    });
+  }
+  const sr=$('sfxPreviewRow');
+  if(sr){
+    const cues=[
+      {k:'brk',t:'破防 BREAK',fn:()=>SFX.shieldBreak()},
+      {k:'duo',t:'双人羁绊',fn:()=>SFX.duo()},
+      {k:'pil',t:'星柱清音',fn:()=>SFX.pillarHit(2)},
+      {k:'ult',t:'奥义特写',fn:()=>SFX.ultCut()},
+      {k:'bos',t:'首领登场',fn:()=>SFX.bossIntro()},
+      {k:'aby',t:'星渊进阶',fn:()=>SFX.abyssWave()}
+    ];
+    sr.innerHTML=cues.map(c=>'<button type="button" class="chipBtn" data-sfx="'+c.k+'">'+c.t+'</button>').join('');
+    sr.querySelectorAll('[data-sfx]').forEach(btn=>{
+      btn.onclick=()=>{ensureAudio();const c=cues.find(x=>x.k===btn.dataset.sfx);if(c)c.fn();};
+    });
+  }
+}
+function openAudioModal(){
+  ensureAudio();
+  renderAudioModal();
+  openModal('audioModal');
 }
 async function renderRanks(){
   document.querySelectorAll('#rankModal [data-rt]').forEach(b=>b.classList.toggle('active',b.dataset.rt===ACTIVE_RANK_TAB));
   document.querySelectorAll('#rankModal [data-rs]').forEach(b=>b.classList.toggle('active',b.dataset.rs===ACTIVE_RANK_SOURCE));
+  const isEndOrSea=ACTIVE_RANK_TAB==='endless'||ACTIVE_RANK_TAB==='seasonal';
+  const srcTabs=$('rankSourceTabs');if(srcTabs)srcTabs.classList.toggle('hidden',isEndOrSea);
+  const pNote=$('rankPrivacyNote');
+  if(pNote)pNote.textContent=isEndOrSea?'无尽与赛季成绩保存在本机并支持 SD2- 战书口令挑战同图，可经 SD1- 备份迁移。':'云端榜仅公开化名或队名，永不上传学生个人姓名。';
   setTxt('btnCloudShare','公开上传：'+(IDENTITY.cloud?'已开启':'未开启'));
+
+  const sb=$('seasonRankBanner');
+  const se=getCurrentSeason();
+  if(sb){
+    if(isEndOrSea){
+      sb.classList.remove('hidden');
+      sb.innerHTML='<div class="seasonBriefHead"><b>'+(ACTIVE_RANK_TAB==='seasonal'?(htmlSafe(se.id+' · '+se.title)):'无尽星渊历史巅峰')+'</b>'
+        +'<button type="button" class="chipBtn active" id="btnPlaySeasonFromRank">'+(ACTIVE_RANK_TAB==='seasonal'?'挑战本周赛季':'立即冲层')+'</button></div>'
+        +(ACTIVE_RANK_TAB==='seasonal'
+          ?'<div class="affixChips" style="margin-top:2px">'+se.affixes.map(a=>'<span class="affixChip" style="--af-col:'+a.tone+'">'+htmlSafe(a.name)+' +'+Math.round(a.mult*100)+'%</span>').join('')+'</div><div style="font-size:11px;color:var(--ink2);margin-top:4px">距下周轮换 '+se.daysLeft+' 天 · 固定种子 '+htmlSafe(se.seed)+'</div>'
+          :'<div style="font-size:11px;color:var(--ink2)">按最深抵达层数与总积分排序，突破 12 层或 8000 分授予「破晓宗师」段位。</div>');
+      const pb=$('btnPlaySeasonFromRank');
+      if(pb)pb.onclick=()=>{closeModal('rankModal');SOLO_RUN_MODE=ACTIVE_RANK_TAB==='seasonal'?'seasonal':'endless';$('singlePicker').classList.remove('hidden');renderSoloPicker();$('singlePicker').scrollIntoView({behavior:'smooth'});};
+    }else{
+      sb.classList.add('hidden');
+    }
+  }
+
   const box=$('rankList');
-  if(ACTIVE_RANK_SOURCE==='cloud'){
+  if(!isEndOrSea&&ACTIVE_RANK_SOURCE==='cloud'){
     const rows=await cloudFetchTop(ACTIVE_RANK_TAB);
     box.innerHTML=rows.length?rows.map((r,i)=>'<div class="itemRow"><b>第 '+(i+1)+' 名</b><div><b>'+htmlSafe(r.name)+'</b></div><strong>'+Math.max(0,(Number(r.score)||0)-10000000)+'</strong></div>').join(''):'<div class="itemRow"><div><span>暂无云端记录或当前离线。</span></div></div>';
+  }else if(isEndOrSea){
+    const rows=ACTIVE_RANK_TAB==='seasonal'?((RANKS.seasonal&&RANKS.seasonal[se.id])||[]):(RANKS.endless||[]);
+    box.innerHTML=rows.length?rows.map((r,i)=>{
+      const tier=r.stage>=12||r.score>=8000?{t:'破晓宗师',c:'master'}:r.stage>=6||r.score>=4000?{t:'星渊先锋',c:'van'}:{t:'谷地旅人',c:''};
+      const faces=(r.heroes||[]).slice(0,3).map(hid=>'<img src="'+faceUrl(hid)+'" alt="" onerror="this.style.display=\'none\'">').join('');
+      return '<div class="itemRow"><div class="rankFaces">'+faces+'</div>'
+        +'<div><b>第 '+(i+1)+' 名 · '+htmlSafe(r.name)+'<span class="tierPill '+tier.c+'">'+tier.t+'</span></b>'
+        +'<span>抵达第 '+r.stage+' 层'+(r.affixes&&r.affixes.length?' · '+r.affixes.map(id=>{const x=SEASON_AFFIXES.find(a=>a.id===id);return x?x.name:'';}).filter(Boolean).join(' / '):'')+'</span></div><strong>'+r.score+'</strong></div>';
+    }).join(''):'<div class="itemRow"><div><span>本榜单暂无战绩，快去打响第一枪吧！</span></div></div>';
   }else{
     const rows=ACTIVE_RANK_TAB==='classroom'?RANKS.classroom:RANKS.personal;
     box.innerHTML=rows.length?rows.map((r,i)=>'<div class="itemRow"><div><b>第 '+(i+1)+' 名 · '+htmlSafe(r.teamName||r.name)+'</b><span>第 '+r.stage+' 关 · '+(r.won?'通关':'未竟')+'</span></div><strong>'+r.score+'</strong></div>').join(''):'<div class="itemRow"><div><span>还没有本机纪录，快去打一局吧！</span></div></div>';
@@ -4979,17 +5592,17 @@ function openChronicle(){
 /* ── 结算海报预览、二周目入口与分享 ── */
 function openOverScreen(res){
   showScreen('over');
-  setTxt('overEyebrow','MYSKME · '+(res.classroom?L('modeBtn'):'个人小队')+'结算'+(res.loop>0?' · 第 '+(res.loop+1)+' 周目':''));
-  setTxt('overTitle',res.won?(res.loop>0?'无 月 破 晓':'破 晓 通 关'):(res.endedEarly?'远 征 收 官':'再 燃 星 火'));
+  setTxt('overEyebrow','MYSKME · '+(res.classroom?L('modeBtn'):res.seasonal?('赛季 '+res.seasonId):res.endless?'无尽星渊':'个人小队')+'结算'+(res.loop>0?' · 第 '+(res.loop+1)+' 周目':''));
+  setTxt('overTitle',res.seasonal?'赛 季 战 绩':res.endless?'星 渊 征 途':res.won?(res.loop>0?'无 月 破 晓':'破 晓 通 关'):(res.endedEarly?'远 征 收 官':'再 燃 星 火'));
   const ot=$('overTitle');if(ot)ot.className=res.won||res.endedEarly?'':'lose';
   const sum=$('overSum');
   if(sum){
-    sum.innerHTML='总积分 <b style="color:var(--amber);font-size:20px">'+res.score+'</b> · 第 '+res.stage+' 关 · 击破 '+res.kills+' · 破防 '+res.breaks+' · 双人羁绊 '+res.duos+' · 最高连击 '+res.maxCombo
+    sum.innerHTML='总积分 <b style="color:var(--amber);font-size:20px">'+res.score+'</b> · 第 '+res.stage+(res.endless?' 层':' 关')+' · 击破 '+res.kills+' · 破防 '+res.breaks+' · 双人羁绊 '+res.duos+' · 最高连击 '+res.maxCombo
       +(res.classroom?'<br>小队：'+htmlSafe(res.classroom.teamName)+'（'+res.classroom.players.map(p=>htmlSafe(p.name)+' '+p.score+'星').join(' / ')+'）':'');
   }
   const nl=$('btnNextLoop');
   if(nl){
-    const canLoop=!!(res.won&&!res.classroom);
+    const canLoop=!!(res.won&&!res.classroom&&!res.endless);
     nl.classList.toggle('hidden',!canLoop);
     if(canLoop){
       const sp=nl.querySelector('span')||nl;
@@ -5326,7 +5939,33 @@ function runSelftest(){
     ok('ULT_CUTIN_RECAP_HOOKS',typeof showUltCutIn==='function'&&typeof showShotRecap==='function');
     ok('CASE_MODAL_READY',typeof openCaseModal==='function'&&MYSTERY_CASES.every(c=>c.answer&&c.hint));
 
-    // 16. 《自鸣棋 2.0》正典名录校验
+    // 16. Wave 4 多轨声音工坊、无尽星渊与每周赛季词缀榜校验
+    ok('SOUNDTRACKS_10',Array.isArray(SOUNDTRACKS)&&SOUNDTRACKS.length===10&&SOUNDTRACKS.every(t=>t.notes&&t.notes.length>=6&&t.bass&&t.bass.length>=2));
+    ok('AMBIENCE_BEDS_4',Object.keys(AMBIENCE_BEDS).length===4&&(startAmbience('tide'),stopAmbience(),true));
+    const oldPref=Object.assign({},AUDIO_PREFS);
+    AUDIO_PREFS.musicVol=0.42;saveAudioPrefs();const lp=loadAudioPrefs();
+    ok('AUDIO_PREFS_ROUNDTRIP',Math.abs(lp.musicVol-0.42)<0.01||NETWORK_DISABLED);
+    AUDIO_PREFS=oldPref;AUDIO_ON=oldPref.sfxOn;MUSIC_ON=oldPref.musicOn;AMB_ON=oldPref.ambOn;
+    const se=getCurrentSeason(new Date('2026-12-30T00:00:00Z'));
+    ok('SEASON_AFFIXES_10',SEASON_AFFIXES.length===10&&se.affixes.length===2&&se.affixes[0].id!==se.affixes[1].id&&se.scoreMul>1);
+    newRun({heroes:['jin','xi','rui'],seed:'TEST-END',endless:true,sim:true,headless:true});
+    spawnStage(11);
+    ok('ENDLESS_MULTI_FLOOR',G.endless&&G.stageIdx===11&&G.enemies.some(e=>e.isBoss));
+    newRun({heroes:['jin','xi','rui'],seed:'TEST-AFG',endless:true,seasonal:true,affixes:['af_boss_gauntlet','af_ricochet'],sim:true,headless:true});
+    spawnStage(1);
+    ok('AFFIX_BOSS_GAUNTLET',G.enemies.some(e=>e.isBoss)&&G.pillars.length>=2);
+    newRun({heroes:['jin','xi','rui'],seed:'TEST-NORM',sim:true,headless:true});
+    const normHp=G.maxhp,normAtk=baseAtkOf(G.allies[0]);
+    newRun({heroes:['jin','xi','rui'],seed:'TEST-GC',endless:true,affixes:['af_glass_cannon','af_ricochet'],sim:true,headless:true});
+    ok('AFFIX_GLASS_AND_RICOCHET',G.maxhp<normHp&&baseAtkOf(G.allies[0])>normAtk&&G.pillars.length>=2);
+    newRun({heroes:['jin','xi','rui'],seed:'TEST-FP',endless:true,affixes:['af_fragile_shield','af_powder_fest','af_cat_blessing'],sim:true,headless:true});
+    ok('AFFIX_FRAGILE_AND_POWDER',G.props.filter(p=>p.kind==='barrel').length>=3&&G.props.some(p=>p.kind==='catlamp')&&G.enemies.some(e=>e.shield>=1));
+    const chSea=encodeChallenge('SEASON-S2026-W53',['jin','xi','hai'],[],5200,{mode:'seasonal',affixes:['af_ricochet','af_weak_hunt'],seasonId:'S2026-W53'});
+    const decSea=decodeChallenge(chSea);
+    ok('SD2_SEASONAL_ROUNDTRIP',decSea&&decSea.mode==='seasonal'&&decSea.affixes.length===2&&decSea.seasonId==='S2026-W53');
+    ok('ENDLESS_SAVE_ISOLATION',keyForSlot('endless')===ENDLESS_RUN_KEY&&ENDLESS_RUN_KEY!==RUN_KEY&&ENDLESS_RUN_KEY!==CLASS_RUN_KEY);
+
+    // 17. 《自鸣棋 2.0》正典名录校验
     ok('CANON_ZIMINGQI_NAMES',
       ENEMIES.xuan.name==='璇'&&ENEMIES.hui.name==='慧'&&ENEMIES.wan.name==='菀'&&
       ENEMIES.parrot.name==='鹦鹉教授'&&ENEMIES.ye.name==='叶王'&&
@@ -5352,17 +5991,27 @@ function wireEvents(){
     const sp=$('singlePicker');sp.classList.toggle('hidden');
     if(!sp.classList.contains('hidden'))renderSoloPicker();
   };
+  const be=$('btnEndless');if(be)be.onclick=()=>{
+    ensureAudio();SOLO_RUN_MODE='seasonal';
+    const sp=$('singlePicker');sp.classList.remove('hidden');renderSoloPicker();
+    sp.scrollIntoView({behavior:'smooth',block:'start'});
+  };
   $('btnClass').onclick=()=>{ensureAudio();renderClassSetup();showScreen('classSetup');};
   $('btnClassBack').onclick=()=>showScreen('menu');
   $('btnSoloStart').onclick=()=>{
     ensureAudio();
     if(SOLO_PICK.length!==3)return;
     IDENTITY.playerName=cleanDisplayName($('personalName').value,'星徒旅人',12);identitySave();
-    const seed=PENDING_CHALLENGE?PENDING_CHALLENGE.seed:null;
-    const contracts=PENDING_CHALLENGE?PENDING_CHALLENGE.contracts:SOLO_CONTRACTS;
-    const heroes=PENDING_CHALLENGE?PENDING_CHALLENGE.heroes:SOLO_PICK;
-    PENDING_CHALLENGE=null;
-    newRun({heroes,daily:SOLO_DAILY,seed,contracts,playerName:IDENTITY.playerName});
+    const pc=PENDING_CHALLENGE;PENDING_CHALLENGE=null;
+    const mode=pc&&pc.mode?pc.mode:SOLO_RUN_MODE;
+    const se=getCurrentSeason();
+    const isSea=mode==='seasonal',isEnd=mode==='endless'||isSea;
+    const seed=pc?pc.seed:(isSea?se.seed:null);
+    const contracts=pc?pc.contracts:(isEnd?[]:SOLO_CONTRACTS);
+    const heroes=pc?pc.heroes:SOLO_PICK;
+    const affixes=pc&&pc.affixes&&pc.affixes.length?pc.affixes:(isSea?se.affixIds:[]);
+    const seasonId=pc&&pc.seasonId?pc.seasonId:(isSea?se.id:'');
+    newRun({heroes,daily:!isEnd&&SOLO_DAILY,seed,contracts,endless:isEnd,seasonal:isSea,affixes,seasonId,playerName:IDENTITY.playerName});
     showScreen('game');
   };
   $('btnClassStart').onclick=()=>{
@@ -5389,9 +6038,16 @@ function wireEvents(){
   $('btnShop').onclick=()=>openShop();
   $('btnShopClose').onclick=()=>closeModal('shopModal');
   $('btnResearch2').onclick=()=>{if(G&&G.caseClues.length>=3&&!G.caseSolvedThisRun){openCaseModal();return;}renderResearch('cases');openModal('researchModal');};
-  $('btnSound').onclick=()=>{AUDIO_ON=!AUDIO_ON;updateAudioLabels();};
-  $('btnMusic').onclick=()=>{MUSIC_ON=!MUSIC_ON;if(MUSIC_ON)startMusic(MUSIC_SCENE);else stopMusic();updateAudioLabels();};
-  $('btnMenuAudio').onclick=()=>{if(AUDIO_ON&&MUSIC_ON){MUSIC_ON=false;stopMusic();}else if(AUDIO_ON){AUDIO_ON=false;}else{AUDIO_ON=true;MUSIC_ON=true;startMusic('menu');}updateAudioLabels();};
+  $('btnSound').onclick=()=>{AUDIO_ON=!AUDIO_ON;saveAudioPrefs();updateAudioLabels();};
+  $('btnMusic').onclick=()=>{MUSIC_ON=!MUSIC_ON;saveAudioPrefs();if(MUSIC_ON)startMusic(MUSIC_SCENE);else stopMusic();updateAudioLabels();};
+  $('btnMenuAudio').onclick=openAudioModal;
+  const ac=$('btnAudioClose');if(ac)ac.onclick=()=>closeModal('audioModal');
+  const tSfx=$('audTogSfx');if(tSfx)tSfx.onclick=()=>{AUDIO_ON=!AUDIO_ON;saveAudioPrefs();updateAudioLabels();renderAudioModal();};
+  const tMus=$('audTogMusic');if(tMus)tMus.onclick=()=>{MUSIC_ON=!MUSIC_ON;saveAudioPrefs();if(MUSIC_ON)startMusic(MUSIC_SCENE);else stopMusic();updateAudioLabels();renderAudioModal();};
+  const tAmb=$('audTogAmb');if(tAmb)tAmb.onclick=()=>{AMB_ON=!AMB_ON;saveAudioPrefs();if(AMB_ON)startAmbience(AMB_SCENE);else stopAmbience();updateAudioLabels();renderAudioModal();};
+  [['volMaster','masterVol','volMasterVal'],['volMusic','musicVol','volMusicVal'],['volSfx','sfxVol','volSfxVal']].forEach(([sid,key,vid])=>{
+    const sl=$(sid);if(sl)sl.oninput=()=>{AUDIO_PREFS[key]=Number(sl.value)/100;setTxt(vid,sl.value+'%');applyAudioMix();saveAudioPrefs();};
+  });
   $('btnHow').onclick=$('btnHow2').onclick=()=>openModal('howtoModal');
   $('btnHowClose').onclick=()=>closeModal('howtoModal');
   $('btnBack').onclick=()=>{
@@ -5466,7 +6122,7 @@ function wireEvents(){
   };
   $('btnSharePoster').onclick=async()=>{
     if(!LAST_RESULT)return;
-    const code=encodeChallenge(LAST_RESULT.seed,LAST_RESULT.heroes,LAST_RESULT.contracts,LAST_RESULT.score);
+    const code=LAST_RESULT.challenge||encodeChallenge(LAST_RESULT.seed,LAST_RESULT.heroes,LAST_RESULT.contracts,LAST_RESULT.score);
     const txt='我在《星徒地牢 · 凤凰涅槃》打出 '+LAST_RESULT.score+' 分！同图战书口令：'+code+'  入口：'+GAME_URL;
     try{await navigator.clipboard.writeText(txt);setTxt('scoreStatus','战书口令已复制，发给好友即可挑战同一座地牢！');}
     catch(e){setTxt('scoreStatus','请手动复制：'+code);}
@@ -5507,7 +6163,7 @@ function wireEvents(){
   document.querySelectorAll('[data-lex]').forEach(b=>{b.onclick=()=>setLex(b.dataset.lex);});
   $('btnRanks').onclick=()=>{renderRanks();openModal('rankModal');};
   $('btnRankClose').onclick=()=>closeModal('rankModal');
-  $('btnRankClear').onclick=()=>{RANKS={v:1,personal:[],classroom:[]};rankSave();renderRanks();};
+  $('btnRankClear').onclick=()=>{RANKS={v:1,personal:[],classroom:[],endless:[],seasonal:{}};rankSave();renderRanks();};
   $('btnCloudShare').onclick=()=>{IDENTITY.cloud=!IDENTITY.cloud;identitySave();renderRanks();};
   document.querySelectorAll('#rankModal [data-rt]').forEach(b=>{b.onclick=()=>{ACTIVE_RANK_TAB=b.dataset.rt;renderRanks();};});
   document.querySelectorAll('#rankModal [data-rs]').forEach(b=>{b.onclick=()=>{ACTIVE_RANK_SOURCE=b.dataset.rs;renderRanks();};});
@@ -5539,13 +6195,14 @@ function handleHashRoute(){
 window.addEventListener('hashchange',handleHashRoute);
 
 function boot(){
-  identityLoad();rankLoad();loadClassPrefs();
+  identityLoad();rankLoad();loadClassPrefs();loadAudioPrefs();
   SD_PLATFORM.init();
   preloadAssets();
   wireEvents();
   bindArenaInput();
   updateAudioLabels();
   renderMenuTelemetry();
+  renderMenuSeasonCard();
   renderSoloPicker();
   renderContinueHub();
   syncHeroBannerCast();
