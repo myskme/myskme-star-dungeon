@@ -7,6 +7,7 @@ function buildEntryUrl(options) {
   if (options.challenge) url += '&challenge=' + encodeURIComponent(options.challenge);
   if (options.room) url += '&room=' + encodeURIComponent(options.room);
   if (options.report) url += '&report=' + encodeURIComponent(options.report);
+  if (options.puzzle) url += '&puzzle=' + encodeURIComponent(options.puzzle);
   return url;
 }
 
@@ -44,6 +45,8 @@ Page({
       if (!item || typeof item !== 'object') continue;
       if (item.type === 'room' && item.rawCode) {
         gd.lastRoom = Object.assign({ _ts: now + i }, item);
+      } else if (item.type === 'puzzle' && item.rawCode) {
+        gd.lastPuzzle = Object.assign({ _ts: now + i }, item);
       } else {
         gd.lastResult = Object.assign({ _ts: now + i }, item);
       }
@@ -51,8 +54,15 @@ Page({
   },
   onShareAppMessage() {
     const gd = getApp().globalData;
+    const pz = gd.lastPuzzle;
     const room = gd.lastRoom;
     const res = gd.lastResult;
+    if (pz && pz.rawCode && (!room || (pz._ts || 0) >= (room._ts || 0)) && (!res || (pz._ts || 0) >= (res._ts || 0))) {
+      return {
+        title: `来破我的星轨残局「${pz.title || '一击破阵'}」！`,
+        path: '/pages/index/index?puzzle=' + encodeURIComponent(pz.rawCode)
+      };
+    }
     if (room && room.rawCode && (!res || (room._ts || 0) >= (res._ts || 0))) {
       return {
         title: `来战！星徒地牢同图联机房 #${room.roomCode || ''}（${room.name || '围桌共斗'}）`,
